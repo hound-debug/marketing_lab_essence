@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>월세환급 온보딩 데모 v3</title>
+<title>월세환급 온보딩 데모 v3.1</title>
 <meta name="description" content="디자이너 실습용 데모: 가입 전에 예상 환급액을 먼저 보여주는 월세환급 온보딩 (가상 고객 18명 피드백 반영 v2)">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
@@ -128,13 +128,14 @@ footer{position:sticky;bottom:0;padding:12px 16px calc(16px + env(safe-area-inse
         <p class="help" id="rentHelp" hidden></p>
       </div>
       <div class="field">
-        <span class="label" id="incomeLabel">작년 연봉 <small>(세금 떼기 전)</small></span>
+        <span class="label" id="incomeLabel"><span id="incomeTitle">작년 연봉</span> <small>(세금 떼기 전)</small></span>
         <div class="chips" role="group" aria-labelledby="incomeLabel" id="income">
           <button class="chip" data-v="low" aria-pressed="false">3,000만원 이하</button>
           <button class="chip" data-v="a" aria-pressed="false">5,500만원 이하</button>
           <button class="chip" data-v="b" aria-pressed="false">8,000만원 이하</button>
           <button class="chip" data-v="c" aria-pressed="false">8,000만원 넘어요</button>
           <button class="chip" data-v="none" aria-pressed="false">월급을 안 받아요</button>
+          <button class="chip" data-v="new" aria-pressed="false">올해 처음 일해요</button>
         </div>
       </div>
       <div class="field">
@@ -181,8 +182,8 @@ footer{position:sticky;bottom:0;padding:12px 16px calc(16px + env(safe-area-inse
         <h2>이렇게 받아요</h2>
         <ol class="steps">
           <li><span class="num">1</span><div>카카오로 시작<span class="s">3초면 돼요</span></div></li>
-          <li><span class="num">2</span><div>서류 2개 올리기<span class="s">계약서, 월세 낸 기록</span></div></li>
-          <li><span class="num">3</span><div>본인 인증 1번<span class="s">간편인증으로 1분이면 돼요</span></div></li>
+          <li><span class="num">2</span><div>본인 인증 1번 → 정확한 금액 먼저 확인<span class="s">간편인증 1분 · 낸 세금을 조회해 금액을 알려드려요</span></div></li>
+          <li><span class="num">3</span><div>서류 2개 올리기<span class="s">계약서, 월세 낸 기록</span></div></li>
           <li><span class="num">4</span><div>자리톡이 신청서 작성을 도와요<span class="s">진행 상황은 알림톡으로 알려드려요</span></div></li>
           <li><span class="num">5</span><div>받을 계좌 등록 · 이용료 확인<span class="s">이용료는 결제 전에 총액을 먼저 보여드려요</span></div></li>
         </ol>
@@ -230,7 +231,7 @@ footer{position:sticky;bottom:0;padding:12px 16px calc(16px + env(safe-area-inse
       <div class="sum">
         <div><span>최대 금액 (확정 전)</span><b id="sumAmt">–</b></div>
         <div><span>서류</span><b id="sumDocs">0/2</b></div>
-        <div><span>남은 단계</span><b>본인 인증(1분) → 받을 계좌 → 이용료 확인</b></div>
+        <div><span>남은 단계</span><b>받을 계좌 → 이용료 확인</b></div>
       </div>
     </section>
   </main>
@@ -258,6 +259,7 @@ const fmt=n=>(n||0).toLocaleString('ko-KR');
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2200);}
 const RATE={low:0.17,a:0.17,b:0.15};
 function eligibleByIncome(){return S.income==='low'||S.income==='a'||S.income==='b';}
+S.pastMode=false;
 function estimate(){
   if(!S.rent||!S.income||!S.years||!eligibleByIncome())return null;
   const yrs=Math.max(0,S.years-(S.ans.claimed==='some'?S.claimedYears:0));
@@ -283,12 +285,14 @@ function render(){
   $('#app').classList.toggle('subtle',S.step===3);
   $('#calcBox').hidden=S.step!==1;
   $('#calcWarn').classList.toggle('on',S.income==='low');
+  $('#incomeTitle').textContent=S.pastMode?'8,000만원 이하였던 해의 연봉으로 계산 중':'작년 연봉';
   const amt=estimate();
   // 1 계산
   const hero=$('#heroAmt');hero.classList.remove('dim');
   if(S.income==='c'){$('#calcK').textContent='예상 환급액';hero.classList.add('dim');hero.textContent='이번엔 대상이 아니에요';$('#calcWhy').textContent='연봉이 8,000만원 이하였던 해가 있으면 그 해는 받을 수 있어요.';$('#calcLine').textContent='';}
+  else if(S.income==='new'){$('#calcK').textContent='예상 환급액';hero.classList.add('dim');hero.textContent='올해 소득은 연말정산에서 받아요';$('#calcWhy').textContent='올해 낸 월세는 내년 1~2월 회사 연말정산 때 월세 공제를 신청하면 돼요. 그때 다시 알려드릴게요.';$('#calcLine').textContent='';}
   else if(S.income==='none'){$('#calcK').textContent='예상 환급액';hero.classList.add('dim');hero.textContent='월급이 없으면 돌려받을 세금이 없어요';$('#calcWhy').textContent='자영업·프리랜서는 성실사업자이면서 종합소득이 6,000만원 이하일 때 받을 수 있어요. 신청하면서 함께 확인해요.';$('#calcLine').textContent='';}
-  else if(amt!==null){const r=RATE[S.income];$('#calcK').textContent='예상 환급액 (최대)';hero.innerHTML=`최대 <b>${fmt(amt)}</b>만원`;$('#calcWhy').textContent='1년에 낸 세금보다 많이 받을 수는 없어요. 세금을 적게 냈다면 줄어들어요.';$('#calcLine').textContent=`계산: 한 해 월세 ${fmt(Math.min(S.rent*12,1000))}만원(최대 1,000만원) × ${Math.round(r*100)}% × ${S.years<1?'6개월':S.years+'년'}`;}
+  else if(amt!==null){const r=RATE[S.income];$('#calcK').textContent='예상 환급액 (최대)';hero.innerHTML=`최대 <b>${fmt(amt)}</b>만원`;$('#calcWhy').textContent='1년에 낸 세금보다 많이 받을 수는 없어요. 세금을 적게 냈다면 줄어들어요.';$('#calcLine').textContent=`계산: 한 해 월세 ${fmt(Math.min(S.rent*12,1000))}만원(최대 1,000만원) × ${Math.round(r*100)}% × ${S.years<1?'6개월':S.years+'년'}`+(S.years>=3?' · 2022년 이전분은 공제율·한도가 더 낮아 실제로는 줄 수 있어요':'');}
   else{$('#calcK').textContent='예상 환급액';hero.innerHTML='<b>–</b>';$('#calcWhy').textContent='월세·연봉·기간을 고르면 바로 계산해요';$('#calcLine').textContent='';}
   // 2 tips
   $$('.q').forEach(q=>{const v=S.ans[q.dataset.q];q.querySelectorAll('.tip').forEach(t=>t.classList.toggle('on',t.dataset.tip===v));});
@@ -299,14 +303,14 @@ function render(){
   $('#howCard').hidden=vd==='no'||vd==='move';$('#costBox').hidden=vd==='no'||vd==='move';$('#altCard').hidden=vd!=='no';
   if(vd==='ok'){pill.className='pill ok';pill.textContent='조건은 맞아요';$('#vTitle').innerHTML=`최대 <span style="color:var(--brand)">${fmt(amt)}만원</span>까지\n돌려받을 수 있어요`;$('#vSub').textContent='정확한 금액은 본인 인증 뒤에 알려드려요';}
   else if(vd==='move'){pill.className='pill';pill.textContent='전입신고가 먼저예요';$('#vTitle').textContent='전입신고를 하면\n그때부터 받을 수 있어요';$('#vSub').textContent='신고한 뒤에 낸 월세부터 돌려받아요. 신고하면 다시 계산해서 알려드릴게요.';}
-  else if(vd==='check'){pill.className='pill';pill.textContent='신청하면서 같이 확인해요';$('#vTitle').innerHTML=`최대 <span style="color:var(--brand)">${fmt(amt||0)}만원</span>까지\n받을 수 있어요`;$('#vSub').textContent=S.income==='low'?'연봉이 낮으면 낸 세금이 적어 이보다 적거나 0원일 수 있어요. 본인 인증 뒤 정확히 알려드려요.':'확인할 것이 조금 남았어요. 자리톡이 함께 확인해요.';}
+  else if(vd==='check'){pill.className='pill';pill.textContent='신청하면서 같이 확인해요';$('#vTitle').innerHTML=`최대 <span style="color:var(--brand)">${fmt(amt||0)}만원</span>까지\n받을 수 있어요`;$('#vSub').textContent=S.income==='low'?'':'확인할 것이 조금 남았어요. 자리톡이 함께 확인해요.';if(S.income==='low'){pill.textContent='낸 세금만큼만 돌려받아요';$('#vTitle').innerHTML='낸 세금만큼만\n돌려받을 수 있어요';$('#vSub').textContent=`계산상 최대 ${fmt(amt||0)}만원이지만, 연봉 3,000만원 이하는 1년에 낸 세금이 수십만 원인 경우가 많아 보통 이보다 적어요. 0원일 수도 있어요. 본인 인증으로 정확한 금액을 먼저 보여드려요.`;}}
   else{pill.className='pill no';pill.textContent='지금은 받기 어려워요';$('#vTitle').textContent='월세 환급은\n이번엔 어려워요';$('#vSub').textContent=S.ans.own==='no'?'집이 있으면 받을 수 없어요':(!eligibleByIncome()?'연봉·소득 조건이 맞지 않아요':'이미 공제받은 해를 빼면 남은 해가 없어요');}
   // 6 완료
   const n=Object.values(S.docs).filter(Boolean).length;
   $('#sumAmt').textContent=amt?`최대 ${fmt(amt)}만원`:'–';$('#sumDocs').textContent=`${n}/2`;
   // footer
   const cta=$('#cta'),ghost=$('#ghost'),alt=$('#alt');ghost.hidden=true;alt.hidden=true;cta.className='cta';cta.disabled=false;
-  if(S.step===1){const done=S.rent&&S.income&&S.years;if(done&&!eligibleByIncome()){cta.textContent='다른 월세 지원 보기';if(S.income==='c'){alt.hidden=false;alt.textContent='8,000만원 이하였던 해만 계산하기';}}else{cta.textContent='받을 수 있는지 확인하기';cta.disabled=!done;}}
+  if(S.step===1){const done=S.rent&&S.income&&S.years;if(done&&!eligibleByIncome()){if(S.income==='c'){cta.textContent='8,000만원 이하였던 해만 계산하기';alt.hidden=false;alt.textContent='다른 월세 지원 보기';}else if(S.income==='new'){cta.textContent='연말정산 때 알림 받기';}else{cta.textContent='다른 월세 지원 보기';}}else{cta.textContent='받을 수 있는지 확인하기';cta.disabled=!done;}}
   if(S.step===2){const ok=['house','own','move','claimed'].every(k=>S.ans[k])&&!(S.ans.claimed==='some'&&!S.claimedYears);cta.textContent='결과 보기';cta.disabled=!ok;}
   if(S.step===3){if(vd==='move'){cta.textContent='전입신고 하고 알림 받기';}else if(vd==='no'){cta.textContent='다른 월세 지원 보기';}else{cta.textContent='카카오로 3초 만에 시작';cta.className='cta kakao';}}
   if(S.step===4){cta.textContent=n===2?'서류 접수하기':`서류 접수하기 (${n}/2)`;cta.disabled=n===0;ghost.hidden=false;}
@@ -323,7 +327,7 @@ $('#rent').addEventListener('input',e=>{
   $$('#rentQuick .chip').forEach(c=>c.setAttribute('aria-pressed',+c.dataset.v===S.rent));render();
 });
 $('#rentQuick').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;S.rent=+b.dataset.v;$('#rent').value=S.rent;$('#rentHelp').hidden=true;setPressed($('#rentQuick'),b);render();});
-$('#income').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;setPressed($('#income'),b);S.income=b.dataset.v;render();});
+$('#income').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;setPressed($('#income'),b);S.income=b.dataset.v;S.pastMode=false;render();});
 $('#years').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;setPressed($('#years'),b);S.years=+b.dataset.v;render();});
 // 2
 $$('.q').forEach(q=>q.querySelector('.chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;setPressed(q.querySelector('.chips'),b);S.ans[q.dataset.q]=b.dataset.v;if(q.dataset.q==='claimed'&&b.dataset.v!=='some')S.claimedYears=0;render();}));
@@ -337,7 +341,7 @@ $('#remind').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!
 $('#customTime').addEventListener('change',e=>{const d=new Date(e.target.value);if(!isNaN(d)){S.remind=`${d.getMonth()+1}월 ${d.getDate()}일 ${d.getHours()}시`;render();}});
 // nav
 $('#cta').addEventListener('click',()=>{
-  if(S.step===1){if(!eligibleByIncome()){window.open('https://www.myhome.go.kr','_blank','noopener');return;}go(2);return;}
+  if(S.step===1){if(S.income==='c'){$('#alt').dataset.mode='past';pastCalc();return;}if(S.income==='new'){toast('내년 1월에 연말정산 안내를 알림톡으로 보내드릴게요(데모)');return;}if(!eligibleByIncome()){window.open('https://www.myhome.go.kr','_blank','noopener');return;}go(2);return;}
   if(S.step===2){go(3);return;}
   if(S.step===3){if(verdict()==='move'){window.open('https://www.gov.kr','_blank','noopener');go(5);return;}if(verdict()==='no'){window.open('https://www.myhome.go.kr','_blank','noopener');return;}toast('데모예요. 카카오 로그인 대신 바로 다음 화면으로 가요');go(4);return;}
   if(S.step===4){go(6);return;}
@@ -345,7 +349,8 @@ $('#cta').addEventListener('click',()=>{
   if(S.step===6){toast('데모예요. 실제 알림톡은 보내지 않아요');}
 });
 $('#ghost').addEventListener('click',()=>go(5));
-$('#alt').addEventListener('click',()=>{const b=$('#income .chip[data-v="b"]');setPressed($('#income'),b);S.income='b';toast('8,000만원 이하였던 해의 기간만 다시 골라 주세요');render();});
+function pastCalc(){const b=$('#income .chip[data-v="b"]');setPressed($('#income'),b);S.income='b';S.pastMode=true;S.years=null;setPressed($('#years'),null);toast('8,000만원 이하였던 해의 기간만 다시 골라 주세요');render();}
+$('#alt').addEventListener('click',()=>{if(S.step===1&&S.income==='c'){window.open('https://www.myhome.go.kr','_blank','noopener');return;}});
 $('#back').addEventListener('click',()=>{if(S.step>1&&S.step<=4)go(S.step-1);});
 render();
 </script>
