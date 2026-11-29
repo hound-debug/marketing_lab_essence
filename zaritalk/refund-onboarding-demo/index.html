@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>월세환급 온보딩 데모 v2</title>
+<title>월세환급 온보딩 데모 v3</title>
 <meta name="description" content="디자이너 실습용 데모: 가입 전에 예상 환급액을 먼저 보여주는 월세환급 온보딩 (가상 고객 18명 피드백 반영 v2)">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
@@ -48,8 +48,10 @@ h1{font-size:24px;line-height:32px;font-weight:700;white-space:pre-line}
 .chip.sm{height:36px;padding:0 14px;font-size:14px}
 .chip[aria-pressed="true"]{background:var(--brand-subtle);border-color:var(--brand);color:var(--brand)}
 .result{background:var(--bg-subtle);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}
-.result.live{padding:14px 16px;gap:2px;margin-bottom:8px;border:1px solid var(--border-default)}
-.result.live .hero{font-size:24px;line-height:32px}
+.result.live{padding:12px 16px;gap:2px;margin-bottom:8px;border:1px solid var(--border-default)}
+.result.live .hero{font-size:22px;line-height:30px}
+.result.live .warn{display:none;font-size:14px;line-height:20px;font-weight:700;color:var(--warning-ink)}
+.result.live .warn.on{display:block}
 .result.live .hero.dim{font-size:16px;line-height:24px}
 .result .k{font-size:14px;line-height:20px;color:var(--text-secondary)}
 .hero{font-size:28px;line-height:38px;font-weight:700}
@@ -75,12 +77,12 @@ h1{font-size:24px;line-height:32px;font-weight:700;white-space:pre-line}
 .cost{border:1px solid var(--border-default);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;background:#fff}
 .cost p{font-size:14px;line-height:20px}
 .cost p b{font-weight:700}
-.legal{font-size:13px;line-height:19px;color:var(--text-secondary)}
+.legal{font-size:14px;line-height:21px;color:#5f6064}
 .doc{display:flex;align-items:center;gap:12px;border:1px solid var(--border-default);border-radius:12px;padding:16px;background:#fff}
 .doc .ic{width:48px;height:48px;border-radius:12px;background:var(--bg-muted);display:grid;place-items:center;font-size:22px;flex:none}
 .doc .tx{flex:1;min-width:0}
 .doc .t{font-size:16px;line-height:24px;font-weight:700}
-.doc .d{font-size:13px;line-height:18px;color:var(--text-secondary)}
+.doc .d{font-size:14px;line-height:20px;color:#5f6064;word-break:keep-all}
 .doc .f{display:none;font-size:13px;line-height:18px;color:var(--success-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .doc.done .f{display:block}
 .up{height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--border-strong);background:#fff;font:inherit;font-size:14px;font-weight:500;cursor:pointer;flex:none}
@@ -96,6 +98,7 @@ footer{position:sticky;bottom:0;padding:12px 16px calc(16px + env(safe-area-inse
 .cta{height:56px;border:0;border-radius:8px;background:var(--brand);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer;width:100%}
 .cta:disabled{background:var(--bg-disabled);color:var(--placeholder);cursor:not-allowed}
 .cta.kakao{background:var(--kakao);color:var(--text-primary)}
+.ghost.alt{color:var(--brand)}
 .ghost{height:44px;border:0;background:none;font:inherit;font-size:15px;font-weight:500;color:var(--text-secondary);cursor:pointer}
 .demo{font-size:11px;line-height:16px;color:var(--text-tertiary);text-align:center}
 .toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(34,34,34,.92);color:#fff;font-size:14px;line-height:20px;padding:10px 16px;border-radius:10px;max-width:340px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
@@ -127,6 +130,7 @@ footer{position:sticky;bottom:0;padding:12px 16px calc(16px + env(safe-area-inse
       <div class="field">
         <span class="label" id="incomeLabel">작년 연봉 <small>(세금 떼기 전)</small></span>
         <div class="chips" role="group" aria-labelledby="incomeLabel" id="income">
+          <button class="chip" data-v="low" aria-pressed="false">3,000만원 이하</button>
           <button class="chip" data-v="a" aria-pressed="false">5,500만원 이하</button>
           <button class="chip" data-v="b" aria-pressed="false">8,000만원 이하</button>
           <button class="chip" data-v="c" aria-pressed="false">8,000만원 넘어요</button>
@@ -172,7 +176,7 @@ footer{position:sticky;bottom:0;padding:12px 16px calc(16px + env(safe-area-inse
     <!-- 3. 결과 -->
     <section class="screen" id="s3">
       <span class="pill" id="vPill"></span>
-      <div><h1 id="vTitle"></h1><p class="sub" id="vSub"></p></div>
+      <div><h1 id="vTitle"></h1><p class="sub" id="vSub"></p><p class="sub" id="vReason" style="color:var(--brand)"></p></div>
       <div class="card" id="howCard">
         <h2>이렇게 받아요</h2>
         <ol class="steps">
@@ -180,11 +184,12 @@ footer{position:sticky;bottom:0;padding:12px 16px calc(16px + env(safe-area-inse
           <li><span class="num">2</span><div>서류 2개 올리기<span class="s">계약서, 월세 낸 기록</span></div></li>
           <li><span class="num">3</span><div>본인 인증 1번<span class="s">간편인증으로 1분이면 돼요</span></div></li>
           <li><span class="num">4</span><div>자리톡이 신청서 작성을 도와요<span class="s">진행 상황은 알림톡으로 알려드려요</span></div></li>
+          <li><span class="num">5</span><div>받을 계좌 등록 · 이용료 확인<span class="s">이용료는 결제 전에 총액을 먼저 보여드려요</span></div></li>
         </ol>
       </div>
       <div class="cost" id="costBox">
         <p><b>비용</b> · 지금 시작하는 데는 돈이 들지 않아요</p>
-        <p>이용료는 결제 전에 총액을 먼저 보여드려요</p>
+        <p>이용료는 마지막 단계에서 총액을 먼저 보여드려요</p>
       </div>
       <div class="card" id="altCard" hidden>
         <h2>대신 이런 지원을 볼 수 있어요</h2>
@@ -193,14 +198,14 @@ footer{position:sticky;bottom:0;padding:12px 16px calc(16px + env(safe-area-inse
           <li><span class="num">✓</span><div>주거급여<span class="s">소득이 적으면 매달 지원받아요</span></div></li>
         </ol>
       </div>
-      <p class="legal">실제 환급액은 1년에 낸 세금(결정세액) 안에서 정해져요. 자리톡은 신청서 작성을 돕고, 세무 대리는 하지 않아요.</p>
+      <p class="legal">실제 환급액은 1년에 낸 세금 안에서 정해져요. 신청서는 자리톡이 함께 채우고, 제출은 본인 인증으로 본인 이름으로 돼요. 자리톡은 세무 대리를 하지 않아요.</p>
     </section>
 
     <!-- 4. 서류 -->
     <section class="screen" id="s4">
       <div><h1>이것 2개만 있으면 돼요</h1><p class="sub">지금 없으면 저장해 두고 나중에 올려도 돼요</p></div>
-      <div class="doc" id="docContract"><div class="ic">📄</div><div class="tx"><p class="t">임대차계약서</p><p class="d">사진·PDF·이메일로 받은 파일 다 돼요</p><p class="f"></p></div><button class="up" data-for="fContract">올리기</button><input type="file" id="fContract" accept="image/*,.pdf" hidden></div>
-      <div class="doc" id="docTransfer"><div class="ic">💸</div><div class="tx"><p class="t">월세 낸 기록</p><p class="d">은행 앱 캡처, 통장 사진 다 돼요. 현금으로 냈거나 일부만 있어도 있는 것만 올려요</p><p class="f"></p></div><button class="up" data-for="fTransfer">올리기</button><input type="file" id="fTransfer" accept="image/*,.pdf" hidden></div>
+      <div class="doc" id="docContract"><div class="ic">📄</div><div class="tx"><p class="t">임대차계약서</p><p class="d">사진·PDF·이메일로 받은 파일 다 돼요. 이사했다면 전 집 계약서도 함께 올려요</p><p class="f"></p></div><button class="up" data-for="fContract">올리기</button><input type="file" id="fContract" accept="image/*,.pdf" multiple hidden></div>
+      <div class="doc" id="docTransfer"><div class="ic">🧾</div><div class="tx"><p class="t">월세 낸 기록</p><p class="d">은행 앱 캡처, 통장 사진 다 돼요. 현금으로 냈거나 일부만 있어도 있는 것만 올려요</p><p class="f"></p></div><button class="up" data-for="fTransfer">올리기</button><input type="file" id="fTransfer" accept="image/*,.pdf" hidden></div>
       <button class="link" id="share">가족에게 카톡으로 부탁하기</button>
       <p class="legal">올린 서류는 이 신청에만 써요.</p>
     </section>
@@ -212,7 +217,8 @@ footer{position:sticky;bottom:0;padding:12px 16px calc(16px + env(safe-area-inse
 서류는 알림톡 링크로 언제든 올릴 수 있어요.</p></div>
       <div class="field" style="width:100%;text-align:left">
         <span class="label">언제 다시 알려드릴까요?</span>
-        <div class="chips" id="remind"><button class="chip" data-v="오늘 밤 9시">오늘 밤</button><button class="chip" data-v="내일 오전 9시">내일 오전</button><button class="chip" data-v="주말 오전 10시">주말</button></div>
+        <div class="chips" id="remind"><button class="chip" data-v="오늘 밤 9시">오늘 밤</button><button class="chip" data-v="내일 오전 9시">내일 오전</button><button class="chip" data-v="주말 오전 10시">주말</button><button class="chip" data-v="custom">직접 고르기</button></div>
+        <div class="input" id="customWrap" hidden style="margin-top:8px"><input type="datetime-local" id="customTime" style="font-size:16px;font-weight:500" aria-label="알림 받을 시간"></div>
       </div>
     </section>
 
@@ -224,7 +230,7 @@ footer{position:sticky;bottom:0;padding:12px 16px calc(16px + env(safe-area-inse
       <div class="sum">
         <div><span>최대 금액 (확정 전)</span><b id="sumAmt">–</b></div>
         <div><span>서류</span><b id="sumDocs">0/2</b></div>
-        <div><span>남은 단계</span><b>본인 인증 1번 (1분)</b></div>
+        <div><span>남은 단계</span><b>본인 인증(1분) → 받을 계좌 → 이용료 확인</b></div>
       </div>
     </section>
   </main>
@@ -233,11 +239,13 @@ footer{position:sticky;bottom:0;padding:12px 16px calc(16px + env(safe-area-inse
     <div class="result live" id="calcBox" aria-live="polite">
       <span class="k" id="calcK">예상 환급액</span>
       <span class="hero" id="heroAmt"><b>–</b></span>
-      <p class="why" id="calcWhy">월세·연봉·기간을 고르면 바로 계산해요</p>
+      <p class="warn" id="calcWarn">연봉이 낮으면 낸 세금이 적어 0원일 수도 있어요</p>
+    <p class="why" id="calcWhy">월세·연봉·기간을 고르면 바로 계산해요</p>
       <p class="calc" id="calcLine"></p>
     </div>
         <button class="cta" id="cta" disabled>받을 수 있는지 확인하기</button>
     <button class="ghost" id="ghost" hidden>나중에 할게요</button>
+    <button class="ghost alt" id="alt" hidden></button>
     <p class="demo">실습용 데모예요. 실제 가입·신청·결제는 되지 않아요.</p>
   </footer>
 </div>
@@ -248,8 +256,8 @@ const S={step:1,rent:null,income:null,years:null,ans:{},claimedYears:0,docs:{fCo
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
 const fmt=n=>(n||0).toLocaleString('ko-KR');
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2200);}
-const RATE={a:0.17,b:0.15};
-function eligibleByIncome(){return S.income==='a'||S.income==='b';}
+const RATE={low:0.17,a:0.17,b:0.15};
+function eligibleByIncome(){return S.income==='low'||S.income==='a'||S.income==='b';}
 function estimate(){
   if(!S.rent||!S.income||!S.years||!eligibleByIncome())return null;
   const yrs=Math.max(0,S.years-(S.ans.claimed==='some'?S.claimedYears:0));
@@ -261,7 +269,8 @@ function verdict(){
   const a=S.ans;
   if(a.own==='no')return 'no';
   if(estimate()===0)return 'no';
-  if(a.house==='unknown'||a.house==='member'||a.claimed==='unknown'||a.move==='no')return 'check';
+  if(a.move==='no')return 'move';
+  if(S.income==='low'||a.house==='unknown'||a.house==='member'||a.claimed==='unknown')return 'check';
   return 'ok';
 }
 function setPressed(group,btn){group.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c===btn));}
@@ -273,11 +282,12 @@ function render(){
   $('#back').classList.toggle('hide',S.step===1||S.step>4);
   $('#app').classList.toggle('subtle',S.step===3);
   $('#calcBox').hidden=S.step!==1;
+  $('#calcWarn').classList.toggle('on',S.income==='low');
   const amt=estimate();
   // 1 계산
   const hero=$('#heroAmt');hero.classList.remove('dim');
   if(S.income==='c'){$('#calcK').textContent='예상 환급액';hero.classList.add('dim');hero.textContent='이번엔 대상이 아니에요';$('#calcWhy').textContent='연봉이 8,000만원 이하였던 해가 있으면 그 해는 받을 수 있어요.';$('#calcLine').textContent='';}
-  else if(S.income==='none'){$('#calcK').textContent='예상 환급액';hero.classList.add('dim');hero.textContent='월급이 없으면 돌려받을 세금이 없어요';$('#calcWhy').textContent='프리랜서·자영업은 성실사업자 등 조건이 맞을 때만 받을 수 있어요.';$('#calcLine').textContent='';}
+  else if(S.income==='none'){$('#calcK').textContent='예상 환급액';hero.classList.add('dim');hero.textContent='월급이 없으면 돌려받을 세금이 없어요';$('#calcWhy').textContent='자영업·프리랜서는 성실사업자이면서 종합소득이 6,000만원 이하일 때 받을 수 있어요. 신청하면서 함께 확인해요.';$('#calcLine').textContent='';}
   else if(amt!==null){const r=RATE[S.income];$('#calcK').textContent='예상 환급액 (최대)';hero.innerHTML=`최대 <b>${fmt(amt)}</b>만원`;$('#calcWhy').textContent='1년에 낸 세금보다 많이 받을 수는 없어요. 세금을 적게 냈다면 줄어들어요.';$('#calcLine').textContent=`계산: 한 해 월세 ${fmt(Math.min(S.rent*12,1000))}만원(최대 1,000만원) × ${Math.round(r*100)}% × ${S.years<1?'6개월':S.years+'년'}`;}
   else{$('#calcK').textContent='예상 환급액';hero.innerHTML='<b>–</b>';$('#calcWhy').textContent='월세·연봉·기간을 고르면 바로 계산해요';$('#calcLine').textContent='';}
   // 2 tips
@@ -285,18 +295,20 @@ function render(){
   $('#claimedYears').classList.toggle('on',S.ans.claimed==='some');
   // 3 결과
   const vd=verdict(),pill=$('#vPill');
-  $('#howCard').hidden=vd==='no';$('#costBox').hidden=vd==='no';$('#altCard').hidden=vd!=='no';
-  if(vd==='ok'){pill.className='pill ok';pill.textContent='받을 수 있어요';$('#vTitle').innerHTML=`최대 <span style="color:var(--brand)">${fmt(amt)}만원</span>을\n돌려받을 수 있어요`;$('#vSub').textContent='낸 세금 안에서 확정 금액이 정해져요';}
-  else if(vd==='check'){pill.className='pill';pill.textContent='신청하면서 같이 확인해요';$('#vTitle').innerHTML=`최대 <span style="color:var(--brand)">${fmt(amt||0)}만원</span>까지\n받을 수 있어요`;$('#vSub').textContent='확인할 것이 조금 남았어요. 자리톡이 함께 확인해요.';}
+  $('#vReason').textContent=(S.ans.claimed==='some'&&vd!=='no'&&vd!=='move')?`이미 공제받은 ${S.claimedYears}년을 빼고 계산했어요`:'';
+  $('#howCard').hidden=vd==='no'||vd==='move';$('#costBox').hidden=vd==='no'||vd==='move';$('#altCard').hidden=vd!=='no';
+  if(vd==='ok'){pill.className='pill ok';pill.textContent='조건은 맞아요';$('#vTitle').innerHTML=`최대 <span style="color:var(--brand)">${fmt(amt)}만원</span>까지\n돌려받을 수 있어요`;$('#vSub').textContent='정확한 금액은 본인 인증 뒤에 알려드려요';}
+  else if(vd==='move'){pill.className='pill';pill.textContent='전입신고가 먼저예요';$('#vTitle').textContent='전입신고를 하면\n그때부터 받을 수 있어요';$('#vSub').textContent='신고한 뒤에 낸 월세부터 돌려받아요. 신고하면 다시 계산해서 알려드릴게요.';}
+  else if(vd==='check'){pill.className='pill';pill.textContent='신청하면서 같이 확인해요';$('#vTitle').innerHTML=`최대 <span style="color:var(--brand)">${fmt(amt||0)}만원</span>까지\n받을 수 있어요`;$('#vSub').textContent=S.income==='low'?'연봉이 낮으면 낸 세금이 적어 이보다 적거나 0원일 수 있어요. 본인 인증 뒤 정확히 알려드려요.':'확인할 것이 조금 남았어요. 자리톡이 함께 확인해요.';}
   else{pill.className='pill no';pill.textContent='지금은 받기 어려워요';$('#vTitle').textContent='월세 환급은\n이번엔 어려워요';$('#vSub').textContent=S.ans.own==='no'?'집이 있으면 받을 수 없어요':(!eligibleByIncome()?'연봉·소득 조건이 맞지 않아요':'이미 공제받은 해를 빼면 남은 해가 없어요');}
   // 6 완료
   const n=Object.values(S.docs).filter(Boolean).length;
   $('#sumAmt').textContent=amt?`최대 ${fmt(amt)}만원`:'–';$('#sumDocs').textContent=`${n}/2`;
   // footer
-  const cta=$('#cta'),ghost=$('#ghost');ghost.hidden=true;cta.className='cta';cta.disabled=false;
-  if(S.step===1){const done=S.rent&&S.income&&S.years;if(done&&!eligibleByIncome()){cta.textContent='다른 월세 지원 보기';}else{cta.textContent='받을 수 있는지 확인하기';cta.disabled=!done;}}
+  const cta=$('#cta'),ghost=$('#ghost'),alt=$('#alt');ghost.hidden=true;alt.hidden=true;cta.className='cta';cta.disabled=false;
+  if(S.step===1){const done=S.rent&&S.income&&S.years;if(done&&!eligibleByIncome()){cta.textContent='다른 월세 지원 보기';if(S.income==='c'){alt.hidden=false;alt.textContent='8,000만원 이하였던 해만 계산하기';}}else{cta.textContent='받을 수 있는지 확인하기';cta.disabled=!done;}}
   if(S.step===2){const ok=['house','own','move','claimed'].every(k=>S.ans[k])&&!(S.ans.claimed==='some'&&!S.claimedYears);cta.textContent='결과 보기';cta.disabled=!ok;}
-  if(S.step===3){if(vd==='no'){cta.textContent='다른 월세 지원 보기';}else{cta.textContent='카카오로 3초 만에 시작';cta.className='cta kakao';}}
+  if(S.step===3){if(vd==='move'){cta.textContent='전입신고 하고 알림 받기';}else if(vd==='no'){cta.textContent='다른 월세 지원 보기';}else{cta.textContent='카카오로 3초 만에 시작';cta.className='cta kakao';}}
   if(S.step===4){cta.textContent=n===2?'서류 접수하기':`서류 접수하기 (${n}/2)`;cta.disabled=n===0;ghost.hidden=false;}
   if(S.step===5){cta.textContent=S.remind?`${S.remind}에 알려주세요`:'알림 시간을 골라주세요';cta.disabled=!S.remind;}
   if(S.step===6){cta.textContent='알림톡으로 진행 상황 받기';}
@@ -318,20 +330,22 @@ $$('.q').forEach(q=>q.querySelector('.chips').addEventListener('click',e=>{const
 $('#claimedYears').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;setPressed($('#claimedYears'),b);S.claimedYears=+b.dataset.v;render();});
 // 4
 $$('.up').forEach(btn=>btn.addEventListener('click',()=>$('#'+btn.dataset.for).click()));
-['fContract','fTransfer'].forEach(id=>$('#'+id).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;S.docs[id]=f.name;const box=id==='fContract'?$('#docContract'):$('#docTransfer');box.classList.add('done');box.querySelector('.f').textContent='✓ '+f.name;box.querySelector('.up').textContent='바꾸기';render();}));
+['fContract','fTransfer'].forEach(id=>$('#'+id).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;S.docs[id]=f.name;const box=id==='fContract'?$('#docContract'):$('#docTransfer');box.classList.add('done');box.querySelector('.f').textContent='✓ '+f.name+(e.target.files.length>1?` 외 ${e.target.files.length-1}개`:'');box.querySelector('.up').textContent='바꾸기';render();}));
 $('#share').addEventListener('click',async()=>{const data={title:'월세 환급 서류 부탁해요',text:'월세 환급 신청에 계약서랑 월세 낸 기록이 필요해요. 이 링크로 올려줄 수 있어요?',url:location.href};try{if(navigator.share){await navigator.share(data);}else{await navigator.clipboard.writeText(data.text+' '+data.url);toast('부탁 문구를 복사했어요. 카톡에 붙여 넣어요');}}catch(_){}});
 // 5
-$('#remind').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;setPressed($('#remind'),b);S.remind=b.dataset.v;render();});
+$('#remind').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;setPressed($('#remind'),b);const c=b.dataset.v==='custom';$('#customWrap').hidden=!c;S.remind=c?null:b.dataset.v;render();});
+$('#customTime').addEventListener('change',e=>{const d=new Date(e.target.value);if(!isNaN(d)){S.remind=`${d.getMonth()+1}월 ${d.getDate()}일 ${d.getHours()}시`;render();}});
 // nav
 $('#cta').addEventListener('click',()=>{
   if(S.step===1){if(!eligibleByIncome()){window.open('https://www.myhome.go.kr','_blank','noopener');return;}go(2);return;}
   if(S.step===2){go(3);return;}
-  if(S.step===3){if(verdict()==='no'){window.open('https://www.myhome.go.kr','_blank','noopener');return;}toast('데모예요. 카카오 로그인 대신 바로 다음 화면으로 가요');go(4);return;}
+  if(S.step===3){if(verdict()==='move'){window.open('https://www.gov.kr','_blank','noopener');go(5);return;}if(verdict()==='no'){window.open('https://www.myhome.go.kr','_blank','noopener');return;}toast('데모예요. 카카오 로그인 대신 바로 다음 화면으로 가요');go(4);return;}
   if(S.step===4){go(6);return;}
   if(S.step===5){toast(`${S.remind}에 알림톡으로 알려드릴게요`);return;}
   if(S.step===6){toast('데모예요. 실제 알림톡은 보내지 않아요');}
 });
 $('#ghost').addEventListener('click',()=>go(5));
+$('#alt').addEventListener('click',()=>{const b=$('#income .chip[data-v="b"]');setPressed($('#income'),b);S.income='b';toast('8,000만원 이하였던 해의 기간만 다시 골라 주세요');render();});
 $('#back').addEventListener('click',()=>{if(S.step>1&&S.step<=4)go(S.step-1);});
 render();
 </script>
