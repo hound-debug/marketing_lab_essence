@@ -1,0 +1,44 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>문제 순간 영상</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#16181d;--sub:#5b6270;--line:#e3e6eb;--acc:#2f6bff;--hot:#e5484d}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--card:#1b1e23;--ink:#eceef2;--sub:#a0a6b2;--line:#2c3038;--acc:#6f97ff;--hot:#ff6b6f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Pretendard","Apple SD Gothic Neo",sans-serif}
+header{padding:20px 16px 8px;max-width:1200px;margin:auto}h1{font-size:22px;margin:0 0 6px}header p{margin:0;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;padding:12px 16px 40px;max-width:1200px;margin:auto}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.team{font-size:12px;color:var(--sub)}.t{font-weight:700;font-size:16px}
+.vw{position:relative;background:#000;border-radius:10px;overflow:hidden;display:flex;justify-content:center}
+video{width:100%;max-height:560px;display:block;object-fit:contain}
+.now{position:absolute;left:8px;right:8px;top:8px;background:var(--hot);color:#fff;font-weight:700;border-radius:8px;padding:6px 10px;font-size:14px;opacity:0;transition:opacity .15s}
+.now.on{opacity:1}
+.marks{display:flex;flex-wrap:wrap;gap:6px}
+.marks button,.sp button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.marks button.on{background:var(--hot);border-color:var(--hot);color:#fff}
+.sp{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--sub)}.sp button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+a{color:var(--acc)}.meta{font-size:13px;color:var(--sub)}
+</style></head><body>
+<header><h1>문제 순간 영상 6개</h1>
+<p>에이전트가 실제 자리톡 서비스를 쓰는 화면을 녹화했습니다(2026-11-30). 영상은 기본 <b>0.5배속·반복 재생</b>입니다. 문제가 나오는 순간에는 위에 <b style="color:var(--hot)">빨간 띠</b>가 뜹니다. 빨간 시각 버튼을 누르면 그 순간 1초 전부터 다시 봅니다.</p></header>
+<div class="grid" id="g"></div>
+<script>
+const C=[{"id": "n1", "title": "실거주리뷰: 후기는 흐리게, 누르는 버튼마다 가입 선택창", "team": "중개팀", "n": 34, "base": 40, "agent": "c003", "device": "iPhone", "pc": false, "file": "v_c003.mp4", "marks": [{"t": "00:05", "sec": 5, "type": "반응 없는 클릭", "el": "동네 후기 전체 보기", "shot": "v_c003_1.jpg"}, {"t": "00:09", "sec": 9, "type": "가리는 팝업", "el": "홈 집구하기 환급 사는이야기 비교견적", "shot": "v_c003_2.jpg"}, {"t": "00:12", "sec": 12, "type": "반응 없는 클릭", "el": "동네 후기 전체 보기", "shot": "v_c003_3.jpg"}, {"t": "00:16", "sec": 16, "type": "가려진 버튼", "el": "동네 후기 전체 보기", "shot": "v_c003_4.jpg"}], "at": "2026-11-30 실주행"}, {"id": "n2", "title": "단기임대 첫 화면: 닫기 없는 팝업 → 숙소 보기 전 카카오 로그인", "team": "자리스테이팀", "n": 17, "base": 20, "agent": "c056", "device": "iPhone", "pc": false, "file": "v_c056.mp4", "marks": [{"t": "00:06", "sec": 6, "type": "가리는 팝업", "el": "11월 첫 예약 결제 2만원 혜택 보기 잠깐 살 집, ", "shot": "v_c056_1.jpg"}, {"t": "00:09", "sec": 9, "type": "로그인 벽", "el": "출장/업무", "shot": "v_c056_2.jpg"}], "at": "2026-11-30 실주행"}, {"id": "n4", "title": "「1분 만에 환급액 확인」 누르면 카카오 로그인부터", "team": "환급팀", "n": 10, "base": 10, "agent": "c076", "device": "iPhone", "pc": false, "file": "v_c076.mp4", "marks": [{"t": "00:05", "sec": 5, "type": "로그인 벽", "el": "내 환급액 확인하기", "shot": "v_c076_1.jpg"}], "at": "2026-11-30 실주행"}, {"id": "n5", "title": "커뮤니티 글 「글 목록으로」 누르면 빈 페이지(about:blank)", "team": "코어팀(담당 미확정)", "n": 2, "base": 15, "agent": "c050", "device": "Android", "pc": false, "file": "v_c050.mp4", "marks": [{"t": "00:04", "sec": 4, "type": "사이트 이탈", "el": "글 목록으로", "shot": "v_c050_1.jpg"}], "at": "2026-11-30 실주행"}, {"id": "n6", "title": "자리페이 랜딩에 이용료·수수료 안내 없음", "team": "자리페이팀", "n": 5, "base": 5, "agent": "c087", "device": "Android", "pc": false, "file": "v_c087.mp4", "marks": [{"t": "00:03", "sec": 3, "type": "못 찾음", "el": "이용료 / 수수료", "shot": "v_c087_1.jpg"}], "at": "2026-11-30 실주행"}, {"id": "n8", "title": "자리페이 혜택 문구를 눌러도 반응 없음", "team": "자리페이팀", "n": 6, "base": 10, "agent": "c086", "device": "PC", "pc": true, "file": "v_c086.mp4", "marks": [{"t": "00:04", "sec": 4, "type": "반응 없는 클릭", "el": "카드사 포인트 적립", "shot": "v_c086_1.jpg"}, {"t": "00:07", "sec": 7, "type": "반응 없는 클릭", "el": "카드사 포인트 적립", "shot": "v_c086_2.jpg"}, {"t": "00:09", "sec": 9, "type": "반응 없는 클릭", "el": "카드사 포인트 적립", "shot": "v_c086_3.jpg"}], "at": "2026-11-30 실주행"}], B="../shots/";
+const g=document.getElementById('g');
+C.forEach(c=>{
+ const el=document.createElement('div');el.className='c';
+ el.innerHTML=`<div><div class="team">${c.team} · ${c.device}${c.n?` · 에이전트 ${c.n}/${c.base}명이 같은 문제`:''}</div><div class="t">${c.title}</div></div>
+ <div class="vw"><video src="${B+c.file}" muted playsinline loop controls preload="auto"></video><div class="now"></div></div>
+ <div class="marks">${c.marks.map((m,i)=>`<button data-i="${i}">▶ ${m.t} ${m.type}</button>`).join('')}</div>
+ <div class="sp">속도 ${[0.5,1].map(s=>`<button data-s="${s}" class="${s==.5?'on':''}">${s}배</button>`).join('')}
+ <span style="margin-left:auto"><a href="${B+c.file}" target="_blank">새 탭에서 크게 보기</a></span></div>`;
+ g.appendChild(el);
+ const v=el.querySelector('video'),now=el.querySelector('.now'),bs=[...el.querySelectorAll('.marks button')];
+ v.addEventListener('loadedmetadata',()=>{v.playbackRate=v._r||.5});
+ v.addEventListener('timeupdate',()=>{let a=-1;c.marks.forEach((m,i)=>{if(v.currentTime>=m.sec-.6&&v.currentTime<m.sec+1.6)a=i});
+  now.classList.toggle('on',a>=0);if(a>=0)now.textContent=`⚠ ${c.marks[a].type}${c.marks[a].el?' — '+c.marks[a].el.slice(0,30):''}`;
+  bs.forEach((b,i)=>b.classList.toggle('on',i===a))});
+ bs.forEach(b=>b.onclick=()=>{v.currentTime=Math.max(0,c.marks[+b.dataset.i].sec-1);v.play()});
+ el.querySelectorAll('.sp button').forEach(b=>b.onclick=()=>{v._r=v.playbackRate=+b.dataset.s;el.querySelectorAll('.sp button').forEach(x=>x.classList.toggle('on',x===b))});
+ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.playbackRate=v._r||.5;v.play().catch(()=>{})}else v.pause()}),{threshold:.4}).observe(v);
+});
+</script></body></html>
