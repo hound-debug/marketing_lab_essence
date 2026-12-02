@@ -4,6 +4,9 @@ import { useEffect, useState, type MouseEvent } from 'react';
 // TODO(시드): 운영 프론트의 styled와 typography 실제 import 경로로 교체.
 import { styled } from '@/styles';
 
+/** 「자세히」·알림함 랜딩: 고객 공개 개인정보 처리방침(개정본을 이 주소에 게시). */
+export const DEFAULT_PRIVACY_POLICY_URL = 'https://n.zaritalk.com/e7c27ba4657d4976aed8a46fa06fd7ff';
+
 export const PRIVACY_NOTICE_BANNER_SEEN_KEY = 'privacy_notice_20261210_banner_seen';
 const SIGNUP_CUTOFF = Date.parse('2026-12-10T00:00:00+09:00');
 const ENDS_AT = Date.parse('2027-01-01T00:00:00+09:00');
@@ -23,7 +26,7 @@ type PrivacyNoticeBannerOptions = {
 };
 
 type PrivacyNoticeBannerProps = PrivacyNoticeBannerOptions & {
-  PRIVACY_POLICY_URL: string;
+  PRIVACY_POLICY_URL?: string;
 };
 
 function readSeenAccounts(): string[] {
@@ -192,7 +195,7 @@ const Close = styled('button', {
 });
 
 export function PrivacyNoticeBanner({
-  PRIVACY_POLICY_URL,
+  PRIVACY_POLICY_URL = DEFAULT_PRIVACY_POLICY_URL,
   ...options
 }: PrivacyNoticeBannerProps) {
   const { open, dismiss } = usePrivacyNoticeBanner(options);
