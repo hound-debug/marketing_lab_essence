@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>자리톡 · 개인정보 처리방침 개정 안내</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+  <style>
+    :root {
+      --bg-default: #fff;
+      --bg-subtle: #f8f8f9;
+      --bg-muted: #f2f2f2;
+      --bg-overlay: #22222280;
+      --bg-brand: #2c7fff;
+      --bg-brand-pressed: #0041a2;
+      --bg-brand-subtle: #eaf2ff;
+      --text-primary: #222;
+      --text-secondary: #747579;
+      --text-inverse: #fff;
+      --border-default: #e7e7e8;
+      --border-strong: #cacacc;
+      --shadow-3: 0 7px 12px 3px rgb(61 61 61 / .15);
+      --gutter: 16px;
+      --radius-md: 8px;
+      --radius-2xl: 16px;
+      --radius-3xl: 20px;
+      font-family: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body, h1, h2, h3, p, figure { margin: 0; }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid var(--bg-brand); outline-offset: 2px; }
+
+    .board { max-width: 1516px; margin: auto; padding: 32px 20px 40px; }
+    .board-header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    h1 { font-size: 28px; line-height: 36px; letter-spacing: -.02em; }
+    .source-links { display: flex; gap: 16px; font-size: 14px; }
+    .source-links a { color: var(--text-secondary); text-underline-offset: 3px; }
+    .states { display: grid; grid-template-columns: repeat(2, minmax(0, 390px)) minmax(0, 640px); gap: 20px; justify-content: start; align-items: start; }
+    .state-label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; font-size: 16px; line-height: 24px; font-weight: 700; }
+    .dimensions { font-size: 12px; font-weight: 500; color: var(--text-secondary); white-space: nowrap; }
+    .closed { margin-top: 32px; max-width: 640px; }
+
+    .phone, .browser-window { position: relative; overflow: hidden; background: var(--bg-default); isolation: isolate; outline: 1px solid var(--border-strong); }
+    .phone { width: 100%; max-width: 390px; height: 844px; border-radius: 28px; }
+    .browser-window { container-type: inline-size; width: 100%; aspect-ratio: 8 / 5; border-radius: var(--radius-2xl); }
+    .web-surface { position: relative; width: 1280px; height: 800px; zoom: calc(100cqw / 1280px); }
+    .home { position: absolute; inset: 0; background: var(--bg-subtle); }
+    .home.is-blurred { filter: blur(2px); }
+    .phone-status, .app-header, .app-tabs, .web-topbar { display: flex; align-items: center; justify-content: space-between; background: var(--bg-default); }
+    .phone-status { height: 42px; padding: 0 24px; font-size: 14px; font-weight: 700; }
+    .battery { width: 22px; height: 11px; border: 1px solid; border-radius: 4px; box-shadow: inset 0 0 0 2px #fff; background: currentColor; }
+    .app-header { height: 56px; padding: 0 var(--gutter); font-size: 20px; font-weight: 700; }
+    .app-content { padding: 16px; display: grid; gap: 10px; }
+    .app-tabs { position: absolute; inset: auto 0 0; height: 80px; padding: 0 16px 18px; font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+    .home-card { background: var(--bg-default); padding: 16px; border-radius: var(--radius-2xl); }
+    .home-card h3 { font-size: 16px; line-height: 24px; }
+    .home-card p { color: var(--text-secondary); font-size: 14px; line-height: 20px; }
+    .home-card strong { display: block; margin: 8px 0; font-size: 26px; }
+    .home-card.is-blue { background: var(--bg-brand-subtle); }
+    .menu-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); text-align: center; gap: 16px 4px; font-size: 12px; }
+    .menu-grid span::before { content: ""; display: block; width: 32px; height: 28px; border-radius: var(--radius-md); margin: 0 auto 6px; background: var(--bg-brand-subtle); }
+    .web-topbar { justify-content: flex-start; gap: 36px; padding: 0 48px; height: 64px; border-bottom: 1px solid var(--border-default); }
+    .web-topbar strong { font-size: 26px; }
+    .web-content { width: 960px; margin: 40px auto; display: grid; gap: 16px; }
+    .web-content h2 { font-size: 28px; }
+    .web-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .web-list p { padding: 16px 0; border-bottom: 1px solid var(--border-default); }
+
+    .notice { position: absolute; inset: 0; display: grid; background: var(--bg-overlay); }
+    .notice--sheet { align-items: end; justify-items: center; }
+    .notice--dialog { place-items: center; padding: 24px; }
+    .panel { background: var(--bg-default); box-shadow: var(--shadow-3); min-width: 0; overflow: auto; }
+    .sheet { width: min(100%, 360px); max-height: 90%; padding: 16px var(--gutter) calc(16px + var(--safe-bottom, env(safe-area-inset-bottom, 0px))); border-radius: var(--radius-3xl) var(--radius-3xl) 0 0; display: grid; gap: 16px; }
+    .phone { --safe-bottom: 34px; }
+    .sheet-header { position: relative; }
+    .sheet-header h3 { padding-right: 44px; font-size: 20px; line-height: 28px; letter-spacing: -.015em; }
+    .notice-description { font-size: 14px; letter-spacing: -.01em; word-break: keep-all; overflow-wrap: anywhere; }
+    .sheet .notice-description { color: var(--text-secondary); line-height: 20px; }
+    .dialog { width: min(100%, 312px); max-height: 100%; padding: 24px 16px 16px; border-radius: var(--radius-2xl); text-align: center; display: grid; gap: 16px; }
+    .dialog h3 { font-size: 16px; line-height: 24px; letter-spacing: -.015em; }
+    .dialog .notice-description { line-height: 1.64; }
+    .date { color: var(--text-secondary); font-size: 12px; line-height: 18px; letter-spacing: -.005em; }
+    .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .action { display: grid; place-items: center; padding: 0 8px; min-height: 48px; border: 1px solid transparent; border-radius: var(--radius-md); text-decoration: none; font-size: 14px; font-weight: 700; line-height: 1; letter-spacing: -.01em; }
+    .sheet .action { min-height: 52px; font-size: 16px; letter-spacing: -.015em; }
+    .action--secondary { background: var(--bg-default); border-color: var(--border-strong); color: var(--text-secondary); }
+    .action--secondary:active { background: #f2f2f3; }
+    .action--primary { background: var(--bg-brand); color: var(--text-inverse); }
+    .action--primary:active { background: var(--bg-brand-pressed); }
+    .icon-close { display: grid; place-items: center; position: absolute; top: -8px; right: -8px; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: inherit; }
+    .icon-close::before, .icon-close::after { content: ""; grid-area: 1 / 1; width: 16px; height: 1.5px; border-radius: 999px; background: currentColor; transform: rotate(45deg); }
+    .icon-close::after { transform: rotate(-45deg); }
+
+    @media (max-width: 1150px) {
+      .states { grid-template-columns: repeat(2, minmax(0, 390px)); }
+      .desktop-state { grid-column: 1 / -1; max-width: 640px; }
+    }
+    @media (max-width: 680px) {
+      .states { grid-template-columns: minmax(0, 390px); }
+      .board { padding-inline: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="board">
+    <header class="board-header">
+      <h1>개인정보 처리방침 개정 안내</h1>
+      <nav class="source-links" aria-label="개발 자료">
+        <a href="source/PrivacyNoticeModal.tsx" data-local-href="../PrivacyNoticeModal.tsx">React 소스</a>
+        <a href="source/README.md" data-local-href="../README.md">개발 안내</a>
+      </nav>
+    </header>
+
+    <div class="states">
+      <figure>
+        <figcaption class="state-label">세입자 앱 <span class="dimensions">390 × 844</span></figcaption>
+        <div class="phone" id="tenant-app">
+          <div class="home is-blurred" aria-hidden="true">
+            <div class="phone-status"><span>9:41</span><span class="battery"></span></div>
+            <div class="app-header"><span>자리톡</span><span>내 정보</span></div>
+            <div class="app-content">
+              <div class="home-card is-blue"><h3>나의 월세</h3><strong>12월 월세</strong><p>납부 내역을 확인해 보세요.</p></div>
+              <div class="home-card menu-grid"><span>월세 납부</span><span>월세 환급</span><span>내 계약</span><span>관리비</span><span>이사</span><span>집 구하기</span><span>내 방</span><span>더 보기</span></div>
+              <div class="home-card"><h3>납부 내역</h3><p>최근 납부 내역을 확인할 수 있어요.</p></div>
+            </div>
+            <div class="app-tabs"><span>홈</span><span>집 구하기</span><span>커뮤니티</span><span>마이페이지</span></div>
+          </div>
+          <div class="notice notice--sheet">
+            <section class="panel sheet" role="dialog" aria-labelledby="tenant-title" aria-describedby="tenant-description tenant-date">
+              <header class="sheet-header">
+                <h3 id="tenant-title">개인정보 처리방침이 바뀌어요</h3>
+                <button class="icon-close" type="button" data-dismiss aria-label="닫기"></button>
+              </header>
+              <p class="notice-description" id="tenant-description">12월 10일부터 광고 성과 측정을 위해 메타·카카오·구글에 암호화한 정보를 맡겨요. 바뀐 내용은 처리방침에서 확인할 수 있어요.</p>
+              <p class="date" id="tenant-date">시행일 <time datetime="2026-12-10">2026년 12월 10일</time></p>
+              <div class="actions">
+                <button class="action action--secondary" type="button" data-dismiss>닫기</button>
+                <a class="action action--primary" href="https://app.notion.com/p/42ad9f5dcd3081669d54e7783e058f93" target="_blank" rel="noopener" data-dismiss>자세히 보기</a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </figure>
+
+      <figure>
+        <figcaption class="state-label">임대인 앱 <span class="dimensions">390 × 844</span></figcaption>
+        <div class="phone" id="lessor-app">
+          <div class="home is-blurred" aria-hidden="true">
+            <div class="phone-status"><span>9:41</span><span class="battery"></span></div>
+            <div class="app-header"><span>임대 장부</span><span>내 정보</span></div>
+            <div class="app-content">
+              <div class="home-card is-blue"><h3>12월 수납 현황</h3><strong>관리 호실 3개</strong><p>수납 내역을 확인해 보세요.</p></div>
+              <div class="home-card"><h3>가온빌라</h3><p>호실 2개 · 수납 내역 보기</p></div>
+              <div class="home-card"><h3>다온빌라</h3><p>호실 1개 · 수납 내역 보기</p></div>
+            </div>
+            <div class="app-tabs"><span>장부</span><span>방 내놓기</span><span>커뮤니티</span><span>마이페이지</span></div>
+          </div>
+          <div class="notice notice--sheet">
+            <section class="panel sheet" role="dialog" aria-labelledby="lessor-title" aria-describedby="lessor-description lessor-date">
+              <header class="sheet-header">
+                <h3 id="lessor-title">개인정보 처리방침이 바뀌어요</h3>
+                <button class="icon-close" type="button" data-dismiss aria-label="닫기"></button>
+              </header>
+              <p class="notice-description" id="lessor-description">12월 10일부터 광고 성과 측정을 위해 메타·카카오·구글에 암호화한 정보를 맡겨요. 바뀐 내용은 처리방침에서 확인할 수 있어요.</p>
+              <p class="date" id="lessor-date">시행일 <time datetime="2026-12-10">2026년 12월 10일</time></p>
+              <div class="actions">
+                <button class="action action--secondary" type="button" data-dismiss>닫기</button>
+                <a class="action action--primary" href="https://app.notion.com/p/42ad9f5dcd3081669d54e7783e058f93" target="_blank" rel="noopener" data-dismiss>자세히 보기</a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </figure>
+
+      <figure class="desktop-state">
+        <figcaption class="state-label">PC 웹 <span class="dimensions">1280 × 800 · 축소</span></figcaption>
+        <div class="browser-window">
+          <div class="web-surface">
+            <div id="desktop-home" class="home is-blurred" aria-hidden="true">
+              <div class="web-topbar"><strong>자리톡</strong><span>임대 장부</span><span>매물 관리</span><span>내 정보</span></div>
+              <div class="web-content">
+                <h2>12월 임대 장부</h2>
+                <div class="web-cards">
+                  <div class="home-card"><h3>관리 호실</h3><strong>3개</strong></div>
+                  <div class="home-card"><h3>수납 완료</h3><strong>2건</strong></div>
+                  <div class="home-card"><h3>수납 예정</h3><strong>1건</strong></div>
+                </div>
+                <div class="home-card web-list"><h3>호실별 수납 내역</h3><p>가온빌라 201호</p><p>가온빌라 301호</p><p>다온빌라 101호</p></div>
+              </div>
+            </div>
+            <div class="notice notice--dialog">
+              <section class="panel dialog" role="dialog" aria-labelledby="web-title" aria-describedby="web-description web-date">
+                <h3 id="web-title">개인정보 처리방침이 바뀌어요</h3>
+                <p class="notice-description" id="web-description">12월 10일부터 광고 성과 측정을 위해 메타·카카오·구글에 암호화한 정보를 맡겨요. 바뀐 내용은 처리방침에서 확인할 수 있어요.</p>
+                <p class="date" id="web-date">시행일 <time datetime="2026-12-10">2026년 12월 10일</time></p>
+                <div class="actions">
+                  <button class="action action--secondary" type="button" data-dismiss>닫기</button>
+                  <a class="action action--primary" href="https://app.notion.com/p/42ad9f5dcd3081669d54e7783e058f93" target="_blank" rel="noopener" data-dismiss>자세히 보기</a>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+
+    <figure class="closed">
+      <figcaption class="state-label">닫은 뒤 <span class="dimensions">PC 웹</span></figcaption>
+      <div class="browser-window"><div class="web-surface" id="closed-screen"></div></div>
+    </figure>
+  </main>
+
+  <script>
+    if (/\/preview\/(index\.html)?$/.test(location.pathname)) {
+      document.querySelectorAll('[data-local-href]').forEach((link) => {
+        link.href = link.dataset.localHref;
+      });
+    }
+
+    const desktopHome = document.querySelector('#desktop-home');
+    const closedHome = desktopHome.cloneNode(true);
+    closedHome.removeAttribute('id');
+    closedHome.removeAttribute('aria-hidden');
+    closedHome.classList.remove('is-blurred');
+    document.querySelector('#closed-screen').append(closedHome);
+
+    document.querySelectorAll('.notice').forEach((notice) => {
+      function dismiss() {
+        notice.hidden = true;
+        const home = notice.previousElementSibling;
+        home.classList.remove('is-blurred');
+        home.removeAttribute('aria-hidden');
+      }
+
+      notice.addEventListener('click', (event) => {
+        if (event.target === notice || event.target.closest('[data-dismiss]')) dismiss();
+      });
+
+      notice.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') dismiss();
+      });
+    });
+  </script>
+</body>
+</html>
