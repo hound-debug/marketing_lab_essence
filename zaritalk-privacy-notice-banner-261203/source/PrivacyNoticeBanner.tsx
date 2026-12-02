@@ -150,6 +150,8 @@ const BannerRow = styled('div', {
   lineHeight: '18px',
   letterSpacing: '-0.01em',
   whiteSpace: 'nowrap',
+  // 360px 이하: 같은 문구를 2줄로(글자 크기 13px 유지), 띠 높이는 내용만큼
+  '@container (max-width: 360px)': { height: 'auto', minHeight: 48, paddingBlock: 6, whiteSpace: 'normal' },
 });
 
 const Message = styled('span', {
@@ -158,15 +160,7 @@ const Message = styled('span', {
   marginInlineEnd: 8,
   overflow: 'hidden',
   textOverflow: 'ellipsis',
-});
-
-const FullCopy = styled('span', {
-  '@container (max-width: 360px)': { display: 'none' },
-});
-
-const ShortCopy = styled('span', {
-  display: 'none',
-  '@container (max-width: 360px)': { display: 'inline' },
+  '@container (max-width: 360px)': { overflow: 'visible', textOverflow: 'clip', wordBreak: 'keep-all' },
 });
 
 const Details = styled('a', {
@@ -205,8 +199,7 @@ export function PrivacyNoticeBanner({
     <Region aria-label={PRIVACY_NOTICE_INBOX.title}>
       <BannerRow>
         <Message>
-          <FullCopy>개인정보 처리방침이 12월 10일부터 일부 바뀌어요</FullCopy>
-          <ShortCopy>처리방침이 12/10부터 일부 바뀌어요</ShortCopy>
+          개인정보 처리방침이 12월 10일부터 일부 바뀌어요
         </Message>
         <Details
           href={PRIVACY_POLICY_URL}

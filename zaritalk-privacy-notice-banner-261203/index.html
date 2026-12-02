@@ -85,10 +85,9 @@
       white-space: nowrap;
     }
     .banner-copy { min-width: 0; flex: 1 1 auto; margin-inline-end: 8px; overflow: hidden; text-overflow: ellipsis; }
-    .banner-copy-short { display: none; }
     @container (max-width: 360px) {
-      .banner-copy-full { display: none; }
-      .banner-copy-short { display: inline; }
+      .banner-row { height: auto; min-height: 48px; padding-block: 6px; white-space: normal; }
+      .banner-copy { overflow: visible; text-overflow: clip; word-break: keep-all; }
     }
     .banner-link { display: inline-flex; flex: none; align-items: center; min-height: 44px; color: var(--notice-link); font-weight: 500; text-underline-offset: 3px; }
     .icon-close { flex: 0 0 44px; display: grid; place-items: center; height: 44px; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; }
@@ -144,7 +143,7 @@
         <figcaption class="state-label">임대인 · 로그인 전 배치 참고 <span class="dimensions">390 × 844</span></figcaption>
       </figure>
       <figure id="narrow" class="narrow-state" data-home style="--capture: url('img/tenant-360.png'); --controls: url('img/tenant-360-controls.png'); --capture-width: 360px; --capture-height: 844px; --header: 58px; --controls-height: 178px;">
-        <figcaption class="state-label">360px 짧은 문구 <span class="dimensions">360 × 844</span></figcaption>
+        <figcaption class="state-label">360px · 같은 문구 2줄 <span class="dimensions">360 × 844</span></figcaption>
       </figure>
       <figure id="desktop" class="desktop-state" data-home style="--capture: url('img/tenant-1280.png'); --controls: url('img/tenant-1280-controls.png'); --capture-width: 1280px; --capture-height: 800px; --header: 58px; --controls-height: 178px;">
         <figcaption class="state-label">PC 웹 · 세입자 홈 <span class="dimensions">1280 × 800</span></figcaption>
@@ -163,7 +162,7 @@
           <div class="banner-row">
             <span class="banner-copy">
               <span class="banner-copy-full">개인정보 처리방침이 12월 10일부터 일부 바뀌어요</span>
-              <span class="banner-copy-short">처리방침이 12/10부터 일부 바뀌어요</span>
+              
             </span>
             <a class="banner-link" href="https://n.zaritalk.com/e7c27ba4657d4976aed8a46fa06fd7ff" target="_blank" rel="noopener noreferrer">자세히</a>
             <button class="icon-close" type="button" aria-label="개인정보 처리방침 안내 닫기">
