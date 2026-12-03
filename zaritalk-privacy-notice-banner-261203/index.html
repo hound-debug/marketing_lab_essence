@@ -68,9 +68,13 @@
       pointer-events: none;
     }
     .desktop-state .screen { background: #f1f3f6; }
+    [data-self-controls] .capture-controls { background: var(--capture) no-repeat; background-size: var(--capture-width) var(--capture-height); background-position: 0 100%; }
+    .group-title { grid-column: 1 / -1; margin: 12px 0 -12px; padding-top: 16px; border-top: 1px solid var(--border-default); font-size: 18px; line-height: 26px; }
+    .group-title small { display: block; color: var(--text-secondary); font-size: 13px; font-weight: 500; line-height: 20px; }
+    .pending { display: grid; place-items: center; aspect-ratio: 390 / 844; border: 1px dashed #c9ccd3; border-radius: 16px; color: var(--text-secondary); font-size: 14px; line-height: 22px; text-align: center; padding: 24px; }
 
     .banner { background: #e7e9ee; color: var(--text-secondary); }
-    .banner-slot { display: flex; justify-content: center; padding: 0 16px 8px; background: #f1f3f6; }
+    .banner-slot { display: flex; justify-content: center; padding: 0 16px 8px; background: var(--slot-bg, #f1f3f6); }
     .banner-slot .banner { display: inline-flex; border-radius: 16px; max-width: 100%; }
     .banner-row {
       display: flex;
@@ -124,7 +128,7 @@
   <main class="board">
     <header class="board-header">
       <h1>개인정보 처리방침 개정 안내 v4</h1>
-      <p style="flex-basis:100%;color:#747579;font-size:14px;line-height:22px">스크롤 없이 보이는 첫 화면 안(검색창 아래) · 화면 고정 없음 · 작은 회색 한 줄 · 꺽쇠(›)를 누르면 공지 내용으로 이동(공지사항 주소 확정 전이라 지금은 처리방침 주소) · 보지 않을 회원은 ✕를 누르면 사라지고 다시 안 보임 · 임대인 홈도 같은 규칙 · 하단 「이번 달 월세」 카드와 탭은 기존 앱 화면</p>
+      <p style="flex-basis:100%;color:#747579;font-size:14px;line-height:22px">스크롤 없이 보이는 첫 화면 안(검색창 아래) · 화면 고정 없음 · 작은 회색 한 줄 · 꺽쇠(›)를 누르면 공지 내용으로 이동(공지사항 주소 확정 전이라 지금은 처리방침 주소) · 보지 않을 회원은 ✕를 누르면 사라지고 다시 안 보임 · 세입자 모든 하단 탭·임대장부·마스터·자리스테이에 같은 규칙 · 하단 「이번 달 월세」 카드와 탭은 기존 앱 화면</p>
       <nav class="source-links" aria-label="시안 및 개발 자료">
         <a href="../zaritalk-privacy-notice-261203/" data-local-href="https://hound-debug.github.io/marketing_lab_essence/zaritalk-privacy-notice-261203/">v1 팝업 시안</a>
         <a href="source/PrivacyNoticeBanner.tsx" data-local-href="../PrivacyNoticeBanner.tsx">React 소스</a>
@@ -133,17 +137,35 @@
     </header>
 
     <div class="states">
+      <h2 class="group-title">세입자 <small>하단 탭 어디로 들어와도 첫 화면 안에 보임 · ✕나 ›를 한 번 누르면 모든 탭에서 사라짐</small></h2>
       <figure id="tenant" data-home style="--capture: url('img/tenant-390.png'); --controls: url('img/tenant-390-controls.png'); --capture-width: 390px; --capture-height: 844px; --header: 58px; --controls-height: 178px; --cut: 530px;">
-        <figcaption class="state-label">세입자 홈 · 첫 화면 <span class="dimensions">390 × 844</span></figcaption>
+        <figcaption class="state-label">홈 (/bill/working) <span class="dimensions">390 × 844</span></figcaption>
       </figure>
-      <figure id="narrow" data-home style="--capture: url('img/tenant-360.png'); --controls: url('img/tenant-360-controls.png'); --capture-width: 360px; --capture-height: 844px; --header: 58px; --controls-height: 178px; --cut: 530px;">
-        <figcaption class="state-label">360px <span class="dimensions">360 × 844</span></figcaption>
+      <figure id="refund" data-home data-self-controls style="--capture: url('img/tenant-refund-390.png'); --capture-width: 390px; --capture-height: 844px; --header: 0px; --controls-height: 92px; --cut: 284px; --slot-bg: #f8f8f9;">
+        <figcaption class="state-label">환급 탭 (/refund) <span class="dimensions">390 × 844</span></figcaption>
+      </figure>
+      <figure id="benefit" data-home data-self-controls style="--capture: url('img/tenant-benefit-390.png'); --capture-width: 390px; --capture-height: 844px; --header: 0px; --controls-height: 150px; --cut: 132px; --slot-bg: #f8f8f9;">
+        <figcaption class="state-label">혜택 탭 (/benefit) <span class="dimensions">390 × 844</span></figcaption>
+      </figure>
+      <figure id="estimate" data-home data-self-controls style="--capture: url('img/tenant-estimate-390.png'); --capture-width: 390px; --capture-height: 844px; --header: 0px; --controls-height: 155px; --cut: 137px; --slot-bg: #f3f5f7;">
+        <figcaption class="state-label">비교견적 탭 (/estimate) <span class="dimensions">390 × 844</span></figcaption>
       </figure>
       <figure id="closed" data-home data-closed style="--capture: url('img/tenant-390.png'); --controls: url('img/tenant-390-controls.png'); --capture-width: 390px; --capture-height: 844px; --header: 58px; --controls-height: 178px; --cut: 530px;">
         <figcaption class="state-label">✕ 누른 뒤 <span class="dimensions">390 × 844</span></figcaption>
       </figure>
+      <h2 class="group-title">임대장부 · 마스터 <small>로그인 회원 첫 화면 · 캡처 대기</small></h2>
+      <figure><figcaption class="state-label">임대장부(임대인) 홈</figcaption><div class="pending">로그인 후 캡처해 추가 예정<br>같은 규칙: 첫 화면 안 · 고정 없음 · 회색 한 줄 › ✕</div></figure>
+      <figure><figcaption class="state-label">마스터 홈</figcaption><div class="pending">로그인 후 캡처해 추가 예정<br>같은 규칙: 첫 화면 안 · 고정 없음 · 회색 한 줄 › ✕</div></figure>
+      <h2 class="group-title">자리스테이 · 단기임대 <small>지금 캡처는 로그인 전 화면 · 띠는 로그인 회원에게만 보임</small></h2>
+      <figure id="stay-guest" data-home style="--capture: url('img/stay-guest-390.png'); --capture-width: 390px; --capture-height: 844px; --header: 0px; --controls-height: 0px; --cut: 548px; --slot-bg: #ebf3f4;">
+        <figcaption class="state-label">자리스테이 게스트 (/guest) <span class="dimensions">390 × 844</span></figcaption>
+      </figure>
+      <figure id="stay-host" data-home style="--capture: url('img/stay-host-390.png'); --capture-width: 390px; --capture-height: 844px; --header: 0px; --controls-height: 0px; --cut: 578px; --slot-bg: #ffffff;">
+        <figcaption class="state-label">단기임대 호스트 (/host) <span class="dimensions">390 × 844</span></figcaption>
+      </figure>
+      <h2 class="group-title">PC 웹</h2>
       <figure id="desktop" class="desktop-state" data-home style="--capture: url('img/tenant-1280.png'); --controls: url('img/tenant-1280-controls.png'); --capture-width: 1280px; --capture-height: 800px; --header: 58px; --controls-height: 178px; --cut: 530px;">
-        <figcaption class="state-label">PC 웹 · 첫 화면 <span class="dimensions">1280 × 800</span></figcaption>
+        <figcaption class="state-label">세입자 홈 <span class="dimensions">1280 × 800</span></figcaption>
       </figure>
     </div>
   </main>
