@@ -84,6 +84,8 @@
     }
     .banner-copy { min-width: 0; color: inherit; text-decoration: none; overflow: hidden; text-overflow: ellipsis; display: inline-flex; align-items: center; min-height: 32px; }
     .banner-link { display: inline-flex; flex: none; align-items: center; min-height: 40px; color: var(--notice-link); font-weight: 400; text-underline-offset: 3px; }
+    .chevron { flex: none; margin-left: 2px; }
+    .divider { width: 1px; height: 12px; margin-left: 8px; background: #c9ccd3; }
     .icon-close { flex: 0 0 32px; display: grid; place-items: center; height: 32px; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; }
 
     .inbox-header { display: flex; align-items: center; gap: 12px; padding-inline: 16px; min-height: 56px; border-bottom: 1px solid var(--border-default); }
@@ -122,7 +124,7 @@
   <main class="board">
     <header class="board-header">
       <h1>개인정보 처리방침 개정 안내 v4</h1>
-      <p style="flex-basis:100%;color:#747579;font-size:14px;line-height:22px">스크롤 없이 보이는 첫 화면 안(검색창 아래) · 화면 고정 없음 · 작은 회색 한 줄 + ✕ · 「자세히」 없이 문장을 누르면 공지사항으로 이동(공지사항 주소 확정 전이라 지금은 처리방침 주소) · 임대인 홈도 같은 규칙 · 하단 「이번 달 월세」 카드와 탭은 기존 앱 화면</p>
+      <p style="flex-basis:100%;color:#747579;font-size:14px;line-height:22px">스크롤 없이 보이는 첫 화면 안(검색창 아래) · 화면 고정 없음 · 작은 회색 한 줄 · 꺽쇠(›)를 누르면 공지 내용으로 이동(공지사항 주소 확정 전이라 지금은 처리방침 주소) · 보지 않을 회원은 ✕를 누르면 사라지고 다시 안 보임 · 임대인 홈도 같은 규칙 · 하단 「이번 달 월세」 카드와 탭은 기존 앱 화면</p>
       <nav class="source-links" aria-label="시안 및 개발 자료">
         <a href="../zaritalk-privacy-notice-261203/" data-local-href="https://hound-debug.github.io/marketing_lab_essence/zaritalk-privacy-notice-261203/">v1 팝업 시안</a>
         <a href="source/PrivacyNoticeBanner.tsx" data-local-href="../PrivacyNoticeBanner.tsx">React 소스</a>
@@ -154,7 +156,8 @@
           <div class="banner-slot">
             <aside class="banner" aria-label="개인정보 처리방침 개정 안내">
           <div class="banner-row">
-            <a class="banner-copy" href="https://n.zaritalk.com/e7c27ba4657d4976aed8a46fa06fd7ff" target="_blank" rel="noopener noreferrer">개인정보처리방침이 변경됩니다</a>
+            <a class="banner-copy" href="https://n.zaritalk.com/e7c27ba4657d4976aed8a46fa06fd7ff" target="_blank" rel="noopener noreferrer" aria-label="개인정보처리방침 변경 공지 보기">개인정보처리방침이 변경됩니다<svg class="chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <span class="divider" aria-hidden="true"></span>
             <button class="icon-close" type="button" aria-label="개인정보 처리방침 안내 닫기">
               <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none">
                 <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
