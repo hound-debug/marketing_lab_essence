@@ -132,9 +132,14 @@ export const PRIVACY_NOTICE_INBOX = {
   body: '12월 10일부터 개인정보 처리방침이 일부 바뀌어요. 광고 효과 확인에 필요한 정보만, 원래 내용을 알아볼 수 없게 바꿔서 광고 파트너사(메타·카카오·구글)에 맡겨요. 원하지 않으시면 고객센터로 말씀해 주세요.',
 } as const;
 
+// v3(스티브 피드백): 홈 맨 아래(스크롤 끝) 문서 흐름에 둔다. position fixed·sticky(플로팅) 금지.
+// 하단 고정 버튼·탭에 가리지 않게 부모에서 그 높이만큼 아래 여백을 준다.
 const Region = styled('aside', {
   containerType: 'inline-size',
-  backgroundColor: '$primary03',
+  maxWidth: 640,
+  marginInline: 'auto',
+  borderRadius: 8,
+  backgroundColor: '$gray01',
 });
 
 const BannerRow = styled('div', {
@@ -142,16 +147,14 @@ const BannerRow = styled('div', {
   alignItems: 'center',
   boxSizing: 'border-box',
   maxWidth: 960,
-  height: 48,
+  height: 40,
   marginInline: 'auto',
   paddingInline: '12px 4px',
-  color: '$black',
-  fontSize: 13,
+  color: '$gray06',
+  fontSize: 12,
   lineHeight: '18px',
   letterSpacing: '-0.01em',
   whiteSpace: 'nowrap',
-  // 360px 이하: 같은 문구를 2줄로(글자 크기 13px 유지), 띠 높이는 내용만큼
-  '@container (max-width: 360px)': { height: 'auto', minHeight: 48, paddingBlock: 6, whiteSpace: 'normal' },
 });
 
 const Message = styled('span', {
@@ -160,16 +163,15 @@ const Message = styled('span', {
   marginInlineEnd: 8,
   overflow: 'hidden',
   textOverflow: 'ellipsis',
-  '@container (max-width: 360px)': { overflow: 'visible', textOverflow: 'clip', wordBreak: 'keep-all' },
 });
 
 const Details = styled('a', {
   display: 'inline-flex',
   flex: '0 0 auto',
   alignItems: 'center',
-  minHeight: 44,
-  color: '$deep-blue',
-  fontWeight: 500,
+  minHeight: 40,
+  color: '$gray06',
+  fontWeight: 400,
   textDecoration: 'underline',
   textUnderlineOffset: 3,
   '&:focus-visible': { outlineStyle: 'solid', outlineWidth: 2, outlineColor: '$primary01', outlineOffset: -2 },
@@ -178,8 +180,8 @@ const Details = styled('a', {
 const Close = styled('button', {
   display: 'grid',
   placeItems: 'center',
-  flex: '0 0 44px',
-  height: 44,
+  flex: '0 0 40px',
+  height: 40,
   border: 0,
   padding: 0,
   background: 'transparent',
@@ -199,7 +201,7 @@ export function PrivacyNoticeBanner({
     <Region aria-label={PRIVACY_NOTICE_INBOX.title}>
       <BannerRow>
         <Message>
-          개인정보 처리방침이 12월 10일부터 일부 바뀌어요
+          개인정보처리방침이 변경됩니다
         </Message>
         <Details
           href={PRIVACY_POLICY_URL}
@@ -212,7 +214,7 @@ export function PrivacyNoticeBanner({
         </Details>
         <Close type="button" aria-label="개인정보 처리방침 안내 닫기" onClick={dismiss}>
           {/* TODO(시드): 회사 24/close 아이콘의 실제 import로 교체. */}
-          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none">
             <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
           </svg>
         </Close>

@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>자리톡 · 개인정보 처리방침 개정 안내 v2</title>
+  <title>자리톡 · 개인정보 처리방침 개정 안내 v3</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
   <style>
     :root {
       --bg-default: #fff;
       --bg-subtle: #f8f8f9;
       --bg-brand: #2c7fff;
-      --notice-bg: #eaf2ff;
-      --notice-link: #1e45ac;
+      --notice-bg: #f8f8f9;
+      --notice-link: #747579;
       --text-primary: #222;
       --text-secondary: #747579;
       --border-default: #e7e7e8;
@@ -36,9 +36,7 @@
     .dimensions { color: var(--text-secondary); font-size: 12px; font-weight: 500; white-space: nowrap; }
     .states > figure { grid-column: span 2; width: 100%; max-width: 390px; justify-self: center; }
     .states > .narrow-state { max-width: 360px; }
-    #inbox { grid-column: 2 / 4; }
-    #closed { grid-column: 4 / 6; }
-    .states > .desktop-state { grid-column: 1 / -1; max-width: 1280px; grid-row: 2; }
+    .states > .desktop-state { grid-column: 1 / -1; max-width: 1280px; }
     .screen-viewport { width: 100%; container-type: inline-size; }
     .screen {
       width: var(--capture-width, 390px);
@@ -70,27 +68,24 @@
     }
     .desktop-state .screen { background: #f1f3f6; }
 
-    .banner { container-type: inline-size; flex: none; background: var(--notice-bg); }
-    .desktop-state .banner { width: 640px; align-self: center; }
+    .banner { container-type: inline-size; background: var(--notice-bg); color: var(--text-secondary); }
+    .banner-slot { padding: 0 16px calc(var(--controls-height, 0px) + 8px); }
+    .banner-slot .banner { border-radius: 8px; max-width: 640px; margin-inline: auto; }
     .banner-row {
       display: flex;
       align-items: center;
-      height: 48px;
+      height: 40px;
       max-width: 960px;
       margin-inline: auto;
       padding-inline: 12px 4px;
-      font-size: 13px;
+      font-size: 12px;
       line-height: 18px;
       letter-spacing: -.01em;
       white-space: nowrap;
     }
     .banner-copy { min-width: 0; flex: 1 1 auto; margin-inline-end: 8px; overflow: hidden; text-overflow: ellipsis; }
-    @container (max-width: 360px) {
-      .banner-row { height: auto; min-height: 48px; padding-block: 6px; white-space: normal; }
-      .banner-copy { overflow: visible; text-overflow: clip; word-break: keep-all; }
-    }
-    .banner-link { display: inline-flex; flex: none; align-items: center; min-height: 44px; color: var(--notice-link); font-weight: 500; text-underline-offset: 3px; }
-    .icon-close { flex: 0 0 44px; display: grid; place-items: center; height: 44px; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; }
+    .banner-link { display: inline-flex; flex: none; align-items: center; min-height: 40px; color: var(--notice-link); font-weight: 400; text-underline-offset: 3px; }
+    .icon-close { flex: 0 0 40px; display: grid; place-items: center; height: 40px; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; }
 
     .inbox-header { display: flex; align-items: center; gap: 12px; padding-inline: 16px; min-height: 56px; border-bottom: 1px solid var(--border-default); }
     .inbox-header h2 { font-size: 20px; line-height: 28px; }
@@ -114,8 +109,8 @@
 
     @media (max-width: 1050px) {
       .states { grid-template-columns: repeat(2, minmax(0, 390px)); justify-content: center; }
-      .states > figure, #inbox, #closed { grid-column: auto; }
-      .states > .desktop-state { grid-row: auto; }
+      .states > figure { grid-column: auto; }
+      .states > .desktop-state { grid-column: 1 / -1; }
     }
     @media (max-width: 670px) {
       .states { grid-template-columns: minmax(0, 390px); }
@@ -127,7 +122,8 @@
 <body>
   <main class="board">
     <header class="board-header">
-      <h1>개인정보 처리방침 개정 안내</h1>
+      <h1>개인정보 처리방침 개정 안내 v3</h1>
+      <p style="flex-basis:100%;color:#747579;font-size:14px;line-height:22px">홈 맨 아래(스크롤 끝)에 회색 한 줄 · 고정(플로팅) 없음 · 하단 「이번 달 월세」 카드와 탭은 기존 앱 화면입니다.</p>
       <nav class="source-links" aria-label="시안 및 개발 자료">
         <a href="../zaritalk-privacy-notice-261203/" data-local-href="https://hound-debug.github.io/marketing_lab_essence/zaritalk-privacy-notice-261203/">v1 팝업 시안</a>
         <a href="source/PrivacyNoticeBanner.tsx" data-local-href="../PrivacyNoticeBanner.tsx">React 소스</a>
@@ -137,19 +133,16 @@
 
     <div class="states">
       <figure id="tenant" data-home style="--capture: url('img/tenant-390.png'); --controls: url('img/tenant-390-controls.png'); --capture-width: 390px; --capture-height: 844px; --header: 58px; --controls-height: 178px;">
-        <figcaption class="state-label">세입자 홈 <span class="dimensions">390 × 844</span></figcaption>
+        <figcaption class="state-label">세입자 홈 · 첫 화면(띠 안 보임) <span class="dimensions">390 × 844</span></figcaption>
       </figure>
-      <figure id="lessor" data-home style="--capture: url('img/lessor-public-390.png'); --capture-width: 390px; --capture-height: 844px; --header: 66px;">
-        <figcaption class="state-label">임대인 · 로그인 전 배치 참고 <span class="dimensions">390 × 844</span></figcaption>
+      <figure id="tenant-end" data-home data-scroll-end style="--capture: url('img/tenant-390.png'); --controls: url('img/tenant-390-controls.png'); --capture-width: 390px; --capture-height: 844px; --header: 58px; --controls-height: 178px;">
+        <figcaption class="state-label">세입자 홈 · 맨 아래까지 내렸을 때 <span class="dimensions">390 × 844</span></figcaption>
       </figure>
-      <figure id="narrow" class="narrow-state" data-home style="--capture: url('img/tenant-360.png'); --controls: url('img/tenant-360-controls.png'); --capture-width: 360px; --capture-height: 844px; --header: 58px; --controls-height: 178px;">
-        <figcaption class="state-label">360px · 같은 문구 2줄 <span class="dimensions">360 × 844</span></figcaption>
+      <figure id="closed" data-home data-closed data-scroll-end style="--capture: url('img/tenant-390.png'); --controls: url('img/tenant-390-controls.png'); --capture-width: 390px; --capture-height: 844px; --header: 58px; --controls-height: 178px;">
+        <figcaption class="state-label">닫은 뒤 <span class="dimensions">390 × 844</span></figcaption>
       </figure>
-      <figure id="desktop" class="desktop-state" data-home style="--capture: url('img/tenant-1280.png'); --controls: url('img/tenant-1280-controls.png'); --capture-width: 1280px; --capture-height: 800px; --header: 58px; --controls-height: 178px;">
-        <figcaption class="state-label">PC 웹 · 세입자 홈 <span class="dimensions">1280 × 800</span></figcaption>
-      </figure>
-      <figure id="closed" data-home data-closed style="--capture: url('img/tenant-390.png'); --controls: url('img/tenant-390-controls.png'); --capture-width: 390px; --capture-height: 844px; --header: 58px; --controls-height: 178px;">
-        <figcaption class="state-label">배너 닫은 뒤 <span class="dimensions">390 × 844</span></figcaption>
+      <figure id="desktop" class="desktop-state" data-home data-scroll-end style="--capture: url('img/tenant-1280.png'); --controls: url('img/tenant-1280-controls.png'); --capture-width: 1280px; --capture-height: 800px; --header: 58px; --controls-height: 178px;">
+        <figcaption class="state-label">PC 웹 · 맨 아래까지 내렸을 때 <span class="dimensions">1280 × 800</span></figcaption>
       </figure>
     </div>
   </main>
@@ -158,21 +151,23 @@
     <div class="screen-viewport">
       <div class="screen">
         <div class="capture-header" aria-hidden="true"></div>
-        <aside class="banner" aria-label="개인정보 처리방침 개정 안내">
+        <div class="capture-body"><div class="capture-content" aria-hidden="true"></div>
+          <div class="banner-slot">
+            <aside class="banner" aria-label="개인정보 처리방침 개정 안내">
           <div class="banner-row">
             <span class="banner-copy">
-              <span class="banner-copy-full">개인정보 처리방침이 12월 10일부터 일부 바뀌어요</span>
-              
+              개인정보처리방침이 변경됩니다
             </span>
             <a class="banner-link" href="https://n.zaritalk.com/e7c27ba4657d4976aed8a46fa06fd7ff" target="_blank" rel="noopener noreferrer">자세히</a>
             <button class="icon-close" type="button" aria-label="개인정보 처리방침 안내 닫기">
-              <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none">
                 <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
               </svg>
             </button>
           </div>
         </aside>
-        <div class="capture-body" aria-hidden="true"><div class="capture-content"></div></div>
+          </div>
+        </div>
         <div class="capture-controls" aria-hidden="true"></div>
       </div>
     </div>
@@ -188,7 +183,7 @@
     const home = document.querySelector('#home');
     document.querySelectorAll('[data-home]').forEach((figure) => {
       const screen = home.content.cloneNode(true);
-      const banner = screen.querySelector('.banner');
+      const banner = screen.querySelector('.banner-slot');
       const details = screen.querySelector('.banner-link');
       const close = screen.querySelector('.icon-close');
       function dismiss() {
@@ -201,14 +196,12 @@
         if (event.button === 1) dismiss();
       });
       figure.append(screen);
+      if (figure.hasAttribute('data-scroll-end')) {
+        const body = figure.querySelector('.capture-body');
+        requestAnimationFrame(() => { body.scrollTop = body.scrollHeight; });
+      }
     });
 
-    document.querySelector('[data-unread]').addEventListener('click', (event) => {
-      const notification = event.currentTarget;
-      notification.removeAttribute('data-unread');
-      notification.querySelector('.unread-dot').hidden = true;
-      notification.querySelector('.visually-hidden').hidden = true;
-    });
   </script>
 </body>
 </html>
