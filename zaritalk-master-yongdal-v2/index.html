@@ -1,0 +1,891 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>용달이사 무료 견적 | 자리톡 마스터</title>
+<meta name="description" content="한 번 요청하고 여러 업체의 용달이사 견적을 무료로 비교해 보세요.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root {
+    --bg: #f8f8f9;
+    --white: #ffffff;
+    --black: #222222;
+    --gray900: #37383d;
+    --gray700: #747579;
+    --gray500: #b3b4b6;
+    --gray300: #dcdcdd;
+    --gray200: #e7e7e8;
+    --gray100: #f2f2f2;
+    --primary: #2c7fff;
+    --blue100: #eaf2ff;
+    --blue50: #f2f7ff;
+    --blue200: #dbe9ff;
+    --red: #ec767f;
+    --shadow: 0 0 7px 2px rgba(180, 180, 180, 0.05);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--black);
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .hero { padding: 8px 4px 24px; }
+  .hero-brand { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+  .hero-brand svg { width: 28px; height: 28px; flex: none; }
+  .hero-brand span { font-size: 17px; line-height: 24px; font-weight: 700; color: var(--primary); letter-spacing: -0.01em; }
+  .hero h1 { margin: 0; font-size: 24px; line-height: 34px; font-weight: 700; word-break: keep-all; }
+  .hero-call { color: var(--primary); }
+  .biz-info { margin-top: 32px; padding: 0 4px; font-size: 13px; line-height: 17px; color: var(--gray700); word-break: keep-all; }
+  .biz-info p { margin: 0; }
+  .biz-info a { color: var(--gray700); text-decoration: underline; }
+  main {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px 20px 48px;
+  }
+  h1 { font-size: 24px; font-weight: 700; line-height: 32px; margin: 0 0 8px; letter-spacing: -0.005em; }
+  .card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 28px 20px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s;
+  }
+  .card.active { box-shadow: 0 0 0 2px var(--primary), var(--shadow); }
+  .card h2 { font-size: 22px; font-weight: 700; line-height: 30px; margin: 0 0 16px; letter-spacing: -0.015em; }
+  .field { display: block; }
+  .req { color: var(--primary); margin-left: 2px; }
+  input[type="text"], input[type="tel"] {
+    width: 100%;
+    height: 48px;
+    font: inherit;
+    font-size: 16px;
+    padding: 0 16px;
+    border: 1px solid var(--gray200);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--black);
+    -webkit-appearance: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  input::placeholder { color: var(--gray500); font-size: 14px; font-weight: 500; letter-spacing: -0.01em; }
+  input:focus, .select:focus-visible, .card.active .select { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(44, 127, 255, 0.15); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    height: 44px; padding: 0 18px; border: 1px solid var(--gray200); border-radius: 999px;
+    background: var(--white); color: var(--gray900); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .chip[aria-pressed="true"] { background: var(--blue100); color: var(--primary); border-color: var(--primary); font-weight: 600; }
+  button.submit {
+    width: 100%; height: 56px; margin-top: 8px; border: 0; border-radius: 8px;
+    background: var(--primary); color: var(--white); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
+  }
+  button.submit:disabled { background: var(--gray200); color: var(--gray500); cursor: default; }
+  .select {
+    display: flex; align-items: center; justify-content: space-between; width: 100%; height: 48px; padding: 0 16px;
+    border: 1px solid var(--gray200); border-radius: 8px; background: var(--white); font: inherit; font-size: 16px; color: var(--black); cursor: pointer; text-align: left;
+  }
+  .select-text.placeholder { color: var(--gray500); }
+  .select-arrow { color: var(--gray700); flex: none; }
+  .sheet-root { position: fixed; inset: 0; z-index: 900; }
+  .sheet-overlay { position: absolute; inset: 0; background: rgba(34, 34, 34, 0.5); }
+  .sheet {
+    position: absolute; left: 0; right: 0; bottom: 0; max-width: 480px; margin: 0 auto; max-height: 90vh; display: flex; flex-direction: column;
+    background: var(--white); border-top-left-radius: 32px; border-top-right-radius: 32px; overflow: hidden;
+    animation: sheet-in 0.25s ease-out;
+  }
+  @keyframes sheet-in { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  @keyframes sheet-out { from { transform: translateY(0); } to { transform: translateY(100%); } }
+  @keyframes overlay-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes overlay-out { from { opacity: 1; } to { opacity: 0; } }
+  .sheet-overlay { animation: overlay-in 0.25s ease-out; }
+  .sheet-root.closing .sheet { animation: sheet-out 0.25s ease-in forwards; }
+  .sheet-root.closing .sheet-overlay { animation: overlay-out 0.25s ease-in forwards; pointer-events: none; }
+  .sheet-header { flex: none; padding: 32px 22px 16px; border-bottom: 1px solid var(--gray100); }
+  .sheet-title { font-size: 18px; font-weight: 700; line-height: 136%; letter-spacing: -0.015em; }
+  .sheet-body { display: flex; flex: 1; min-height: 0; height: 52vh; }
+  .sido-list { flex: 1; min-width: 140px; max-width: 160px; overflow-y: auto; border-right: 1px solid var(--gray200); }
+  .sigungu-list { flex: 1; min-width: 180px; overflow-y: auto; background: var(--bg); }
+  .sido-list, .sigungu-list { scrollbar-width: none; -ms-overflow-style: none; }
+  .sido-list::-webkit-scrollbar, .sigungu-list::-webkit-scrollbar { display: none; }
+  .sido-item, .sigungu-item {
+    display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 16px 12px 16px 28px;
+    border: 0; background: transparent; font: inherit; font-size: 16px; line-height: 136%; letter-spacing: -0.015em; color: var(--gray900); cursor: pointer; text-align: left;
+  }
+  .sido-item { background: var(--white); }
+  .sido-item[aria-pressed="true"] { background: var(--bg); }
+  .sido-item svg { color: var(--gray700); flex: none; }
+  .sigungu-item { border-bottom: 1px solid var(--gray100); }
+  .sigungu-item:last-child { border-bottom: 0; }
+  .item-selected { font-weight: 700; color: var(--primary); }
+  .radio { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--gray200); display: flex; align-items: center; justify-content: center; }
+  .radio.on { border: 0; background: var(--primary); }
+  .radio.on::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--white); }
+  .sheet-footer { flex: none; padding: 16px; border-top: 1px solid var(--gray100); background: var(--white); padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+  .sheet-selected { display: flex; align-items: center; gap: 8px; min-height: 34px; margin-bottom: 12px; font-size: 14px; line-height: 136%; letter-spacing: -0.01em; }
+  .sheet-selected-label { color: var(--gray700); flex: none; }
+  .sheet-selected-empty { color: var(--gray500); }
+  .sheet-chip { padding: 7px 12px; border-radius: 17px; border: 1px solid var(--blue200); background: var(--blue50); color: var(--primary); font-weight: 700; white-space: nowrap; }
+  .sheet-confirm {
+    width: 100%; padding: 12px 0; border: 0; border-radius: 8px; background: var(--primary); color: var(--white);
+    font: inherit; font-size: 18px; font-weight: 700; line-height: 164%; letter-spacing: -0.015em; cursor: pointer;
+  }
+  .sheet-confirm:disabled { background: var(--gray200); color: var(--gray500); cursor: default; }
+  .alert-root { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; }
+  .alert-overlay { position: absolute; inset: 0; background: rgba(34, 34, 34, 0.5); }
+  .alert-box {
+    position: relative; width: 312px; max-height: 90vh; overflow: auto;
+    background: var(--white); border-radius: 8px; padding: 16px;
+    animation: alert-in 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+  @keyframes alert-in { from { transform: scale(0.7); } to { transform: scale(1); } }
+  .alert-text { margin: 0; padding: 8px 0 16px; text-align: center; white-space: pre-wrap; word-break: keep-all; font-size: 16px; font-weight: 700; line-height: 136%; letter-spacing: -0.015em; }
+  .alert-text + .alert-sub { margin-top: -8px; }
+  .alert-sub { margin: 0 0 16px; text-align: center; font-size: 14px; font-weight: 400; line-height: 164%; letter-spacing: -0.01em; color: var(--gray900); white-space: pre-wrap; word-break: keep-all; }
+  .alert-btn {
+    width: 100%; padding: 12px 0; border: 0; border-radius: 8px; cursor: pointer;
+    background: var(--primary); color: var(--white); font: inherit; font-size: 14px; font-weight: 700; line-height: 164%; letter-spacing: -0.01em;
+  }
+  .phone-row { display: flex; gap: 8px; }
+  .phone-row input { flex: 1; min-width: 0; }
+  .cert-btn {
+    flex: none; height: 48px; padding: 0 14px; border: 1px solid var(--primary); border-radius: 8px;
+    background: var(--white); color: var(--primary); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  }
+  .cert-btn:disabled { border-color: var(--gray200); color: var(--gray500); cursor: default; }
+  .cert-field { position: relative; margin-top: 8px; }
+  .cert-field input { padding-right: 64px; letter-spacing: 0.2em; }
+  .cert-timer { position: absolute; right: 16px; top: 0; height: 48px; display: flex; align-items: center; font-size: 14px; font-weight: 500; color: var(--red); }
+  .agree-all { display: flex; align-items: center; gap: 10px; width: 100%; padding: 4px 0 16px; border: 0; border-bottom: 1px solid var(--gray100); background: transparent; font: inherit; font-size: 18px; font-weight: 700; color: var(--black); cursor: pointer; text-align: left; }
+  .agree-list { list-style: none; margin: 0; padding: 16px 0 8px; }
+  .agree-list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .agree-list li + li { margin-top: 16px; }
+  .agree-item { display: flex; align-items: center; gap: 10px; padding: 0; border: 0; background: transparent; font: inherit; font-size: 14px; color: var(--gray700); cursor: pointer; text-align: left; }
+  .agree-item[aria-checked="true"] { color: var(--black); }
+  .agree-check { flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--gray200); display: flex; align-items: center; justify-content: center; }
+  [aria-checked="true"] > .agree-check { background: var(--primary); }
+  .agree-check::after { content: ''; width: 8px; height: 4px; margin-top: -2px; border-left: 2px solid var(--white); border-bottom: 2px solid var(--white); transform: rotate(-45deg); }
+  .agree-box .alert-btn { margin-top: 16px; }
+  .agree-box .alert-btn:disabled { background: var(--gray200); color: var(--gray500); cursor: default; }
+  .hp { display: none; }
+  .hidden { display: none; }
+
+  html { scroll-behavior: smooth; }
+  [hidden] { display: none !important; }
+  main {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 0;
+    background: var(--white);
+  }
+  :where(a, button, summary):focus-visible {
+    outline: 2px solid #1e45ac;
+    outline-offset: 3px;
+  }
+  .icon-library { position: absolute; width: 0; height: 0; }
+  .preview-notice {
+    padding: 7px 12px;
+    background: var(--gray100);
+    color: var(--gray900);
+    font-size: 13px;
+    line-height: 18px;
+    text-align: center;
+  }
+  .hero { padding: 24px 24px 32px; }
+  .hero .hero-brand { margin-bottom: 28px; }
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(26px, 8.2vw, 36px);
+    line-height: 1.23;
+    letter-spacing: -.035em;
+    font-weight: 750;
+  }
+  .hero p, .content p {
+    margin: 12px 0 0;
+    color: var(--gray900);
+    font-size: 16px;
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+  .hero-art { display: block; width: 100%; height: auto; margin: 24px 0 16px; }
+  .cta {
+    display: grid;
+    min-height: 56px;
+    padding: 10px 16px;
+    place-items: center;
+    border-radius: 8px;
+    background: var(--primary);
+    color: var(--white);
+    text-align: center;
+    font-size: 16px;
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .content {
+    padding: 36px 24px;
+    border-top: 1px solid var(--gray100);
+  }
+  .tinted { background: var(--blue50); border-color: var(--blue100); }
+  .content h2 {
+    margin: 0;
+    font-size: 25px;
+    line-height: 1.30;
+    letter-spacing: -.027em;
+    word-break: keep-all;
+  }
+  .tiles { display: flex; align-items: stretch; gap: 10px; margin-top: 20px; }
+  .tile {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    justify-items: start;
+    align-content: center;
+    gap: 10px;
+    padding: 16px 13px;
+    border-radius: 12px;
+    border: 1px solid var(--blue200);
+    background: var(--white);
+    font-size: 15px;
+    word-break: keep-all;
+  }
+  .flow .tile { background: var(--blue50); }
+  .flow-arrow { flex: none; width: 20px; height: 20px; align-self: center; color: var(--primary); }
+  .icon { color: var(--primary); width: 26px; height: 26px; flex: none; }
+  .criteria { list-style: none; margin: 18px 0 0; padding: 0; }
+  .criteria li { display: flex; align-items: start; gap: 10px; padding: 12px 0; }
+  .criteria li + li { border-top: 1px solid var(--gray100); }
+  .criteria span { display: block; margin-top: 4px; color: var(--gray700); font-size: 15px; line-height: 1.45; word-break: keep-all; }
+  .compact li { align-items: center; }
+  .question {
+    display: flex;
+    align-items: start;
+    gap: 10px;
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 12px;
+    background: var(--blue100);
+  }
+  .question p { margin: 0; font-size: 15px; font-weight: 650; }
+  .example { margin: 20px 0 0; border: 1px solid var(--blue200); }
+  .example h3 { margin: 0 0 16px; font-size: 22px; }
+  .example .chip { display: inline-flex; align-items: center; cursor: inherit; }
+  .example .example-selected { background: var(--blue100); color: #1e45ac; border-color: var(--primary); font-weight: 650; }
+  .timeline { list-style: none; counter-reset: steps; padding: 0; margin: 22px 0 0; }
+  .timeline li { position: relative; counter-increment: steps; padding: 0 0 22px 44px; }
+  .timeline li:last-child { padding-bottom: 0; }
+  .timeline li:not(:last-child)::after {
+    position: absolute;
+    content: "";
+    left: 14px;
+    top: 30px;
+    bottom: 0;
+    width: 2px;
+    background: var(--blue200);
+  }
+  .timeline li::before {
+    position: absolute;
+    content: counter(steps);
+    top: 0;
+    left: 0;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--blue200);
+    color: #1e45ac;
+    font-size: 14px;
+    font-weight: 750;
+  }
+  .timeline strong { display: block; padding-top: 4px; font-size: 17px; }
+  .timeline p { margin: 4px 0 0; font-size: 15px; }
+  .faq h2 { margin-bottom: 18px; }
+  .faq details {
+    background: var(--white);
+    border: 1px solid var(--blue200);
+    border-radius: 12px;
+    margin-top: 8px;
+    padding: 0 14px;
+  }
+  .faq summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 10px 0;
+    cursor: pointer;
+    font-weight: 650;
+    list-style: none;
+    word-break: keep-all;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "";
+    flex: none;
+    width: 7px;
+    height: 7px;
+    margin-right: 3px;
+    border: solid var(--gray700);
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+  .faq details[open] summary::after { transform: rotate(225deg); }
+  .faq details p { margin: 0; padding: 0 0 14px; font-size: 15px; }
+  .intake-area { padding: 28px 20px 16px; background: var(--bg); }
+  .intake-area > h2 { font-size: 25px; margin: 0 4px 14px; }
+  #intake { scroll-margin-top: 16px; }
+  .terms-trigger {
+    display: block;
+    min-height: 40px;
+    margin: 4px auto 0;
+    background: none;
+    border: 0;
+    color: var(--gray700);
+    font: inherit;
+    font-size: 14px;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .biz-info {
+    margin: 0;
+    padding: 8px 24px 26px;
+    background: var(--bg);
+    font-size: 13px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  .floating {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 50;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 10px 20px calc(10px + env(safe-area-inset-bottom));
+    background: var(--white);
+    box-shadow: 0 -1px 0 var(--gray200), 0 -4px 16px rgba(34, 34, 34, .06);
+  }
+  .floating .cta { min-height: 52px; }
+  .sido-list, .sigungu-list { min-width: 0; }
+  .sheet-chip { white-space: normal; }
+  .alert-box { width: min(312px, calc(100% - 32px)); }
+  @media (max-width: 359px) {
+    .hero, .content { padding-inline: 18px; }
+    .intake-area { padding-inline: 16px; }
+    .intake-area .card { padding-inline: 14px; }
+  }
+  @media (min-width: 481px) { .floating { display: none; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<main>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-request" viewBox="0 0 28 28">
+      <rect x="6" y="4" width="16" height="20" rx="3" fill="#dbe9ff"/>
+      <path d="M10 9h8m-8 5h8m-8 5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-compare" viewBox="0 0 28 28">
+      <rect x="4" y="4" width="14" height="17" rx="3" fill="#dbe9ff"/>
+      <rect x="10" y="8" width="14" height="17" rx="3" fill="white" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M14 13h6m-6 4h6m-6 4h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-box" viewBox="0 0 28 28">
+      <path d="m5 9 9-4 9 4v11l-9 4-9-4V9Z" fill="#dbe9ff" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="m5 9 9 4 9-4m-9 4v11m-5-17 9 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-home" viewBox="0 0 28 28">
+      <path d="m4 13 10-8 10 8h-3v10H7V13H4Z" fill="#dbe9ff" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M12 23v-7h4v7" fill="white" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 28 28">
+      <circle cx="14" cy="14" r="10" fill="#eaf2ff"/>
+      <path d="m10 14 2.5 2.5L18 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+  <div class="preview-notice">시안 미리보기 · 실제 접수되지 않습니다</div>
+
+  <header class="hero" aria-labelledby="hero-title">
+    <div class="hero-brand">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M24.2725 39H15.7275C7.59383 39 1 32.407 1 24.2725V15.7275C1 7.593 7.59383 1 15.7275 1H24.2725C32.407 1 39 7.593 39 15.7275V24.2725C39 32.407 32.407 39 24.2725 39Z" fill="#2c7fff"/><path fill-rule="evenodd" clip-rule="evenodd" d="M27.6154 21.6363C27.6154 22.1532 27.2024 22.5715 26.6922 22.5715H26C25.4898 22.5715 25.0769 22.1532 25.0769 21.6363V18.3637C25.0769 17.8469 25.4898 17.4286 26 17.4286H26.6922C27.2024 17.4286 27.6154 17.8469 27.6154 18.3637V21.6363ZM21.6924 21.6338C21.6924 22.1515 21.2778 22.5715 20.7667 22.5715H20.0796C19.5685 22.5715 19.1539 22.1515 19.1539 21.6338V18.3663C19.1539 17.8477 19.5685 17.4286 20.0796 17.4286H20.7667C21.2778 17.4286 21.6924 17.8477 21.6924 18.3663V21.6338ZM30.4991 15.1152L21.2811 8.54772C20.5805 7.81743 19.4195 7.81743 18.7189 8.54772L9.50092 15.1152C9.17938 15.4503 9 15.8995 9 16.3658V26.8573V27.6296V31.6367C9 31.9384 9.35792 32.1082 9.60331 31.923L12.795 29.4287H29.2197C30.2029 29.4287 31 28.623 31 27.6296V16.3658C31 15.8995 30.8206 15.4503 30.4991 15.1152Z" fill="white"/></svg>
+      <span>자리톡 마스터</span>
+    </div>
+    <h1 id="hero-title">내 짐 기준으로 용달이사,<br><span class="hero-call">얼마 들까요?</span></h1>
+    <p>한 번 요청하고 여러 업체의 용달이사 견적을 무료로 비교해 보세요.</p>
+    <svg class="hero-art" viewBox="0 0 342 174" fill="none" aria-hidden="true">
+      <rect width="342" height="174" rx="16" fill="#EAF2FF"/>
+      <path d="M28 140h285" stroke="#CADFFF" stroke-width="2" stroke-linecap="round"/>
+      <path d="M36 125V82h46v43M49 82V61h33v21M89 125V43h40v82M98 57h6m10 0h6m-22 14h6m10 0h6m-22 14h6m10 0h6m-22 14h6m10 0h6M47 94h7m12 0h7m-26 14h7m12 0h7" stroke="#CADFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M64 115h40v25H64z" fill="#B6D3FF"/><path d="M79 115h10v10H79z" fill="#fff"/>
+      <rect x="107" y="63" width="113" height="59" rx="7" fill="#fff" stroke="#2C7FFF" stroke-width="2"/>
+      <path d="M220 80h36a8 8 0 0 1 6.5 3.3L278 104v23h-58V80Z" fill="#2C7FFF"/>
+      <path d="M230 88h24l11 15h-35V88Z" fill="#DBE9FF"/>
+      <path d="M107 114h113v17H107a5 5 0 0 1-5-5v-7a5 5 0 0 1 5-5Z" fill="#2C7FFF"/>
+      <path d="M221 120h57v11h-57z" fill="#2C7FFF"/>
+      <circle cx="132" cy="132" r="13" fill="#1E45AC"/><circle cx="132" cy="132" r="5" fill="#DBE9FF"/>
+      <circle cx="248" cy="132" r="13" fill="#1E45AC"/><circle cx="248" cy="132" r="5" fill="#DBE9FF"/>
+      <path d="m148 82 16-7 16 7v17l-16 7-16-7V82Zm0 0 16 7m0 0 16-7m-16 7v17m-8-27 16 7" stroke="#2C7FFF" stroke-width="1.8" stroke-linejoin="round"/>
+      <rect x="254" y="25" width="48" height="40" rx="10" fill="#fff" stroke="#B6D3FF" stroke-width="2"/>
+      <path d="m269 45 6 6 12-12" stroke="#2C7FFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <a class="cta" href="#intake">무료 견적 받기</a>
+  </header>
+
+  <section class="content" aria-labelledby="compare-title">
+    <h2 id="compare-title">한 번 요청하고<br>받은 견적을 비교해 보세요</h2>
+    <p>용달 업체마다 전화 돌리지 않아도 돼요. 자리톡 마스터에서 한 번에 요청하세요.</p>
+    <div class="tiles flow">
+      <div class="tile">
+        <svg class="icon" aria-hidden="true"><use href="#icon-request"/></svg>
+        <strong>한 번 요청</strong>
+      </div>
+      <svg class="flow-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="tile">
+        <svg class="icon" aria-hidden="true"><use href="#icon-compare"/></svg>
+        <strong>받은 견적 비교</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="content tinted" aria-labelledby="loads-title">
+    <h2 id="loads-title">가구·가전 몇 개도<br>견적을 요청할 수 있어요</h2>
+    <p>가구·가전 몇 개부터 원룸 짐까지, 옮길 짐을 고르고 용달 견적을 요청해 보세요.</p>
+    <div class="tiles">
+      <div class="tile">
+        <svg class="icon" aria-hidden="true"><use href="#icon-box"/></svg>
+        <strong>가구·가전 몇 개</strong>
+      </div>
+      <div class="tile">
+        <svg class="icon" aria-hidden="true"><use href="#icon-home"/></svg>
+        <strong>원룸 짐</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="content" aria-labelledby="criteria-title">
+    <h2 id="criteria-title">금액과 작업 범위를<br>같은 기준으로 비교하세요</h2>
+    <p>업체마다 조건을 다시 설명하다 보면 비교할 항목을 빠뜨리기 쉬워요. 한 번 요청하고 받은 견적에서 아래 내용을 확인해 보세요.</p>
+    <ul class="criteria">
+      <li><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg><div><strong>이동 거리</strong><span>출발지에서 도착지까지 얼마나 먼가요?</span></div></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg><div><strong>양쪽 층과 엘리베이터</strong><span>출발지와 도착지에서 계단을 이용하나요?</span></div></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#icon-check"/></svg><div><strong>짐의 크기와 운반 범위</strong><span>큰 짐이나 집 안까지 옮기는 작업도 포함되나요?</span></div></li>
+    </ul>
+  </section>
+
+  <section class="content tinted" aria-labelledby="extra-title">
+    <h2 id="extra-title">추가 비용은<br>이사 전에 확인하세요</h2>
+    <p>계단이나 추가 인력이 필요한 경우 얼마가 달라지는지, 견적을 보낸 업체에 미리 물어보세요.</p>
+    <div class="question">
+      <svg class="icon" aria-hidden="true"><use href="#icon-request"/></svg>
+      <p>“견적에 어떤 작업이 포함되나요?<br>따로 내야 하는 비용이 있나요?”</p>
+    </div>
+  </section>
+
+  <section class="content" aria-labelledby="scope-title">
+    <h2 id="scope-title">기사님이 어디까지 옮겨 주나요?</h2>
+    <p>견적을 받은 뒤 누가 작업하고, 어떤 도움을 받을 수 있는지 업체에 확인해 보세요.</p>
+    <ul class="criteria compact">
+      <li><svg class="icon" aria-hidden="true"><use href="#icon-box"/></svg><strong>차에 싣고 내리는 작업</strong></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#icon-home"/></svg><strong>집 안까지 옮기는 작업</strong></li>
+    </ul>
+  </section>
+
+  <section class="content tinted" aria-labelledby="proof-title">
+    <h2 id="proof-title">요청 화면에서<br>옮길 짐을 골라 주세요</h2>
+    <p>가구나 가전 몇 개만 옮기나요? 요청 화면에서 ‘가구·가전 몇 개’를 선택할 수 있어요.</p>
+    <div class="card example">
+      <h3>뭘 옮기세요?</h3>
+      <div class="chips" id="load-example"></div>
+    </div>
+  </section>
+
+  <section class="content" aria-labelledby="steps-title">
+    <h2 id="steps-title">견적을 요청하면<br>그다음에 무슨 일이 있나요?</h2>
+    <ol class="timeline">
+      <li><strong>이사 조건 선택</strong><p>옮길 짐, 시점, 출발 지역을 선택하세요.</p></li>
+      <li><strong>휴대전화 인증 후 요청</strong><p>휴대전화를 인증하고 견적을 요청하세요.</p></li>
+      <li><strong>알림톡으로 접수 내역 확인</strong><p>접수 후 요청 내역은 알림톡으로 안내해 드려요.</p></li>
+      <li><strong>받은 견적 비교</strong><p>견적을 받으면 금액과 작업 조건을 비교해 보세요.</p></li>
+    </ol>
+  </section>
+
+  <section class="content tinted faq" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+    <details><summary>견적을 받는 데 돈이 드나요?</summary><p>견적 받기까지 무료예요.</p></details>
+    <details><summary>가전 하나만 옮겨도 되나요?</summary><p>‘가구·가전 몇 개’를 선택해 견적을 요청할 수 있어요.</p></details>
+    <details><summary>최종 이사비는 어떻게 확인하나요?</summary><p>일정을 정하기 전에 운반 범위, 별도 비용, 최종 금액을 업체에 확인해 보세요.</p></details>
+  </section>
+
+  <section class="intake-area" aria-labelledby="intake-title">
+    <h2 id="intake-title">용달이사 견적 요청</h2>
+  <form id="intake" method="post" novalidate>
+
+    <div id="categories" hidden></div>
+
+    <section class="card">
+      <h2>뭘 옮기세요?</h2>
+      <div class="chips" id="load" role="group" aria-label="뭘 옮기세요?" data-options="가구·가전 몇 개|원룸 짐|투룸 이상|오토바이"></div>
+    </section>
+
+    <section class="card">
+      <h2>언제 옮기세요?</h2>
+      <div class="chips" id="when" role="group" aria-label="언제 옮기세요?" data-options="이번 주|다음 주|아직 몰라요"></div>
+    </section>
+
+    <section class="card">
+      <h2>출발 지역<span class="req">*</span></h2>
+      <button type="button" class="select" id="region-open" aria-haspopup="dialog" aria-controls="region-sheet">
+        <span class="select-text placeholder" id="region-text">지역을 선택해 주세요</span>
+        <svg class="select-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <input type="hidden" name="address" />
+    </section>
+
+    <section class="card">
+      <h2>전화번호<span class="req">*</span></h2>
+      <div class="phone-row">
+        <input type="tel" name="phone" inputmode="numeric" placeholder="01012345678" autocomplete="tel" aria-label="휴대폰 번호" />
+        <button type="button" class="cert-btn" id="cert-send">인증번호 받기</button>
+      </div>
+      <div class="cert-field hidden" id="cert-field">
+        <input type="tel" name="certNum" inputmode="numeric" maxlength="4" placeholder="인증번호 4자리" autocomplete="one-time-code" aria-label="인증번호" />
+        <span class="cert-timer" id="cert-timer"></span>
+      </div>
+      <label class="hp">웹사이트 <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+    </section>
+
+    <button class="submit" type="submit" id="submit-btn">무료 견적 받기</button>
+  </form>
+    <button type="button" class="terms-trigger" id="agree-open" aria-haspopup="dialog" aria-controls="agree">약관 동의 항목 보기</button>
+  </section>
+
+  <div class="sheet-root hidden" id="region-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet-overlay" id="region-close"></div>
+    <div class="sheet">
+      <div class="sheet-header"><span class="sheet-title" id="sheet-title">지역 선택</span></div>
+      <div class="sheet-body">
+        <div class="sido-list" id="sido-list"></div>
+        <div class="sigungu-list" id="sigungu-list" role="radiogroup"></div>
+      </div>
+      <div class="sheet-footer">
+        <div class="sheet-selected"><span class="sheet-selected-label">선택 지역</span><span id="sheet-selected-value" class="sheet-selected-empty">시/도와 시군구를 선택해주세요</span></div>
+        <button type="button" class="sheet-confirm" id="region-confirm" disabled>확인</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert-root hidden" id="alert" role="alertdialog" aria-modal="true" aria-labelledby="alert-text">
+    <div class="alert-overlay"></div>
+    <div class="alert-box">
+      <p class="alert-text" id="alert-text"></p>
+      <p class="alert-sub hidden" id="alert-sub"></p>
+      <button type="button" class="alert-btn" id="alert-ok">확인</button>
+    </div>
+  </div>
+
+  <div class="alert-root hidden" id="agree" role="dialog" aria-modal="true" aria-label="약관 동의">
+    <div class="alert-overlay"></div>
+    <div class="alert-box agree-box">
+      <button type="button" class="agree-all" id="agree-all" role="checkbox" aria-checked="false"><span class="agree-check"></span>전체 동의하기</button>
+      <ul class="agree-list" id="agree-list"></ul>
+      <button type="button" class="alert-btn" id="agree-ok" disabled>확인</button>
+    </div>
+  </div>
+
+  <footer class="biz-info">
+    <p>주식회사 자리컴퍼니 | 대표 : 박병종</p>
+    <p>사업자번호 : 407-87-00105 | 통신판매번호 : 2021-서울성동-02797</p>
+    <p>서울 성동구 성수일로1길 1, 5층 | 고객센터 : 1644-8596 | cx@zaritalk.com</p>
+  </footer>
+  <div class="floating" id="floating" hidden>
+    <a class="cta" href="#intake">무료 견적 받기</a>
+  </div>
+</main>
+<script>
+const PREVIEW = true;
+const $ = (selector) => document.querySelector(selector);
+
+const AGREE_ITEMS = [
+  { key: 'overFourteen', label: '[필수] 만 14세 이상입니다', required: true },
+  { key: 'termsOfService', label: '[필수] 이용약관 동의', required: true },
+  { key: 'privacy', label: '[필수] 개인정보 수집 및 이용동의', required: true },
+  { key: 'agreeMarketing', label: '[선택] 마케팅 정보 활용 동의', required: false },
+  { key: 'agreeBenefitNotification', label: '[선택] 혜택 알림 수신 동의', required: false },
+];
+const REGIONS = [{"name":"서울특별시","short":"서울","list":["강남구","강동구","강북구","강서구","관악구","광진구","구로구","금천구","노원구","도봉구","동대문구","동작구","마포구","서대문구","서초구","성동구","성북구","송파구","양천구","영등포구","용산구","은평구","종로구","중구","중랑구"]},{"name":"부산광역시","short":"부산","list":["강서구","금정구","기장군","남구","동구","동래구","부산진구","북구","사상구","사하구","서구","수영구","연제구","영도구","중구","해운대구"]},{"name":"대구광역시","short":"대구","list":["군위군","남구","달서구","달성군","동구","북구","서구","수성구","중구"]},{"name":"인천광역시","short":"인천","list":["강화군","검단구","계양구","남동구","미추홀구","부평구","서해구","연수구","영종구","옹진군","제물포구"]},{"name":"전남광주통합특별시","short":"전남광주","list":["광산구","남구","동구","북구","서구","강진군","고흥군","곡성군","광양시","구례군","나주시","담양군","목포시","무안군","보성군","순천시","신안군","여수시","영광군","영암군","완도군","장성군","장흥군","진도군","함평군","해남군","화순군"]},{"name":"대전광역시","short":"대전","list":["대덕구","동구","서구","유성구","중구"]},{"name":"울산광역시","short":"울산","list":["남구","동구","북구","울주군","중구"]},{"name":"세종특별자치시","short":"세종","list":["세종특별자치시"]},{"name":"경기도","short":"경기","list":["가평군","고양시","과천시","광명시","광주시","구리시","군포시","김포시","남양주시","동두천시","부천시","성남시","수원시","시흥시","안산시","안성시","안양시","양주시","양평군","여주시","연천군","오산시","용인시","의왕시","의정부시","이천시","파주시","평택시","포천시","하남시","화성시"]},{"name":"강원특별자치도","short":"강원","list":["강릉시","고성군","동해시","삼척시","속초시","양구군","양양군","영월군","원주시","인제군","정선군","철원군","춘천시","태백시","평창군","홍천군","화천군","횡성군"]},{"name":"충청북도","short":"충북","list":["괴산군","단양군","보은군","영동군","옥천군","음성군","제천시","증평군","진천군","청주시","충주시"]},{"name":"충청남도","short":"충남","list":["계룡시","공주시","금산군","논산시","당진시","보령시","부여군","서산시","서천군","아산시","예산군","천안시","청양군","태안군","홍성군"]},{"name":"전북특별자치도","short":"전북","list":["고창군","군산시","김제시","남원시","무주군","부안군","순창군","완주군","익산시","임실군","장수군","전주시","정읍시","진안군"]},{"name":"경상북도","short":"경북","list":["경산시","경주시","고령군","구미시","김천시","문경시","봉화군","상주시","성주군","안동시","영덕군","영양군","영주시","영천시","예천군","울릉군","울진군","의성군","청도군","청송군","칠곡군","포항시"]},{"name":"경상남도","short":"경남","list":["거제시","거창군","고성군","김해시","남해군","밀양시","사천시","산청군","양산시","의령군","진주시","창녕군","창원시","통영시","하동군","함안군","함양군","합천군"]},{"name":"제주특별자치도","short":"제주","list":["제주시","서귀포시"]}];
+const regionLabel = (sido, sigungu) => (sigungu === sido.name ? sido.short : `${sido.short} ${sigungu}`);
+
+const region = { activeSido: null, selectedLabel: null, confirmedLabel: null };
+
+function chip(label, pressed, onClick) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'chip';
+  b.textContent = label;
+  b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+  b.addEventListener('click', onClick);
+  return b;
+}
+
+const cards = [...document.querySelectorAll('#intake .card')];
+const activateCard = (card) => cards.forEach((c) => c.classList.toggle('active', c === card));
+cards.forEach((card) => {
+  card.addEventListener('pointerdown', () => activateCard(card));
+  card.addEventListener('focusin', () => activateCard(card));
+});
+
+function renderSheet() {
+  const sidoBox = $('#sido-list');
+  const sggBox = $('#sigungu-list');
+  sidoBox.innerHTML = '';
+  sggBox.innerHTML = '';
+  const selectedSido = REGIONS.find((s) => s.list.some((g) => regionLabel(s, g) === region.selectedLabel));
+  REGIONS.forEach((sido) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sido-item';
+    b.setAttribute('aria-pressed', region.activeSido === sido.name ? 'true' : 'false');
+    const t = document.createElement('span');
+    t.textContent = sido.short;
+    if (selectedSido && selectedSido.name === sido.name) t.className = 'item-selected';
+    b.appendChild(t);
+    b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    b.addEventListener('click', () => { region.activeSido = sido.name; renderSheet(); });
+    sidoBox.appendChild(b);
+  });
+  const active = REGIONS.find((s) => s.name === region.activeSido);
+  if (active) {
+    active.list.forEach((sigungu) => {
+      const label = regionLabel(active, sigungu);
+      const isSelected = region.selectedLabel === label;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sigungu-item';
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+      const t = document.createElement('span');
+      t.textContent = sigungu;
+      if (isSelected) t.className = 'item-selected';
+      const r = document.createElement('span');
+      r.className = isSelected ? 'radio on' : 'radio';
+      b.appendChild(t);
+      b.appendChild(r);
+      b.addEventListener('click', () => { region.selectedLabel = label; renderSheet(); });
+      sggBox.appendChild(b);
+    });
+  }
+  const v = $('#sheet-selected-value');
+  if (region.selectedLabel) { v.textContent = region.selectedLabel; v.className = 'sheet-chip'; }
+  else { v.textContent = '시/도와 시군구를 선택해주세요'; v.className = 'sheet-selected-empty'; }
+  $('#region-confirm').disabled = !region.selectedLabel;
+}
+
+function openSheet() {
+  region.selectedLabel = region.confirmedLabel;
+  region.activeSido = (REGIONS.find((s) => s.list.some((g) => regionLabel(s, g) === region.confirmedLabel)) || {}).name || null;
+  renderSheet();
+  $('#region-sheet').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  $('#sido-list button').focus({ preventScroll: true });
+}
+
+function closeSheet() {
+  const root = $('#region-sheet');
+  if (root.classList.contains('closing')) return;
+  root.classList.add('closing');
+  root.querySelector('.sheet').addEventListener('animationend', () => {
+    root.classList.remove('closing');
+    root.classList.add('hidden');
+    document.body.style.overflow = '';
+    $('#region-open').focus({ preventScroll: true });
+  }, { once: true });
+}
+
+$('#region-open').addEventListener('click', openSheet);
+$('#region-close').addEventListener('click', closeSheet);
+$('#region-confirm').addEventListener('click', () => {
+  if (!region.selectedLabel) return;
+  region.confirmedLabel = region.selectedLabel;
+  const text = $('#region-text');
+  text.textContent = region.confirmedLabel;
+  text.className = 'select-text';
+  document.querySelector('input[name=address]').value = region.confirmedLabel;
+  closeSheet();
+});
+
+let alertReturnFocus;
+
+function showAlert(text, subText) {
+  alertReturnFocus = document.activeElement;
+  $('#alert-text').textContent = text;
+  $('#alert-sub').textContent = subText || '';
+  $('#alert-sub').classList.toggle('hidden', !subText);
+  $('#alert').classList.remove('hidden');
+  $('#alert-ok').focus();
+}
+function closeAlert() {
+  $('#alert').classList.add('hidden');
+  alertReturnFocus?.focus({ preventScroll: true });
+}
+$('#alert-ok').addEventListener('click', closeAlert);
+
+const intake = $('#intake');
+const phoneInput = intake.elements.phone;
+const certButton = $('#cert-send');
+const phoneValue = () => phoneInput.value.replace(/[^0-9]/g, '');
+const isValidPhone = (phone) => /^01[016789][0-9]{7,8}$/.test(phone);
+let previewPhone = '';
+
+certButton.addEventListener('click', () => {
+  if (!PREVIEW) return;
+  const phone = phoneValue();
+  if (!isValidPhone(phone)) {
+    showAlert('휴대폰 번호를 확인해 주세요.');
+    return;
+  }
+  previewPhone = phone;
+  certButton.textContent = '인증 건너뜀';
+  showAlert('미리보기에서는 인증을 건너뜁니다');
+});
+
+phoneInput.addEventListener('input', () => {
+  if (phoneValue() !== previewPhone) {
+    previewPhone = '';
+    certButton.textContent = '인증번호 받기';
+  }
+});
+
+intake.addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (!PREVIEW) return;
+  if (!intake.elements.address.value.trim()) {
+    showAlert('지역을 선택해 주세요.');
+    return;
+  }
+  const phone = phoneValue();
+  if (!isValidPhone(phone)) {
+    showAlert('휴대폰 번호를 확인해 주세요.');
+    return;
+  }
+  if (previewPhone !== phone) {
+    showAlert('휴대폰 인증을 해 주세요.', '인증번호 받기를 눌러 주세요.');
+    return;
+  }
+  showAlert('시안 제출이 완료됐어요', '실제 견적 요청은 접수되지 않았어요.');
+  intake.reset();
+  region.confirmedLabel = null;
+  $('#region-text').textContent = '지역을 선택해 주세요';
+  $('#region-text').className = 'select-text placeholder';
+  previewPhone = '';
+  certButton.textContent = '인증번호 받기';
+  intake.querySelectorAll('.chip').forEach((button) => button.setAttribute('aria-pressed', 'false'));
+  activateCard(null);
+});
+
+const agree = Object.fromEntries(AGREE_ITEMS.map((item) => [item.key, false]));
+function renderAgree() {
+  const list = $('#agree-list');
+  list.innerHTML = '';
+  AGREE_ITEMS.forEach((item) => {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'agree-item';
+    b.setAttribute('role', 'checkbox');
+    b.setAttribute('aria-checked', agree[item.key] ? 'true' : 'false');
+    b.innerHTML = '<span class="agree-check"></span>';
+    b.appendChild(document.createTextNode(item.label));
+    b.addEventListener('click', () => {
+      agree[item.key] = !agree[item.key];
+      renderAgree();
+      list.children[AGREE_ITEMS.indexOf(item)].firstElementChild.focus();
+    });
+    li.appendChild(b);
+    list.appendChild(li);
+  });
+  const all = AGREE_ITEMS.every((item) => agree[item.key]);
+  $('#agree-all').setAttribute('aria-checked', all ? 'true' : 'false');
+  $('#agree-ok').disabled = !AGREE_ITEMS.filter((item) => item.required).every((item) => agree[item.key]);
+}
+
+$('#agree-all').addEventListener('click', () => {
+  const next = !AGREE_ITEMS.every((item) => agree[item.key]);
+  AGREE_ITEMS.forEach((item) => { agree[item.key] = next; });
+  renderAgree();
+});
+function closeAgree() {
+  $('#agree').classList.add('hidden');
+  $('#agree-open').focus({ preventScroll: true });
+}
+
+$('#agree-open').addEventListener('click', () => {
+  renderAgree();
+  $('#agree').classList.remove('hidden');
+  $('#agree-all').focus();
+});
+$('#agree .alert-overlay').addEventListener('click', closeAgree);
+$('#agree-ok').addEventListener('click', closeAgree);
+
+for (const box of intake.querySelectorAll('[data-options]')) {
+  for (const label of box.dataset.options.split('|')) {
+    const button = chip(label, false, () => {
+      const selected = button.getAttribute('aria-pressed') === 'true';
+      for (const option of box.children) {
+        option.setAttribute('aria-pressed', String(option === button && !selected));
+      }
+    });
+    box.appendChild(button);
+  }
+}
+
+$('#load-example').replaceChildren(...Array.from($('#load').children, (button, index) => {
+  const label = document.createElement('span');
+  label.className = index === 0 ? 'chip example-selected' : 'chip';
+  label.textContent = button.textContent;
+  return label;
+}));
+
+const floating = $('#floating');
+const modalRoots = ['#region-sheet', '#alert', '#agree'].map($);
+const modalClosers = [closeSheet, closeAlert, closeAgree];
+let heroCtaInView = true;
+let formInView = false;
+
+function updateFloating() {
+  const inputFocused = document.activeElement.matches('input:not([type="hidden"]), textarea, [contenteditable="true"]');
+  const modalOpen = modalRoots.some((root) => !root.classList.contains('hidden'));
+  floating.hidden = heroCtaInView || formInView || inputFocused || modalOpen;
+}
+
+new IntersectionObserver(([entry]) => {
+  heroCtaInView = entry.intersectionRatio > 0;
+  updateFloating();
+}, { threshold: Number.EPSILON }).observe($('.hero .cta'));
+
+new IntersectionObserver(([entry]) => {
+  formInView = entry.isIntersecting;
+  updateFloating();
+}, { rootMargin: '0px 0px 74px 0px' }).observe(intake);
+
+const modalObserver = new MutationObserver(updateFloating);
+for (const root of modalRoots) modalObserver.observe(root, { attributes: true, attributeFilter: ['class'] });
+document.addEventListener('focusin', updateFloating);
+document.addEventListener('focusout', () => requestAnimationFrame(updateFloating));
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  const openIndex = modalRoots.findIndex((root) => !root.classList.contains('hidden'));
+  if (openIndex !== -1) modalClosers[openIndex]();
+});
+</script>
+</body>
+</html>

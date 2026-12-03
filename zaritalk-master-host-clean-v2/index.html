@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>단기임대 퇴실청소 | 자리톡 마스터</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root {
+    --bg: #f8f8f9;
+    --white: #ffffff;
+    --black: #222222;
+    --gray900: #37383d;
+    --gray700: #747579;
+    --gray500: #b3b4b6;
+    --gray300: #dcdcdd;
+    --gray200: #e7e7e8;
+    --gray100: #f2f2f2;
+    --primary: #2c7fff;
+    --blue100: #eaf2ff;
+    --blue50: #f2f7ff;
+    --blue200: #dbe9ff;
+    --red: #ec767f;
+    --shadow: 0 0 7px 2px rgba(180, 180, 180, 0.05);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--black);
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  .card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 28px 20px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s;
+  }
+  .card.active { box-shadow: 0 0 0 2px var(--primary), var(--shadow); }
+  .card h2 { font-size: 22px; font-weight: 700; line-height: 30px; margin: 0 0 16px; letter-spacing: -0.015em; }
+  .req { color: var(--primary); margin-left: 2px; }
+  .hint { display: block; font-size: 13px; line-height: 18px; color: var(--gray700); margin-top: 6px; }
+  input[type="text"], input[type="tel"] {
+    width: 100%;
+    height: 48px;
+    font: inherit;
+    font-size: 16px;
+    padding: 0 16px;
+    border: 1px solid var(--gray200);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--black);
+    -webkit-appearance: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  input::placeholder { color: var(--gray500); font-size: 14px; font-weight: 500; letter-spacing: -0.01em; }
+  input:focus, .select:focus-visible, .card.active .select { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(44, 127, 255, 0.15); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    height: 44px; padding: 0 18px; border: 1px solid var(--gray200); border-radius: 999px;
+    background: var(--white); color: var(--gray900); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .chip[aria-pressed="true"] { background: var(--blue100); color: var(--primary); border-color: var(--primary); font-weight: 600; }
+  button.submit {
+    width: 100%; height: 56px; margin-top: 8px; border: 0; border-radius: 8px;
+    background: var(--primary); color: var(--white); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer;
+  }
+  button.submit:disabled { background: var(--gray200); color: var(--gray500); cursor: default; }
+  .select {
+    display: flex; align-items: center; justify-content: space-between; width: 100%; height: 48px; padding: 0 16px;
+    border: 1px solid var(--gray200); border-radius: 8px; background: var(--white); font: inherit; font-size: 16px; color: var(--black); cursor: pointer; text-align: left;
+  }
+  .select-text.placeholder { color: var(--gray500); }
+  .select-arrow { color: var(--gray700); flex: none; }
+  .sheet-root { position: fixed; inset: 0; z-index: 900; }
+  .sheet-overlay { position: absolute; inset: 0; background: rgba(34, 34, 34, 0.5); }
+  .sheet {
+    position: absolute; left: 0; right: 0; bottom: 0; max-width: 480px; margin: 0 auto; max-height: 90vh; display: flex; flex-direction: column;
+    background: var(--white); border-top-left-radius: 32px; border-top-right-radius: 32px; overflow: hidden;
+    animation: sheet-in 0.25s ease-out;
+  }
+  @keyframes sheet-in { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  @keyframes sheet-out { from { transform: translateY(0); } to { transform: translateY(100%); } }
+  @keyframes overlay-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes overlay-out { from { opacity: 1; } to { opacity: 0; } }
+  .sheet-overlay { animation: overlay-in 0.25s ease-out; }
+  .sheet-root.closing .sheet { animation: sheet-out 0.25s ease-in forwards; }
+  .sheet-root.closing .sheet-overlay { animation: overlay-out 0.25s ease-in forwards; pointer-events: none; }
+  .sheet-header { flex: none; padding: 32px 22px 16px; border-bottom: 1px solid var(--gray100); }
+  .sheet-title { font-size: 18px; font-weight: 700; line-height: 136%; letter-spacing: -0.015em; }
+  .sheet-body { display: flex; flex: 1; min-height: 0; height: 52vh; }
+  .sido-list { flex: 1; min-width: 140px; max-width: 160px; overflow-y: auto; border-right: 1px solid var(--gray200); }
+  .sigungu-list { flex: 1; min-width: 180px; overflow-y: auto; background: var(--bg); }
+  .sido-list, .sigungu-list { scrollbar-width: none; -ms-overflow-style: none; }
+  .sido-list::-webkit-scrollbar, .sigungu-list::-webkit-scrollbar { display: none; }
+  .sido-item, .sigungu-item {
+    display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 16px 12px 16px 28px;
+    border: 0; background: transparent; font: inherit; font-size: 16px; line-height: 136%; letter-spacing: -0.015em; color: var(--gray900); cursor: pointer; text-align: left;
+  }
+  .sido-item { background: var(--white); }
+  .sido-item[aria-pressed="true"] { background: var(--bg); }
+  .sido-item svg { color: var(--gray700); flex: none; }
+  .sigungu-item { border-bottom: 1px solid var(--gray100); }
+  .sigungu-item:last-child { border-bottom: 0; }
+  .item-selected { font-weight: 700; color: var(--primary); }
+  .radio { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--gray200); display: flex; align-items: center; justify-content: center; }
+  .radio.on { border: 0; background: var(--primary); }
+  .radio.on::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--white); }
+  .sheet-footer { flex: none; padding: 16px; border-top: 1px solid var(--gray100); background: var(--white); padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+  .sheet-selected { display: flex; align-items: center; gap: 8px; min-height: 34px; margin-bottom: 12px; font-size: 14px; line-height: 136%; letter-spacing: -0.01em; }
+  .sheet-selected-label { color: var(--gray700); flex: none; }
+  .sheet-selected-empty { color: var(--gray500); }
+  .sheet-chip { padding: 7px 12px; border-radius: 17px; border: 1px solid var(--blue200); background: var(--blue50); color: var(--primary); font-weight: 700; white-space: nowrap; }
+  .sheet-confirm {
+    width: 100%; padding: 12px 0; border: 0; border-radius: 8px; background: var(--primary); color: var(--white);
+    font: inherit; font-size: 18px; font-weight: 700; line-height: 164%; letter-spacing: -0.015em; cursor: pointer;
+  }
+  .sheet-confirm:disabled { background: var(--gray200); color: var(--gray500); cursor: default; }
+  .alert-root { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; }
+  .alert-overlay { position: absolute; inset: 0; background: rgba(34, 34, 34, 0.5); }
+  .alert-box {
+    position: relative; width: 312px; max-height: 90vh; overflow: auto;
+    background: var(--white); border-radius: 8px; padding: 16px;
+    animation: alert-in 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+  @keyframes alert-in { from { transform: scale(0.7); } to { transform: scale(1); } }
+  .alert-text { margin: 0; padding: 8px 0 16px; text-align: center; white-space: pre-wrap; word-break: keep-all; font-size: 16px; font-weight: 700; line-height: 136%; letter-spacing: -0.015em; }
+  .alert-text + .alert-sub { margin-top: -8px; }
+  .alert-sub { margin: 0 0 16px; text-align: center; font-size: 14px; font-weight: 400; line-height: 164%; letter-spacing: -0.01em; color: var(--gray900); white-space: pre-wrap; word-break: keep-all; }
+  .alert-btn {
+    width: 100%; padding: 12px 0; border: 0; border-radius: 8px; cursor: pointer;
+    background: var(--primary); color: var(--white); font: inherit; font-size: 14px; font-weight: 700; line-height: 164%; letter-spacing: -0.01em;
+  }
+  .phone-row { display: flex; gap: 8px; }
+  .phone-row input { flex: 1; min-width: 0; }
+  .cert-btn {
+    flex: none; height: 48px; padding: 0 14px; border: 1px solid var(--primary); border-radius: 8px;
+    background: var(--white); color: var(--primary); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  }
+  .cert-btn:disabled { border-color: var(--gray200); color: var(--gray500); cursor: default; }
+  .cert-field { position: relative; margin-top: 8px; }
+  .cert-field input { padding-right: 64px; letter-spacing: 0.2em; }
+  .cert-timer { position: absolute; right: 16px; top: 0; height: 48px; display: flex; align-items: center; font-size: 14px; font-weight: 500; color: var(--red); }
+  .agree-all { display: flex; align-items: center; gap: 10px; width: 100%; padding: 4px 0 16px; border: 0; border-bottom: 1px solid var(--gray100); background: transparent; font: inherit; font-size: 18px; font-weight: 700; color: var(--black); cursor: pointer; text-align: left; }
+  .agree-list { list-style: none; margin: 0; padding: 16px 0 8px; }
+  .agree-list li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .agree-list li + li { margin-top: 16px; }
+  .agree-item { display: flex; align-items: center; gap: 10px; padding: 0; border: 0; background: transparent; font: inherit; font-size: 14px; color: var(--gray700); cursor: pointer; text-align: left; }
+  .agree-item[aria-checked="true"] { color: var(--black); }
+  .agree-check { flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--gray200); display: flex; align-items: center; justify-content: center; }
+  [aria-checked="true"] > .agree-check { background: var(--primary); }
+  .agree-check::after { content: ''; width: 8px; height: 4px; margin-top: -2px; border-left: 2px solid var(--white); border-bottom: 2px solid var(--white); transform: rotate(-45deg); }
+  .agree-box .alert-btn { margin-top: 16px; }
+  .agree-box .alert-btn:disabled { background: var(--gray200); color: var(--gray500); cursor: default; }
+  .hidden { display: none; }
+
+
+  [hidden] { display: none !important; }
+  body { line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  main { max-width: 480px; margin: 0 auto; padding: 0; background: var(--white); }
+  .preview-bar {
+    margin: 0; padding: 5px 12px; background: var(--gray100); color: var(--gray900);
+    text-align: center; font-size: 13px; font-weight: 600;
+  }
+  .hero { padding: 23px 24px 34px; }
+  .hero-brand { display: flex; align-items: center; gap: 7px; margin-bottom: 29px; }
+  .hero-brand svg { width: 28px; height: 28px; flex: none; }
+  .hero-brand span { font-size: 17px; font-weight: 700; color: var(--primary); }
+  .hero-service { margin: 0 0 7px; color: #1e45ac; font-size: 15px; font-weight: 700; }
+  .hero h1 {
+    margin: 0; font-size: clamp(25px, 7.7vw, 33px); line-height: 1.24; font-weight: 800;
+    letter-spacing: -0.045em;
+  }
+  .hero-description { margin: 13px 0 18px; color: var(--gray900); font-size: 16px; }
+  .cta {
+    display: flex; min-height: 52px; width: 100%; justify-content: center; align-items: center;
+    padding: 10px 14px; background: var(--primary); color: var(--white); border-radius: 8px;
+    font-size: 16px; font-weight: 700; text-align: center; text-decoration: none;
+  }
+  .cta:hover { background: #1c6de6; }
+  .hero-art { display: block; width: 100%; height: auto; margin-top: 19px; }
+  .content-section { padding: 36px 24px; border-top: 1px solid var(--gray100); }
+  .content-section.tinted { background: var(--blue50); border-color: var(--blue100); }
+  .content-section > h2, .faq h2 {
+    margin: 0; font-size: 24px; line-height: 1.27; font-weight: 750; letter-spacing: -0.035em;
+  }
+  .content-section > p { margin: 12px 0 0; color: var(--gray900); font-size: 16px; }
+  .content-section h3 { margin: 0; font-size: 17px; line-height: 1.4; }
+  .icon {
+    width: 23px; height: 23px; flex: none; color: #1e63ce; fill: none; stroke: currentColor;
+    stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .input-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 18px; }
+  .input-pair div { display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 12px; background: var(--blue50); }
+  .input-pair strong { font-size: 15px; }
+  .platform-note { margin-top: 18px; padding: 16px; border: 1px solid var(--blue200); border-radius: 14px; background: var(--white); }
+  .optional { margin-left: 4px; color: #1e45ac; font-size: 13px; font-weight: 600; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 9px 0 0; padding: 0; list-style: none; }
+  .tags li { padding: 3px 8px; border-radius: 999px; background: var(--gray100); color: var(--gray900); font-size: 13px; }
+  .comparison { display: grid; gap: 9px; margin-top: 17px; }
+  .comparison > div { padding: 15px 16px; background: var(--bg); border-radius: 12px; }
+  .comparison > div + div { background: var(--blue100); }
+  .comparison > div + div h3 { color: #1e45ac; }
+  .comparison p, .checklist p, .timeline p { margin: 4px 0 0; color: var(--gray900); font-size: 15px; }
+  .checklist { margin: 17px 0 0; padding: 0; list-style: none; }
+  .checklist li { display: flex; gap: 13px; align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--blue200); }
+  .checklist li:last-child { padding-bottom: 0; }
+  .time-note {
+    display: flex; align-items: flex-start; gap: 10px; margin-top: 16px; padding: 12px 14px;
+    background: var(--blue50); border-radius: 12px;
+  }
+  .time-note p { margin: 0; color: var(--gray900); font-size: 15px; }
+  figure { margin: 17px 0 0; }
+  .form-example { padding: 14px 16px; background: var(--white); border: 1px solid var(--blue200); border-radius: 14px; }
+  .example-caption { display: flex; gap: 8px; align-items: center; margin: 0 0 8px; color: #1e45ac; font-size: 14px; font-weight: 700; }
+  .form-example dl { margin: 0; }
+  .form-example dl div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 8px 0; border-top: 1px solid var(--gray100); font-size: 14px; }
+  .form-example dt { font-weight: 650; }
+  .form-example dd { margin: 0; color: var(--gray900); }
+  figcaption { margin-top: 8px; color: var(--gray900); font-size: 14px; }
+  .timeline { position: relative; margin: 20px 0 0; padding: 0; list-style: none; }
+  .timeline::before { position: absolute; top: 12px; bottom: 38px; left: 15px; width: 2px; background: var(--blue200); content: ''; }
+  .timeline li { position: relative; display: flex; gap: 13px; align-items: flex-start; }
+  .timeline li + li { margin-top: 18px; }
+  .step {
+    display: grid; flex: none; place-items: center; width: 32px; height: 32px;
+    color: #1e45ac; background: var(--blue100); border-radius: 50%; font-size: 15px; font-weight: 750;
+  }
+  .timeline h3 { margin-top: 3px; }
+  .faq-section { padding: 0; background: var(--bg); }
+  .faq { padding: 36px 24px 32px; background: var(--white); }
+  .faq h2 { margin-bottom: 14px; }
+  details { border-top: 1px solid var(--gray200); }
+  details:last-child { border-bottom: 1px solid var(--gray200); }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 13px 0; font-size: 16px; font-weight: 650; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: ''; width: 7px; height: 7px; flex: none; margin: 0 4px 4px;
+    transform: rotate(45deg); border-right: 2px solid var(--gray700); border-bottom: 2px solid var(--gray700);
+  }
+  details[open] summary::after { transform: rotate(225deg); margin-bottom: -4px; }
+  details p { margin: 0; padding: 0 20px 14px 0; color: var(--gray900); font-size: 15px; }
+  #intake { padding: 22px 20px 38px; scroll-margin-top: 8px; }
+  .form-title { margin: 0 4px 14px; font-size: 24px; line-height: 1.3; letter-spacing: -0.035em; }
+  .form-note { margin: -6px 4px 16px; color: var(--gray900); font-size: 14px; }
+  .terms-trigger {
+    display: block; margin: 10px auto 0; padding: 6px 10px; border: 0;
+    background: none; color: var(--gray900); font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer;
+  }
+  .alert-box { max-width: calc(100% - 32px); }
+  .sido-list, .sigungu-list { min-width: 0; }
+  .sido-item, .sigungu-item { padding-left: 16px; }
+  .sheet-chip { white-space: normal; }
+  .floating {
+    position: fixed; z-index: 20; inset: auto 0 0; width: min(100%, 480px); margin: auto;
+    padding: 9px 24px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--gray200);
+    background: var(--white);
+  }
+  :focus-visible { outline: 2px solid #1e45ac; outline-offset: 3px; }
+  @media (min-width: 768px) { .floating { display: none; } }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-door" viewBox="0 0 24 24"><path d="M4 21h16M6 21V4h10v17M9 21V7l7-3M12 13h1"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6m-6 4h6m-6 4h4"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.4"/><path d="m5 16 4-3 3 3 4-5 4 4"/></symbol>
+</svg>
+<main>
+  <p class="preview-bar">시안 미리보기 · 실제 접수되지 않습니다</p>
+  <header class="hero" aria-labelledby="hero-title" data-plan="1">
+    <div class="hero-brand">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M24.2725 39H15.7275C7.59383 39 1 32.407 1 24.2725V15.7275C1 7.593 7.59383 1 15.7275 1H24.2725C32.407 1 39 7.593 39 15.7275V24.2725C39 32.407 32.407 39 24.2725 39Z" fill="#2c7fff"/><path fill-rule="evenodd" clip-rule="evenodd" d="M27.6154 21.6363C27.6154 22.1532 27.2024 22.5715 26.6922 22.5715H26C25.4898 22.5715 25.0769 22.1532 25.0769 21.6363V18.3637C25.0769 17.8469 25.4898 17.4286 26 17.4286H26.6922C27.2024 17.4286 27.6154 17.8469 27.6154 18.3637V21.6363ZM21.6924 21.6338C21.6924 22.1515 21.2778 22.5715 20.7667 22.5715H20.0796C19.5685 22.5715 19.1539 22.1515 19.1539 21.6338V18.3663C19.1539 17.8477 19.5685 17.4286 20.0796 17.4286H20.7667C21.2778 17.4286 21.6924 17.8477 21.6924 18.3663V21.6338ZM30.4991 15.1152L21.2811 8.54772C20.5805 7.81743 19.4195 7.81743 18.7189 8.54772L9.50092 15.1152C9.17938 15.4503 9 15.8995 9 16.3658V26.8573V27.6296V31.6367C9 31.9384 9.35792 32.1082 9.60331 31.923L12.795 29.4287H29.2197C30.2029 29.4287 31 28.623 31 27.6296V16.3658C31 15.8995 30.8206 15.4503 30.4991 15.1152Z" fill="white"/></svg>
+      <span>자리톡 마스터</span>
+    </div>
+    <p class="hero-service">단기임대 퇴실청소</p>
+    <h1 id="hero-title">다음 입실 전,<br>믿고 맡길 청소가 필요하세요?</h1>
+    <p class="hero-description">단기임대 퇴실청소를 무료로 상담해 보세요.</p>
+    <a class="cta" href="#intake">무료 상담 시작하기</a>
+    <svg class="hero-art" viewBox="0 0 340 150" aria-hidden="true" fill="none">
+      <defs>
+        <linearGradient id="art-bg" x1="0" y1="0" x2="320" y2="150" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#eaf2ff"/><stop offset="1" stop-color="#dbe9ff"/>
+        </linearGradient>
+      </defs>
+      <rect width="340" height="150" rx="18" fill="url(#art-bg)"/>
+      <path d="M46 119h251" stroke="#bfd6ff" stroke-width="2" stroke-linecap="round"/>
+      <rect x="81" y="32" width="74" height="87" rx="8" fill="#bfdaff"/>
+      <path d="M94 119V47a4 4 0 0 1 4-4h43a4 4 0 0 1 4 4v72" fill="#fff" stroke="#73aaff" stroke-width="2"/>
+      <path d="m105 53 34-8v74l-34 11z" fill="#fff" stroke="#2c7fff" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="128" cy="89" r="3" fill="#2c7fff"/>
+      <path d="M172 83h17m-5-5 5 5-5 5" stroke="#2c7fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="239" cy="77" r="39" fill="#fff" stroke="#2c7fff" stroke-width="2.5"/>
+      <circle cx="239" cy="77" r="30" stroke="#dbe9ff" stroke-width="2"/>
+      <path d="M239 58v19l13 7" stroke="#2c7fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="239" cy="77" r="3" fill="#2c7fff"/>
+      <path d="M288 42v16m-8-8h16M63 61v12m-6-6h12m162 60v12m-6-6h12" stroke="#73aaff" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+  </header>
+
+  <section class="content-section" aria-labelledby="start-title" data-plan="2">
+    <h2 id="start-title">방 개수와 숙소 지역을<br>알려주세요</h2>
+    <p>다음 입실에 맞춰 가능한 일정이 궁금하다면, 단기임대 퇴실청소 무료 상담을 요청하세요.</p>
+    <div class="input-pair">
+      <div><svg class="icon" aria-hidden="true"><use href="#i-door"/></svg><strong>관리하는 방 개수</strong></div>
+      <div><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><strong>숙소가 있는 지역</strong></div>
+    </div>
+  </section>
+
+  <section class="content-section tinted" aria-labelledby="host-title" data-plan="3">
+    <h2 id="host-title">단기임대 호스트를 위한<br>퇴실청소 상담</h2>
+    <p>방이 한 개여도 상담을 요청할 수 있어요.</p>
+    <div class="platform-note">
+      <strong>운영 플랫폼 <span class="optional">선택</span></strong>
+      <ul class="tags"><li>에어비앤비</li><li>삼삼엠투</li><li>리브애니웨어</li><li>기타</li></ul>
+    </div>
+  </section>
+
+  <section class="content-section" aria-labelledby="compare-title" data-plan="4">
+    <h2 id="compare-title">청소 일정과 작업 범위가<br>고민이세요?</h2>
+    <div class="comparison">
+      <div><h3>직접 구할 때</h3><p>다음 입실 전 가능한 시간을 맞추고, 필요한 작업과 비용을 조율해요.</p></div>
+      <div><h3>자리톡 마스터에서</h3><p>방 개수와 지역을 입력하고 무료 상담을 요청하세요.</p></div>
+    </div>
+  </section>
+
+  <section class="content-section tinted" aria-labelledby="check-title" data-plan="5">
+    <h2 id="check-title">침구 교체나 청소 후 사진도<br>필요하신가요?</h2>
+    <p>퇴실 시간과 다음 입실 시간, 꼭 필요한 작업을 미리 정리해 두세요.</p>
+    <ul class="checklist">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><div><h3>일정</h3><p>퇴실·입실 시간, 일정이 급하거나 바뀔 가능성</p></div></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><div><h3>작업 범위</h3><p>침구 교체·세탁, 비품 보충, 별도 비용이 있는 작업</p></div></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-photo"/></svg><div><h3>완료 확인</h3><p>청소 후 사진이나 누락된 작업의 보완이 필요한지</p></div></li>
+    </ul>
+  </section>
+
+  <section class="content-section" aria-labelledby="match-title" data-plan="6">
+    <h2 id="match-title">어떤 마스터가 오나요?</h2>
+    <p>숙소가 있는 지역과 운영하는 방 개수를 알려주세요. 상담할 때 숙소 청소 경험과 방문 가능 지역, 필요한 작업을 맡길 수 있는지 물어보세요.</p>
+    <div class="time-note"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><p>방문 시간을 꼭 맞춰야 한다면, 가능한 시간대를 미리 정리해 두세요.</p></div>
+  </section>
+
+  <section class="content-section tinted" aria-labelledby="proof-title" data-plan="7">
+    <h2 id="proof-title">무료 상담에서 입력하는<br>항목을 확인하세요</h2>
+    <figure>
+      <div class="form-example">
+        <p class="example-caption"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>상담 화면 예시</p>
+        <dl>
+          <div><dt>관리하는 방 개수</dt><dd>1개</dd></div>
+          <div><dt>방이 있는 지역</dt><dd>지역을 선택해 주세요</dd></div>
+          <div><dt>전화번호</dt><dd>휴대폰 번호 입력</dd></div>
+        </dl>
+      </div>
+      <figcaption>방 개수와 지역을 입력하고 휴대폰을 인증해요. 시안에서는 문자 인증을 건너뜁니다.</figcaption>
+    </figure>
+  </section>
+
+  <section class="content-section" aria-labelledby="steps-title" data-plan="8">
+    <h2 id="steps-title">문의하면 그다음<br>무슨 일이 있나요?</h2>
+    <ol class="timeline">
+      <li><span class="step" aria-hidden="true">1</span><div><h3>방 개수와 지역 입력</h3><p>운영 플랫폼은 선택해서 알려주세요.</p></div></li>
+      <li><span class="step" aria-hidden="true">2</span><div><h3>휴대폰 인증 및 상담 요청</h3><p>휴대폰 번호를 입력하고 상담 요청하기를 누르세요.</p></div></li>
+      <li><span class="step" aria-hidden="true">3</span><div><h3>접수 확인</h3><p>상담이 접수되면 담당자 연락 안내를 볼 수 있어요.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="content-section faq-section" aria-labelledby="faq-title" data-plan="9">
+    <div class="faq">
+      <h2 id="faq-title">최종 견적과 자주 묻는 질문</h2>
+      <details><summary>상담 비용이 있나요?</summary><p>상담 요청은 무료예요.</p></details>
+      <details><summary>방이 한 개여도 신청할 수 있나요?</summary><p>네. 방 개수에서 ‘1개’를 선택해 무료 상담을 요청할 수 있어요.</p></details>
+      <details><summary>청소 비용과 포함 작업은 어떻게 확인하나요?</summary><p>청소 가격과 포함 작업은 상담할 때 먼저 문의해 주세요.</p></details>
+      <details><summary>퇴실이 임박했거나 일정이 바뀌면요?</summary><p>필요한 시간대와 변경 가능성을 정리해 상담 시 문의해 주세요.</p></details>
+    </div>
+    <form id="intake" aria-labelledby="form-title" autocomplete="off" novalidate>
+      <h2 class="form-title" id="form-title" tabindex="-1">무료 상담 요청</h2>
+      <p class="form-note">폼을 체험할 때는 예시 번호를 입력해 주세요.</p>
+
+      <section class="card">
+        <h2>관리하는 방은 몇 개예요?<span class="req">*</span></h2>
+        <div class="chips" id="room-chips" role="group" aria-label="관리하는 방 개수"></div>
+      </section>
+
+      <section class="card">
+        <h2>어디에 올린 방이에요?<span class="optional">선택</span></h2>
+        <div class="chips" id="platform" role="group" aria-label="어디에 올린 방이에요?" data-options="에어비앤비|삼삼엠투|리브애니웨어|기타"></div>
+      </section>
+
+      <section class="card">
+        <h2>방이 있는 지역<span class="req">*</span></h2>
+        <button type="button" class="select" id="region-open" aria-haspopup="dialog" aria-controls="region-sheet">
+          <span class="select-text placeholder" id="region-text">지역을 선택해 주세요</span>
+          <svg class="select-arrow" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <input type="hidden" name="address" />
+      </section>
+
+      <section class="card">
+        <h2>전화번호<span class="req">*</span></h2>
+        <div class="phone-row">
+          <input type="tel" name="phone" inputmode="numeric" placeholder="01012345678" autocomplete="off" aria-label="휴대폰 번호" />
+          <button type="button" class="cert-btn" id="cert-send">인증번호 받기</button>
+        </div>
+        <div class="cert-field hidden" id="cert-field">
+          <input type="tel" name="certNum" inputmode="numeric" maxlength="4" placeholder="인증번호 4자리" autocomplete="one-time-code" aria-label="인증번호" />
+          <span class="cert-timer" id="cert-timer"></span>
+        </div>
+      </section>
+
+      <button class="submit" type="submit" id="submit-btn">상담 요청하기</button>
+      <button class="terms-trigger" type="button" id="terms-trigger" aria-haspopup="dialog" aria-controls="agree">약관 동의 화면 보기</button>
+    </form>
+  </section>
+</main>
+
+<div class="floating" id="floating" data-plan="10" hidden>
+  <a class="cta" href="#intake">무료 상담 시작하기</a>
+</div>
+
+  <div class="sheet-root hidden" id="region-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet-overlay" id="region-close"></div>
+    <div class="sheet">
+      <div class="sheet-header"><span class="sheet-title" id="sheet-title" tabindex="-1">지역 선택</span></div>
+      <div class="sheet-body">
+        <div class="sido-list" id="sido-list"></div>
+        <div class="sigungu-list" id="sigungu-list" role="radiogroup"></div>
+      </div>
+      <div class="sheet-footer">
+        <div class="sheet-selected"><span class="sheet-selected-label">선택 지역</span><span id="sheet-selected-value" class="sheet-selected-empty">시/도와 시군구를 선택해주세요</span></div>
+        <button type="button" class="sheet-confirm" id="region-confirm" disabled>확인</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert-root hidden" id="alert" role="alertdialog" aria-modal="true" aria-labelledby="alert-text">
+    <div class="alert-overlay"></div>
+    <div class="alert-box">
+      <p class="alert-text" id="alert-text"></p>
+      <p class="alert-sub hidden" id="alert-sub"></p>
+      <button type="button" class="alert-btn" id="alert-ok">확인</button>
+    </div>
+  </div>
+
+  <div class="alert-root hidden" id="agree" role="dialog" aria-modal="true" aria-label="약관 동의">
+    <div class="alert-overlay"></div>
+    <div class="alert-box agree-box">
+      <button type="button" class="agree-all" id="agree-all" role="checkbox" aria-checked="false"><span class="agree-check"></span>전체 동의하기</button>
+      <ul class="agree-list" id="agree-list"></ul>
+      <button type="button" class="alert-btn" id="agree-ok" disabled>동의 선택 확인</button>
+    </div>
+  </div>
+
+<script>
+const AGREE_ITEMS = [
+  { key: 'overFourteen', label: '[필수] 만 14세 이상입니다', required: true },
+  { key: 'termsOfService', label: '[필수] 이용약관 동의', required: true },
+  { key: 'privacy', label: '[필수] 개인정보 수집 및 이용동의', required: true },
+  { key: 'agreeMarketing', label: '[선택] 마케팅 정보 활용 동의', required: false },
+  { key: 'agreeBenefitNotification', label: '[선택] 혜택 알림 수신 동의', required: false },
+];
+
+const REGIONS = [{"name":"서울특별시","short":"서울","list":["강남구","강동구","강북구","강서구","관악구","광진구","구로구","금천구","노원구","도봉구","동대문구","동작구","마포구","서대문구","서초구","성동구","성북구","송파구","양천구","영등포구","용산구","은평구","종로구","중구","중랑구"]},{"name":"부산광역시","short":"부산","list":["강서구","금정구","기장군","남구","동구","동래구","부산진구","북구","사상구","사하구","서구","수영구","연제구","영도구","중구","해운대구"]},{"name":"대구광역시","short":"대구","list":["군위군","남구","달서구","달성군","동구","북구","서구","수성구","중구"]},{"name":"인천광역시","short":"인천","list":["강화군","검단구","계양구","남동구","미추홀구","부평구","서해구","연수구","영종구","옹진군","제물포구"]},{"name":"전남광주통합특별시","short":"전남광주","list":["광산구","남구","동구","북구","서구","강진군","고흥군","곡성군","광양시","구례군","나주시","담양군","목포시","무안군","보성군","순천시","신안군","여수시","영광군","영암군","완도군","장성군","장흥군","진도군","함평군","해남군","화순군"]},{"name":"대전광역시","short":"대전","list":["대덕구","동구","서구","유성구","중구"]},{"name":"울산광역시","short":"울산","list":["남구","동구","북구","울주군","중구"]},{"name":"세종특별자치시","short":"세종","list":["세종특별자치시"]},{"name":"경기도","short":"경기","list":["가평군","고양시","과천시","광명시","광주시","구리시","군포시","김포시","남양주시","동두천시","부천시","성남시","수원시","시흥시","안산시","안성시","안양시","양주시","양평군","여주시","연천군","오산시","용인시","의왕시","의정부시","이천시","파주시","평택시","포천시","하남시","화성시"]},{"name":"강원특별자치도","short":"강원","list":["강릉시","고성군","동해시","삼척시","속초시","양구군","양양군","영월군","원주시","인제군","정선군","철원군","춘천시","태백시","평창군","홍천군","화천군","횡성군"]},{"name":"충청북도","short":"충북","list":["괴산군","단양군","보은군","영동군","옥천군","음성군","제천시","증평군","진천군","청주시","충주시"]},{"name":"충청남도","short":"충남","list":["계룡시","공주시","금산군","논산시","당진시","보령시","부여군","서산시","서천군","아산시","예산군","천안시","청양군","태안군","홍성군"]},{"name":"전북특별자치도","short":"전북","list":["고창군","군산시","김제시","남원시","무주군","부안군","순창군","완주군","익산시","임실군","장수군","전주시","정읍시","진안군"]},{"name":"경상북도","short":"경북","list":["경산시","경주시","고령군","구미시","김천시","문경시","봉화군","상주시","성주군","안동시","영덕군","영양군","영주시","영천시","예천군","울릉군","울진군","의성군","청도군","청송군","칠곡군","포항시"]},{"name":"경상남도","short":"경남","list":["거제시","거창군","고성군","김해시","남해군","밀양시","사천시","산청군","양산시","의령군","진주시","창녕군","창원시","통영시","하동군","함안군","함양군","합천군"]},{"name":"제주특별자치도","short":"제주","list":["제주시","서귀포시"]}];
+const regionLabel = (sido, sigungu) => (sigungu === sido.name ? sido.short : `${sido.short} ${sigungu}`);
+
+const region = { activeSido: null, selectedLabel: null, confirmedLabel: null };
+const $ = (sel) => document.querySelector(sel);
+
+function chip(label, pressed, onClick) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'chip';
+  b.textContent = label;
+  b.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+  b.addEventListener('click', onClick);
+  return b;
+}
+
+const cards = [...document.querySelectorAll('#intake .card')];
+const activateCard = (card) => cards.forEach((c) => c.classList.toggle('active', c === card));
+cards.forEach((card) => {
+  card.addEventListener('pointerdown', () => activateCard(card));
+  card.addEventListener('focusin', () => activateCard(card));
+});
+
+const ROOM_OPTIONS = ['1개', '2~3개', '4~9개', '10개 이상'];
+let roomCount = '';
+function renderRooms() {
+  const box = $('#room-chips');
+  box.replaceChildren(...ROOM_OPTIONS.map((label) => chip(label, roomCount === label, () => {
+    roomCount = roomCount === label ? '' : label;
+    [...box.children].forEach((button) => button.setAttribute('aria-pressed', String(button.textContent === roomCount)));
+  })));
+}
+
+function renderSheet() {
+  const sidoBox = $('#sido-list');
+  const sggBox = $('#sigungu-list');
+  const sidoScroll = sidoBox.scrollTop;
+  const districtScroll = sggBox.scrollTop;
+  sidoBox.innerHTML = '';
+  sggBox.innerHTML = '';
+  const selectedSido = REGIONS.find((s) => s.list.some((g) => regionLabel(s, g) === region.selectedLabel));
+  REGIONS.forEach((sido) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sido-item';
+    b.setAttribute('aria-pressed', region.activeSido === sido.name ? 'true' : 'false');
+    const t = document.createElement('span');
+    t.textContent = sido.short;
+    if (selectedSido && selectedSido.name === sido.name) t.className = 'item-selected';
+    b.appendChild(t);
+    b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    b.addEventListener('click', () => {
+      region.activeSido = sido.name;
+      renderSheet();
+      sggBox.scrollTop = 0;
+      sidoBox.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+    });
+    sidoBox.appendChild(b);
+  });
+  const active = REGIONS.find((s) => s.name === region.activeSido);
+  if (active) {
+    active.list.forEach((sigungu) => {
+      const label = regionLabel(active, sigungu);
+      const isSelected = region.selectedLabel === label;
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sigungu-item';
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+      const t = document.createElement('span');
+      t.textContent = sigungu;
+      if (isSelected) t.className = 'item-selected';
+      const r = document.createElement('span');
+      r.className = isSelected ? 'radio on' : 'radio';
+      b.appendChild(t);
+      b.appendChild(r);
+      b.addEventListener('click', () => {
+        region.selectedLabel = label;
+        renderSheet();
+        sggBox.querySelector('[aria-checked="true"]').focus({ preventScroll: true });
+      });
+      sggBox.appendChild(b);
+    });
+  }
+  sidoBox.scrollTop = sidoScroll;
+  sggBox.scrollTop = districtScroll;
+  const v = $('#sheet-selected-value');
+  if (region.selectedLabel) { v.textContent = region.selectedLabel; v.className = 'sheet-chip'; }
+  else { v.textContent = '시/도와 시군구를 선택해주세요'; v.className = 'sheet-selected-empty'; }
+  $('#region-confirm').disabled = !region.selectedLabel;
+}
+
+function openSheet() {
+  region.selectedLabel = region.confirmedLabel;
+  region.activeSido = (REGIONS.find((s) => s.list.some((g) => regionLabel(s, g) === region.confirmedLabel)) || {}).name || null;
+  renderSheet();
+  openModal($('#region-sheet'), $('#sido-list button'));
+}
+
+function closeSheet() {
+  const root = $('#region-sheet');
+  if (root.classList.contains('closing')) return;
+  root.classList.add('closing');
+  root.querySelector('.sheet').addEventListener('animationend', () => {
+    root.classList.remove('closing');
+    closeModal(root);
+  }, { once: true });
+}
+
+$('#region-open').addEventListener('click', openSheet);
+$('#region-close').addEventListener('click', closeSheet);
+$('#region-confirm').addEventListener('click', () => {
+  if (!region.selectedLabel) return;
+  region.confirmedLabel = region.selectedLabel;
+  const text = $('#region-text');
+  text.textContent = region.confirmedLabel;
+  text.className = 'select-text';
+  document.querySelector('input[name=address]').value = region.confirmedLabel;
+  closeSheet();
+});
+
+function renderAgree() {
+  const list = $('#agree-list');
+  list.innerHTML = '';
+  AGREE_ITEMS.forEach((item) => {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'agree-item';
+    b.setAttribute('role', 'checkbox');
+    b.setAttribute('aria-checked', agree[item.key] ? 'true' : 'false');
+    b.innerHTML = '<span class="agree-check"></span>';
+    b.appendChild(document.createTextNode(item.label));
+    b.dataset.agreement = item.key;
+    b.addEventListener('click', () => {
+      agree[item.key] = !agree[item.key];
+      renderAgree();
+      list.querySelector(`[data-agreement="${item.key}"]`).focus();
+    });
+    li.appendChild(b);
+    list.appendChild(li);
+  });
+  const all = AGREE_ITEMS.every((item) => agree[item.key]);
+  $('#agree-all').setAttribute('aria-checked', all ? 'true' : 'false');
+  $('#agree-ok').disabled = !AGREE_ITEMS.filter((item) => item.required).every((item) => agree[item.key]);
+}
+
+const PREVIEW = true;
+const floating = $('#floating');
+const intake = $('#intake');
+let heroCtaInView = true;
+let formInView = false;
+let activeModal = null;
+let returnFocus = null;
+
+function updateFloating() {
+  const editing = document.activeElement.matches('input:not([type=hidden]), textarea, [contenteditable=true]');
+  floating.hidden = heroCtaInView || formInView || editing || Boolean(activeModal);
+}
+
+new IntersectionObserver(([entry]) => {
+  heroCtaInView = entry.intersectionRatio > 0;
+  updateFloating();
+}, { threshold: Number.EPSILON }).observe($('.hero .cta'));
+
+const formObserver = new IntersectionObserver(([entry]) => {
+  formInView = entry.isIntersecting;
+  updateFloating();
+}, { rootMargin: '0px 0px 72px 0px' });
+formObserver.observe(intake);
+document.addEventListener('focusin', updateFloating);
+document.addEventListener('focusout', () => requestAnimationFrame(updateFloating));
+
+document.querySelectorAll('a[href="#intake"]').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    history.replaceState(null, '', '#intake');
+    $('#form-title').focus({ preventScroll: true });
+    intake.scrollIntoView({ block: 'start' });
+  });
+});
+
+function openModal(root, target) {
+  returnFocus = document.activeElement;
+  activeModal = root;
+  root.classList.remove('hidden');
+  $('main').inert = true;
+  document.body.style.overflow = 'hidden';
+  updateFloating();
+  target.focus({ preventScroll: true });
+}
+
+function closeModal(root) {
+  root.classList.add('hidden');
+  activeModal = null;
+  $('main').inert = false;
+  document.body.style.overflow = '';
+  if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true });
+  returnFocus = null;
+  updateFloating();
+}
+
+document.addEventListener('keydown', (event) => {
+  if (!activeModal) return;
+  if (event.key === 'Escape') {
+    if (activeModal.id === 'region-sheet') closeSheet();
+    else closeModal(activeModal);
+  }
+  if (event.key !== 'Tab') return;
+  const buttons = [...activeModal.querySelectorAll('button:not(:disabled)')];
+  const endpoint = event.shiftKey ? buttons[0] : buttons.at(-1);
+  if (document.activeElement === endpoint) {
+    event.preventDefault();
+    (event.shiftKey ? buttons.at(-1) : buttons[0]).focus();
+  }
+});
+
+function showAlert(text, subText) {
+  $('#alert-text').textContent = text;
+  $('#alert-sub').textContent = subText || '';
+  $('#alert-sub').classList.toggle('hidden', !subText);
+  openModal($('#alert'), $('#alert-ok'));
+}
+$('#alert-ok').addEventListener('click', () => closeModal($('#alert')));
+
+let previewPhone = '';
+const phoneValue = () => intake.elements.phone.value.replace(/[^0-9]/g, '');
+const isValidPhone = (phone) => /^01[016789][0-9]{7,8}$/.test(phone);
+
+$('#cert-send').addEventListener('click', () => {
+  if (!PREVIEW) return;
+  const phone = phoneValue();
+  if (!isValidPhone(phone)) { showAlert('휴대폰 번호를 확인해 주세요.'); return; }
+  previewPhone = phone;
+  $('#cert-send').textContent = '인증 건너뜀';
+  showAlert('미리보기에서는 인증을 건너뜁니다');
+});
+
+intake.elements.phone.addEventListener('input', () => {
+  if (previewPhone && phoneValue() !== previewPhone) {
+    previewPhone = '';
+    $('#cert-send').textContent = '인증번호 받기';
+  }
+});
+
+const agree = Object.fromEntries(AGREE_ITEMS.map((item) => [item.key, false]));
+$('#agree-all').addEventListener('click', () => {
+  const next = !AGREE_ITEMS.every((item) => agree[item.key]);
+  AGREE_ITEMS.forEach((item) => { agree[item.key] = next; });
+  renderAgree();
+});
+$('#terms-trigger').addEventListener('click', () => {
+  renderAgree();
+  openModal($('#agree'), $('#agree-all'));
+});
+$('#agree .alert-overlay').addEventListener('click', () => closeModal($('#agree')));
+$('#agree-ok').addEventListener('click', () => closeModal($('#agree')));
+
+function resetForm() {
+  intake.reset();
+  roomCount = '';
+  renderRooms();
+  renderPlatform();
+  region.confirmedLabel = null;
+  $('#region-text').textContent = '지역을 선택해 주세요';
+  $('#region-text').className = 'select-text placeholder';
+  previewPhone = '';
+  $('#cert-send').textContent = '인증번호 받기';
+  AGREE_ITEMS.forEach((item) => { agree[item.key] = false; });
+  activateCard(null);
+}
+
+intake.addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (!PREVIEW) return;
+  if (!roomCount) { showAlert('관리하는 방 개수를 골라 주세요.'); return; }
+  if (!intake.elements.address.value.trim()) { showAlert('지역을 선택해 주세요.'); return; }
+  const phone = phoneValue();
+  if (!isValidPhone(phone)) { showAlert('휴대폰 번호를 확인해 주세요.'); return; }
+  if (previewPhone !== phone) { showAlert('인증번호 받기를 눌러 주세요.'); return; }
+  resetForm();
+  showAlert('상담 요청 미리보기를 완료했어요', '실제 접수되지 않습니다.');
+});
+
+const platform = $('#platform');
+function renderPlatform() {
+  const labels = platform.dataset.options.split('|');
+  platform.replaceChildren(...labels.map((label) => chip(label, false, (event) => {
+    const button = event.currentTarget;
+    const wasSelected = button.getAttribute('aria-pressed') === 'true';
+    [...platform.children].forEach((option) => option.setAttribute('aria-pressed', String(option === button && !wasSelected)));
+  })));
+}
+
+renderRooms();
+renderPlatform();
+</script>
+</body>
+</html>
