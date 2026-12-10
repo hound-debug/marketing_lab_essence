@@ -109,28 +109,31 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const TEAMS=["환급팀","자리페이팀","마스터팀","코어팀","자리스테이팀","중개팀","그로스팀"];
 const TKEY={중개팀:"brokerage",자리페이팀:"pay",그로스팀:"growth",마스터팀:"master",자리스테이팀:"stay",코어팀:"core",환급팀:"refund"};
 const KT=Object.fromEntries(Object.entries(TKEY).map(([a,b])=>[b,a]));
-const DASH="../";const JIRA="https://callbuslab.atlassian.net/secure/CreateIssue!default.jspa";
+const DASH="../";const JIRA_NEW=(sum,desc)=>`https://callbuslab.atlassian.net/secure/CreateIssueDetails!init.jspa?pid=10400&issuetype=10101&summary=${encodeURIComponent(sum.slice(0,240))}&description=${encodeURIComponent(desc.slice(0,5000))}`;
 const LS={get:k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const S={tab:Q.get("tab")||"list",team:KT[Q.get("team")]||null,p:Q.get("p")||null,from:Q.get("from"),to:Q.get("to"),id:Q.get("id"),d:Q.get("d"),screen:Q.get("screen")||null,only:Q.get("only")||null,showWeak:false};
 if(!S.team&&!Q.has("team")&&!S.id)S.team=LS.get("team")||null;
-let DAYS=[],DATA={};
+let DAYS=[],DATA={},FB={};
+const cf=k=>{let h=5381;for(const c of k)h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36);};
+const fbTeam=k=>FB[cf(k)]||{ok:0,no:0};
 const md=d=>{const [,m,x]=d.split("-");return `${+m}월 ${+x}일`;};
 const sd=d=>{const [,m,x]=d.split("-");return `${+m}/${+x}`;};
 const addD=(d,n)=>new Date(Date.parse(d)+n*864e5).toISOString().slice(0,10);
+const sheet=h=>{let d=document.getElementById("sheet");if(!d){d=document.createElement("div");d.id="sheet";d.style.cssText="position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center";d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-sheet-close]"))d.remove();});document.body.appendChild(d);}d.innerHTML=`<div style="background:#fff;border-radius:24px 24px 0 0;max-width:600px;width:100%;padding:26px 22px calc(22px + env(safe-area-inset-bottom))">${h}<button data-sheet-close class="cta" style="margin-top:18px">확인했어요</button></div>`;};
 const toast=m=>{const t=document.getElementById("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",2400);};
 const slackUrl=ts=>`https://callbuslab.slack.com/archives/C0BK6SW0RUM/p${String(ts).replace(".","")}`;
 const wide=()=>matchMedia("(min-width:1024px)").matches;
 // 주소 → 한글 화면 이름
 const devPath=p=>String(p||"").replace(/\/(…|[0-9a-f]{8}-[0-9a-f-]{20,}|[0-9a-f]{16,}|\d+|_)(?=\/|$)/gi,"/:id");
 const normPage=p=>String(p||"").replace(/\/([0-9a-f]{8}-[0-9a-f-]{20,}|[0-9a-f]{16,}|\d+|…)(?=\/|$)/gi,"/…");
-const SCREENS=[[/^\/tax-refund-filing\/…\/required\/info/,"환급 서류 제출"],[/^\/tax-refund-filing\/…\/amended-tax-return/,"환급 경정청구 신청"],[/^\/tax-refund-filing\/applications/,"환급 신청 목록"],[/^\/tax-refund-filing\/[^/]+\/complete/,"환급 신청 완료"],[/^\/tax-refund-filing/,"환급 신청"],[/^\/refund/,"월세환급 홈"],
- [/^\/pay\/complete/,"자리페이 결제 완료"],[/^\/pay\/…/,"자리페이 결제"],[/^\/pay/,"자리페이 홈"],[/^\/bill/,"청구서"],
+const SCREENS=[[/^\/tax-refund-filing\/…\/required\/info/,"환급 서류 제출"],[/^\/tax-refund-filing\/…\/amended-tax-return/,"환급 경정청구 신청"],[/^\/tax-refund-filing\/applications/,"환급 신청 목록"],[/^\/tax-refund-filing\/[^/]+\/complete/,"환급 신청 완료"],[/^\/tax-refund-filing\/[^/]+\/fee-refund/,"환급 수수료 안내"],[/^\/tax-refund-filing\/[^/]+\/resident-registration/,"환급 주민등록 확인"],[/^\/onelink/,"앱 연결 링크"],[/^\/order/,"주문·견적 요청"],[/^\/channel-talk/,"채널톡 상담"],[/^\/profile/,"마스터 프로필"],[/^\/setting/,"설정"],[/^\/my\/room\/main/,"내 방"],[/^\/tax-refund-filing/,"환급 신청"],[/^\/refund/,"월세환급 홈"],
+ [/^\/pay\/complete/,"자리페이 결제 완료"],[/^\/pay\/…/,"자리페이 결제"],[/^\/pay/,"자리페이 홈"],[/^\/bill\/working/,"청구서 작성 중"],[/^\/bill\/new/,"청구서 새로 만들기"],[/^\/bill\/complete/,"청구서 완료"],[/^\/bill\/prev-new/,"청구서 정보 입력"],[/^\/bill/,"청구서"],
  [/^\/vacancy\/list/,"빈방 목록"],[/^\/vacancy/,"빈방 상세"],[/^\/short-term-vacancy/,"단기임대"],[/^\/my\/room\/short-term/,"내 단기임대 방"],[/^\/stay/,"자리스테이"],
  [/^\/host\/contact\/lessee-bill/,"세입자 청구 보내기"],[/^\/host\/building\/…\/room\/…\/contract/,"계약 정보"],[/^\/host\/building\/…\/room/,"방 상세"],[/^\/host\/building/,"건물 관리"],[/^\/host/,"집주인 홈"],
  [/^\/(estimate\/)?chat\/room/,"채팅방"],[/^\/estimate/,"견적"],[/^\/reservation/,"예약"],[/^\/kakao\/signUp/,"카카오 가입"],[/^\/(login|signup|sign-up)/i,"로그인·가입"],
  [/^\/benefit\/fortune/,"운세 혜택"],[/^\/benefit\/point-history/,"포인트 내역"],[/^\/benefit\/weather/,"날씨 혜택"],[/^\/benefit\/tarot/,"타로 혜택"],[/^\/point-shop\/coupons/,"포인트샵 쿠폰"],[/^\/point-shop/,"포인트샵"],[/^\/memo/,"메모"],[/^\/anonymous-talk/,"익명톡"],[/^\/real-estate-map/,"부동산 지도"],[/^\/real-residence-review/,"실거주 후기"],[/^\/vacancy\/chat\/inquiry/,"빈방 문의 상담"],[/^\/my\/room\/new/,"방 등록"],[/^\/benefit/,"혜택"],[/^\/community/,"커뮤니티"],[/^\/my/,"내 정보"],[/^\/?$/,"홈"]];
 let LEARN={};
-function screenOf(it){const np=normPage(it.page);if(it.screen&&!String(it.screen).startsWith("/"))return it.screen;if(LEARN[np])return LEARN[np];const m=SCREENS.find(([re])=>re.test(np));return m?m[1]:np;}
+function screenOf(it){const np=normPage(it.page);if(it.screen&&!String(it.screen).startsWith("/"))return it.screen;if(LEARN[np])return LEARN[np];const m=SCREENS.find(([re])=>re.test(np));return m?m[1]:"이름 없는 화면";}
 function learn(){LEARN={};for(const d of Object.keys(DATA))for(const v of Object.values(DATA[d]?.teams||{}))for(const it of v.items||[])if(it.strong&&it.screen&&!String(it.screen).startsWith("/"))LEARN[normPage(it.page)]=LEARN[normPage(it.page)]||it.screen;}
 // 쉬운 말
 const PLAIN=[[/연타\(분노 클릭\)/g,"빠른 연속 터치"],[/\(연타\)/g,"(빠르게 연속)"],[/연타/g,"빠른 연속 터치"],[/반응 없는 클릭/g,"눌러도 반응 없음"],[/스크립트 오류/g,"화면 오류"],[/과도한 스크롤/g,"위아래 반복 스크롤"],[/들어갔다 바로 뒤로/g,"들어갔다 바로 나감"]];
@@ -142,11 +145,12 @@ function weakTitle(it){const w=whatCat(it.what);const obj=w==="빈 곳"?"빈 곳
 const fixHook=h=>plain(h).replace(/([2-4])번이나/g,"$1번");
 const sigN=(s,re)=>{const m=String(s||"").match(re);return m?+m[1]:0;};
 function reason(it){const s=it.sigs||"";const r=[];if(/연타/.test(s))r.push("같은 곳을 빠르게 연속으로 눌렀어요");if(/누른 뒤 오류/.test(s))r.push("누른 뒤 오류가 났어요");if(/스크립트 오류/.test(s))r.push("화면 오류가 났어요");const dead=sigN(s,/반응 없는 클릭 (\d+)/);if(dead>=10)r.push(`눌러도 반응 없는 터치가 ${dead}번이에요`);if((it.k||1)>=2)r.push(`녹화 ${it.k}개에서 반복됐어요`);return r.length?r.join(" · "):"여러 신호가 겹쳤어요";}
-const pkey=(tm,it)=>`${tm}|${normPage(it.page)}|${whatCat(it.what)}|${it.strong?(it.screen&&!String(it.screen).startsWith("/")?it.screen:"s"):"w"}`;
+const pkey=(tm,it)=>`${tm}|${normPage(it.page)}|${whatCat(it.what)}|${it.strong?"s":"w"}`;
 const vbase=u=>String(u||"").split("/?t=")[0];
 
 async function boot(){
   DAYS=await fetch("data/index.json?"+Date.now()).then(r=>r.json()).catch(()=>[]);DAYS.sort().reverse();
+  FB=(await fetch("data/feedback.json?"+Date.now()).then(r=>r.json()).catch(()=>({}))).items||{};
   if(!S.p)S.p=S.d&&!S.id?"1":"7";
   if(S.p==="1"&&!S.d)S.d=DAYS[0];
   if(S.id&&S.d)S.openD=S.d;
@@ -229,14 +233,14 @@ function render(){
   else M.innerHTML=list(days);
   syncUrl();
 }
-function listProblems(days){let P=problems(days,S.team);if(S.screen)P=P.filter(g=>g.np===S.screen);if(S.only==="rep")P=P.filter(g=>g.strong?g.sdays>1:g.ndays>1);if(S.only==="weak")P=P.filter(g=>!g.strong);return P;}
-function whyChip(it){const s=it.sigs||"";const d=sigN(s,/반응 없는 클릭 (\d+)/);if(/누른 뒤 오류|스크립트 오류/.test(s))return "오류";if(/연타/.test(s))return "빠른 연속 터치";if(d>=10)return `반응 없음 ${d}번`;if((it.k||1)>=2)return `녹화 ${it.k}개`;return "";}
+function listProblems(days){let P=problems(days,S.team);if(S.screen)P=P.filter(g=>S.screen.split(",").includes(g.np));if(S.only==="rep")P=P.filter(g=>g.strong?g.sdays>1:g.ndays>1);if(S.only==="weak")P=P.filter(g=>!g.strong);return P;}
+function whyChip(it){const s=it.sigs||"";const d=sigN(s,/반응 없는 클릭 (\d+)/);if(/누른 뒤 오류|스크립트 오류/.test(s))return "오류";if(/연타/.test(s))return "빠른 연속 터치";if(d>=10)return `녹화 전체 반응 없음 ${d}번`;if((it.k||1)>=2)return `녹화 ${it.k}개`;return "";}
 function repPill(g){if(g.strong)return g.sdays>1?`<span class="pill rep">${g.sdays}일 반복</span>`:"";return g.ndays>1?`<span class="pill">약한 신호 ${g.ndays}일</span>`:"";}
 function rowHtml(g,i,weak){const it=g.main.it,fb=LS.get("fb_"+g.key);const on=wide()&&S.id===it.id&&S.openD===g.main.d;
   const title=weak?weakTitle(it):fixHook(it.hook);
-  const hist=weak?"":(g.prevD?`<span class="pill">${sd(g.prevD)}에도 나옴</span>`:`<span class="pill new">${S.p==="1"?"처음":"이 기간 처음"}</span>`);
+  const jd=LS.get("jira_"+g.key);const hist=(weak?"":(g.prevD?`<span>기간 전 ${sd(g.prevD)}에도 나옴</span>`:`<span class="pill new">${S.p==="1"?"처음":"이 기간 처음"}</span>`))+(jd?`<span class="pill ok">지라 만듦 ${sd(jd)}</span>`:"");
   return `<button class="row${on?" on":""}" data-open="${esc(it.id)}" data-d="${g.main.d}"><span class="n${weak?" g":""}">${i+1}</span><span class="t"><span class="h">${esc(title)}</span>
-   <span class="m">${S.team?"":`<span class="pill">${esc(g.team.replace("팀",""))}</span>`}${weak?"":`<span>${esc(g.screen)}</span>`}${!weak&&whyChip(it)?`<span class="pill new">${esc(whyChip(it))}</span>`:""}${repPill(g)}${hist}${weak&&g.wasStrong?`<span class="pill">예전에 문제가 났던 화면</span>`:""}<span>${S.p==="1"?"":(g.strong&&g.sdays>1?"최근 ":"")+md(g.strong?g.lastS:g.last)}</span>${fb==="ok"?`<span class="pill ok">맞는 문제</span>`:fb==="no"?`<span class="pill">아닌 문제</span>`:""}</span></span><span class="go">›</span></button>`;}
+   <span class="m">${S.team?"":`<span class="pill">${esc(g.team.replace("팀",""))}</span>`}${weak?"":`<span>${esc(g.screen)}</span>`}${!weak&&whyChip(it)?`<span class="pill new">${esc(whyChip(it))}</span>`:""}${repPill(g)}${hist}${weak&&g.wasStrong?`<span class="pill">예전에 문제가 났던 화면</span>`:""}<span>${S.p==="1"?"":(g.strong&&g.sdays>1?"최근 ":"")+md(g.strong?g.lastS:g.last)}</span>${(()=>{const t=fbTeam(g.key);return t.ok||t.no?`<span class="pill ok">팀 확인 ${t.ok?"✅"+t.ok:""}${t.no?" 🙅"+t.no:""}</span>`:fb==="ok"?`<span class="pill ok">내가 맞다고 함</span>`:fb==="no"?`<span class="pill">내가 아니라고 함</span>`:"";})()}</span></span><span class="go">›</span></button>`;}
 function list(days){
   if(!days.length)return `<div class="card empty">이 기간에는 분석한 날이 없어요.<br>기간을 넓혀 보세요.</div>`;
   const P=listProblems(days);
@@ -251,8 +255,8 @@ function list(days){
    <button data-only="weak" aria-pressed="${S.only==="weak"}"><b>${s.weak}</b><span>약한 신호</span><em>${dl(s.weak,ps?.weak)}</em></button>
    <p class="tip">숫자를 누르면 그 문제만 모아 봐요${cmp?" · "+cmp:""}</p></div></div>`;
   if(!S.team&&!S.screen&&!S.only){const rows=TEAMS.map(t=>({t,a:stats(days,t),b:ps?stats(pv.days,t):null})).filter(x=>x.a.strong||x.a.weak);
-    h+=`<div class="sec">팀별 요약<small>누르면 그 팀만 봐요</small></div><div class="card" style="padding:4px 16px">${rows.map(x=>`<button class="row" data-team="${x.t}"><span class="t"><span class="h">${x.t}</span><span class="m"><span>먼저 볼 ${x.a.strong}</span><span>여러 날 ${x.a.rep}</span><span>약한 ${x.a.weak}</span>${x.b?`<span>지난 기간보다 ${x.a.strong-x.b.strong>=0?"+":""}${x.a.strong-x.b.strong}</span>`:""}</span></span><span class="go">›</span></button>`).join("")}</div>`;}
-  if(S.screen)h+=`<div class="band"><span>📱 ${esc(screenOf({page:S.screen}))}(${esc((S.team||"").replace("팀",""))}) 화면만 보는 중</span><button data-clear>전체 보기</button></div>`;
+    h+=`<div class="sec">팀별 요약<small>누르면 그 팀만 봐요</small></div><div class="card" style="padding:4px 16px">${rows.map(x=>`<button class="row" data-team="${x.t}"><span class="t"><span class="h">${x.t}</span><span class="m"><span>먼저 볼 ${x.a.strong}</span><span>여러 날 나온 먼저 볼 ${x.a.repS}</span><span>약한 ${x.a.weak}</span>${x.b?`<span>지난 기간보다 ${x.a.strong-x.b.strong>=0?"+":""}${x.a.strong-x.b.strong}</span>`:""}</span></span><span class="go">›</span></button>`).join("")}</div>`;}
+  if(S.screen)h+=`<div class="band"><span>📱 ${esc(screenOf({page:S.screen.split(",")[0]}))}(${esc((S.team||"").replace("팀",""))}) 화면만 보는 중</span><button data-clear>전체 보기</button></div>`;
   if(S.only==="weak")h+=`<div class="band"><span>약한 신호만 보는 중</span><button data-clear>전체 보기</button></div>`;
   if(S.only==="rep")h+=`<div class="band"><span>여러 날 나온 문제만 보는 중(약한 신호 반복은 아래)</span><button data-clear>전체 보기</button></div>`;
   if(S.only!=="weak")h+=`<div class="sec">먼저 볼 문제 ${strong.length}개<small>${S.p==="1"?"누르면 영상과 고칠 방법이 나와요":"마지막 분석일에 나온 문제가 위에 있어요"}</small></div>`;
@@ -261,7 +265,7 @@ function list(days){
     if(S.p==="1"||!a.length||!b.length)h+=`<div class="card" style="padding:4px 16px">${strong.map((g,i)=>rowHtml(g,i)).join("")}</div>`;
     else h+=`<p class="note" style="font-weight:700;color:var(--fg)">${md(L0)}(마지막 분석일)에 나온 문제 ${a.length}개</p><div class="card" style="padding:4px 16px;margin-top:6px">${a.map((g,i)=>rowHtml(g,i)).join("")}</div><p class="note" style="font-weight:700;color:var(--fg);margin-top:18px">그 전에 나온 문제 ${b.length}개</p><div class="card" style="padding:4px 16px;margin-top:6px">${b.map((g,i)=>rowHtml(g,a.length+i)).join("")}</div>`;}
   else{const repW=weak.filter(g=>g.ndays>1).length;
-    h+=`<div class="card empty">✅ 녹화 ${s.rec}개를 봤고, 크게 막힌 문제는 없어요.${weak.length?`<br>약한 신호 ${weak.length}개${repW?`(여러 날 나온 것 ${repW}개)`:""}가 있어요.`:""}${S.p==="1"?`<br><button class="pill" data-p-go="7" style="margin-top:10px;padding:8px 12px;font-size:14px">최근 7일 문제 보기 ›</button>`:""}</div>`;}
+    h+=`<div class="card empty">✅ 녹화 ${s.rec}개를 봤고, 크게 막힌 문제는 없어요.${weak.length?`<br>약한 신호 ${weak.length}개${repW?`(여러 날 나온 것 ${repW}개)`:""}가 있어요.`:""}${weak.length?`<br><button class="pill" data-tab-go="screen" style="margin-top:10px;padding:8px 12px;font-size:14px">화면별로 모아 보기 ›</button>`:""}${S.p==="1"?` <button class="pill" data-p-go="7" style="margin-top:10px;padding:8px 12px;font-size:14px">최근 7일 문제 보기 ›</button>`:""}</div>`;}
   if(weak.length){
     h+=`<div class="sec" id="weak">약한 신호 ${weak.length}개<small>한 녹화에서 몇 번뿐이라 접어 뒀어요</small></div>`;
     h+=(S.showWeak||!strong.length||S.screen||S.only)?(()=>{const top=weak.filter(g=>g.ndays>1||g.wasStrong||wn(g)>=3),low=weak.filter(g=>!top.includes(g));const show=S.allWeak?weak:(top.length?top:weak.slice(0,5));return `<div class="card" style="padding:4px 16px">${show.map((g,i)=>rowHtml(g,i,true)).join("")}${show.length<weak.length?`<button class="more" data-allweak style="background:var(--bg)">1~2번만 누른 신호 ${weak.length-show.length}개 더 보기</button>`:""}</div>`;})():`<button class="more" data-weak>약한 신호 ${weak.length}개 펼쳐 보기</button>`;
@@ -271,12 +275,12 @@ function list(days){
 function screens(days){
   if(!days.length)return `<div class="card empty">이 기간에는 분석한 날이 없어요.</div>`;
   const M=new Map();
-  for(const g of problems(days,S.team)){const k=g.team+"|"+g.np;if(!M.has(k))M.set(k,{team:g.team,np:g.np,name:g.screen,strong:0,weak:0,days:new Set(),top:null});const s=M.get(k);g.strong?s.strong++:s.weak++;g.occ.filter(o=>o.it.strong).forEach(o=>s.days.add(o.d));if(g.strong&&!s.top)s.top=plain(g.main.it.hook);}
+  for(const g of problems(days,S.team)){const nm=g.screen==="이름 없는 화면"?g.np:g.screen;const k=g.team+"|"+nm;if(!M.has(k))M.set(k,{team:g.team,np:g.np,nps:new Set(),name:g.screen,strong:0,weak:0,days:new Set(),top:null});const s=M.get(k);s.nps.add(g.np);g.strong?s.strong++:s.weak++;g.occ.filter(o=>o.it.strong).forEach(o=>s.days.add(o.d));if(g.strong&&!s.top)s.top=plain(g.main.it.hook);}
   const L=[...M.values()].sort((a,b)=>b.strong-a.strong||b.days.size-a.days.size||b.weak-a.weak);
   const max=Math.max(1,...L.map(s=>s.strong*3+s.weak));const dup=n=>L.filter(x=>x.name===n).length>1;
   return `<p class="note" style="margin-top:4px">고른 기간에 문제가 많이 나온 화면 순서예요. 막대는 먼저 볼 문제를 약한 신호의 3배로 쳐서 그렸어요. 화면을 누르면 그 화면 문제만 모아 봐요.</p>
-  <div class="card" style="padding:4px 16px">${L.map((s,i)=>`<button class="row" data-screen="${esc(s.np)}" data-steam="${esc(s.team)}"><span class="n${s.strong?"":" g"}">${i+1}</span><span class="t"><span class="h">${esc(s.name)}</span>${dup(s.name)&&!s.name.startsWith("/")?`<span class="path">${esc(s.np)}</span>`:""}
-   <span class="m">${S.team?"":`<span class="pill">${esc(s.team.replace("팀",""))}</span>`}<span>먼저 볼 ${s.strong} · 약한 ${s.weak}</span>${s.days.size>1?`<span class="pill rep">먼저 볼 문제 ${s.days.size}일</span>`:""}</span>${s.top?`<span class="m" style="color:var(--sub)">${esc(s.top)}</span>`:""}<span class="bar"><i class="${s.strong?"":"g"}" style="width:${Math.round((s.strong*3+s.weak)/max*100)}%"></i></span></span><span class="go">›</span></button>`).join("")}</div>
+  <div class="card" style="padding:4px 16px">${L.map((s,i)=>`<button class="row" data-screen="${esc([...s.nps].join(","))}" data-steam="${esc(s.team)}"><span class="n${s.strong?"":" g"}">${i+1}</span><span class="t"><span class="h">${esc(s.name)}</span>${s.name==="이름 없는 화면"||s.nps.size>1?`<span class="path">${esc([...s.nps].map(devPath).join(" · "))}</span>`:""}
+   <span class="m">${S.team?"":`<span class="pill">${esc(s.team.replace("팀",""))}</span>`}<span>먼저 볼 ${s.strong} · 약한 ${s.weak}</span>${s.days.size>1?`<span class="pill rep">이 화면에 먼저 볼 문제가 나온 날 ${s.days.size}일</span>`:""}</span>${s.top?`<span class="m" style="color:var(--sub)">${esc(s.top)}</span>`:""}<span class="bar"><i class="${s.strong?"":"g"}" style="width:${Math.round((s.strong*3+s.weak)/max*100)}%"></i></span></span><span class="go">›</span></button>`).join("")}</div>
   <a class="cta w" href="${DASH}${S.team?"?team="+TKEY[S.team]:""}" target="_blank" rel="noopener">화면별 7일 추세·퍼널은 상세 대시보드에서 보기 ↗</a>`;
 }
 function detail(){
@@ -308,8 +312,8 @@ function detail(){
    ${it.how?`<div class="how"><div class="l">👉 이렇게 고쳐 보세요 · AI 제안</div><div class="v">${esc(it.how)}</div></div>`:`<div class="how none"><div class="v">약한 신호라 AI 분석은 하지 않았어요. 영상으로 직접 확인해 주세요.</div></div>`}
    <a class="cta" href="${esc(it.video)}" target="_blank" rel="noopener">▶ 영상 보기 · ${esc(it.from)}부터${it.at&&it.at!==it.from?` (문제 장면 ${esc(it.at)})`:""}</a>
    <div class="btn2"><button data-fb="ok" aria-pressed="${fb==="ok"}">맞는 문제예요</button><button class="no" data-fb="no" aria-pressed="${fb==="no"}">아닌 문제예요</button></div>
-   <div class="btn2"><button data-jira>지라에 올리기 ↗</button><a href="${slackUrl(ts)}" target="_blank" rel="noopener">슬랙 스레드 열기 ↗</a></div>
-   <p class="note">「맞는·아닌 문제」 표시는 이 브라우저에만 남아요. 팀과 나누려면 슬랙 스레드에 적어 주세요.</p>
+   ${LS.get("jira_"+key)?`<p class="note"><b>지라 만듦</b> ${md(LS.get("jira_"+key))} (이 브라우저 기준) · 만든 번호는 슬랙 스레드에 남겨 주세요</p>`:""}<div class="btn2"><button data-jira>${LS.get("jira_"+key)?"지라 이슈 다시 만들기 ↗":"지라 이슈 만들기 ↗"}</button><a href="${slackUrl(ts)}" target="_blank" rel="noopener">슬랙 스레드 열기 ↗</a></div>
+   ${(()=>{const t=fbTeam(key);return `<p class="note"><b>팀 확인</b> ${t.ok||t.no?`✅ 맞다 ${t.ok}명 · 🙅 아니다 ${t.no}명`:"아직 없어요"} · 버튼을 누르면 슬랙 스레드가 열려요. 복사된 글을 붙여 보내면 모아서 팀 전체에 보여 줘요.</p>`;})()}
    <details class="note"><summary>화면 주소 보기(개발용)</summary><span class="path">${esc(devPath(it.page))}</span></details>
   </div>
   ${it.ideas&&it.ideas.length?`<div class="sec">다른 방법도 있어요<small>AI 제안</small></div><div class="card"><ul class="ideas">${it.ideas.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:""}
@@ -317,9 +321,9 @@ function detail(){
   ${recs.length>1?`<div class="sec">같은 날 같은 문제 녹화 ${recs.length}개</div><div class="card days" style="padding:4px 16px">${recs.map(r=>`<a href="${esc(r.url)}" target="_blank" rel="noopener"><span>${esc(r.label)} · ${esc(plain(r.sigs))}</span><span>▶ ${esc(r.from)}</span></a>`).join("")}</div>`:""}`;
 }
 function help(){return `<div class="card help">
-  <h3>이 페이지는</h3><p>고객 화면 녹화에서 <b>고객이 막힌 장면</b>을 매일 10시에 골라, 팀마다 「먼저 볼 문제」로 보여 줘요.</p><p>녹화는 사내 콜독 봇이 팀마다 하루 최대 10개를 골라 올려요. 담당 화면: <b>환급</b> 환급 신청·월세환급 / <b>자리페이</b> 자리페이·청구서 / <b>자리스테이</b> 단기임대·스테이 / <b>코어</b> 집주인 화면 / <b>마스터</b> 예약·견적·채팅 / <b>중개</b> 빈방 / <b>그로스</b> 혜택·포인트샵·익명톡. 문제가 난 화면 주소가 다른 팀 화면이면(예: /pay → 자리페이) 그 팀으로 옮겨 보여 줘요.</p>
+  <h3>이 페이지는</h3><p>고객 화면 녹화에서 <b>고객이 막힌 장면</b>을 매일 10시에 골라, 팀마다 「먼저 볼 문제」로 보여 줘요.</p><p>녹화는 사내 콜독 봇이 팀마다 하루 최대 10개를 골라 올려요. 담당 화면: <b>환급</b> 환급 신청·월세환급 / <b>자리페이</b> 자리페이·청구서 / <b>자리스테이</b> 단기임대·스테이 / <b>코어</b> 집주인 화면 / <b>마스터</b> 예약·견적·채팅 / <b>중개</b> 빈방 / <b>그로스</b> 혜택·포인트샵·익명톡. 문제가 난 화면 주소가 다른 팀 화면이면(예: /pay → 자리페이) 그 팀으로 옮겨 보여 줘요. 어느 팀 화면도 아니면 녹화를 올린 팀에 남겨요.</p>
   <h3>먼저 볼 문제가 되는 기준</h3><ul><li>같은 곳을 <b>빠르게 연속으로</b> 누른 적이 있어요</li><li>누른 뒤 <b>오류</b>가 났어요</li><li><b>눌러도 반응 없는 터치</b>가 10번 이상이에요</li><li>여러 녹화에서 같은 문제가 나왔어요</li></ul><p>하나라도 맞으면 「먼저 볼 문제」, 아니면 「약한 신호」로 접어 둬요. 문제 상세의 「먼저 볼 이유」에서 어느 기준인지 볼 수 있어요.</p>
-  <h3>메뉴</h3><ul><li><b>🚨 문제</b>: 팀·기간을 고르면 <b>마지막 분석일에 나온 먼저 볼 문제 → 여러 날 반복된 문제</b> 순서로 보여 줘요. 여러 날 나온 문제는 한 장으로 묶어 「N일 반복」으로 표시해요.</li><li><b>📱 화면별</b>: 문제가 많이 나온 화면 순서예요. 누르면 그 화면 문제만 봐요.</li><li><b>📊 상세 대시보드</b>: 화면별 7일 추세·퍼널 같은 깊은 분석이 새 탭으로 열려요.</li></ul>
+  <h3>메뉴</h3><ul><li><b>🚨 문제</b>: 팀·기간을 고르면 <b>마지막 분석일에 나온 문제 → 그 전에 나온 문제</b>로 나눠, 각각 여러 날 반복된 것부터 보여 줘요. 반복만 보려면 「여러 날 나온 먼저 볼 문제」 숫자를 누르세요. 여러 날 나온 문제는 한 장으로 묶어 「N일 반복」으로 표시해요.</li><li><b>📱 화면별</b>: 문제가 많이 나온 화면 순서예요. 누르면 그 화면 문제만 봐요.</li><li><b>✅ 맞는·아닌 문제</b>: 누르면 표시 글이 복사되고 팀 슬랙 스레드가 열려요. 붙여 보내면 목록·상세에 「팀 확인」으로 모여요.</li><li><b>📋 지라 이슈 만들기</b>: 제목·내용이 채워진 새 이슈 창이 열려요. 확인 후 「만들기」만 누르면 돼요.</li><li><b>📊 상세 대시보드</b>: 화면별 7일 추세·퍼널 같은 깊은 분석이 새 탭으로 열려요.</li></ul>
   <h3>기간</h3><p>「하루」「최근 7일」「최근 30일」 또는 「기간 선택」으로 시작일·종료일을 정해요. 주말과 분석을 못 한 날은 빠져요.</p>
   <h3>용어</h3><ul><li><b>빠른 연속 터치</b>: 같은 곳을 짧은 시간에 여러 번 누름(답답할 때 나와요)</li><li><b>눌러도 반응 없음</b>: 눌렀는데 화면이 바뀌지 않음</li><li><b>AI 추측·AI 제안</b>: 「왜」와 「고쳐 보세요」는 AI가 쓴 거라 영상으로 꼭 확인해 주세요</li></ul>
   <h3>개인정보</h3><p>이름·주소·번호처럼 보이는 글자는 숨겨요.</p></div>`;}
@@ -341,8 +345,8 @@ document.addEventListener("click",async e=>{
   const sc=e.target.closest("[data-screen]");if(sc){S.teamBefore=S.team;S.screen=sc.dataset.screen;setTeam(sc.dataset.steam||S.team);S.tab="list";S.id=null;render();scrollTo(0,0);return;}
   const pg=e.target.closest("[data-p-go]");if(pg){S.p=pg.dataset.pGo;S.id=null;await loadDays(range().days.concat(prevRange().days));render();return;}
   if(e.target.closest("[data-clear]")){if(S.screen&&S.teamBefore!==undefined){setTeam(S.teamBefore);S.teamBefore=undefined;}S.screen=null;S.only=null;S.id=null;render();return;}
-  const fbb=e.target.closest("[data-fb]");if(fbb){const f=findById(S.id,S.openD);const key=pkey(f.tm,f.it);const v=LS.get("fb_"+key)===fbb.dataset.fb?null:fbb.dataset.fb;LS.set("fb_"+key,v);render();toast(v==="ok"?"맞는 문제로 표시했어요":v==="no"?"아닌 문제로 표시했어요":"표시를 지웠어요");return;}
-  if(e.target.closest("[data-jira]")){const f=findById(S.id,S.openD);navigator.clipboard.writeText(jira(f.it,f.tm,f.d)).then(()=>{toast("내용을 복사했어요. 열린 지라 새 이슈에 붙여 넣으세요");window.open(JIRA,"_blank","noopener");},()=>toast("복사가 안 됐어요. 다시 눌러 주세요"));return;}
+  const fbb=e.target.closest("[data-fb]");if(fbb){const f=findById(S.id,S.openD);const key=pkey(f.tm,f.it);const v=fbb.dataset.fb;LS.set("fb_"+key,v);const t=(f.it.strong?fixHook(f.it.hook):weakTitle(f.it)).slice(0,60);const line=`${v==="ok"?"✅ 맞는 문제":"🙅 아닌 문제"} · ${t} #cf-${cf(key)}`;navigator.clipboard?.writeText(line).catch(()=>{});window.open(slackUrl(DATA[f.d].teams[f.tm].ts),"_blank","noopener");render();sheet(`<b style="font-size:20px">글을 복사했어요</b><ol style="text-align:left;font-size:17px;line-height:1.8;margin:14px 0 0;padding-left:22px"><li>방금 열린 슬랙 스레드 입력칸을 눌러요</li><li>붙여넣기 해요 (컴퓨터 ⌘V · 폰은 길게 눌러 「붙여넣기」)</li><li>보내기를 누르면 끝이에요</li></ol><p style="color:var(--sub);font-size:14px;margin:10px 0 0">보낸 표시는 모아서 팀 전체 「팀 확인」에 나와요</p>`);return;}
+  if(e.target.closest("[data-jira]")){const f=findById(S.id,S.openD);LS.set("jira_"+pkey(f.tm,f.it),new Date(Date.now()+9*36e5).toISOString().slice(0,10));const body=jira(f.it,f.tm,f.d);const sum=body.split("\n")[0];window.open(JIRA_NEW(sum,body.split("\n").slice(1).join("\n").trim()),"_blank","noopener");render();toast("제목·내용을 채운 지라 새 이슈 창을 열었어요. 확인 후 「만들기」만 누르세요");navigator.clipboard?.writeText(body).catch(()=>{});return;}
 });
 ["from","to"].forEach(k=>document.getElementById(k).addEventListener("change",async e=>{S[k]=e.target.value;S.p="c";S.id=null;await loadDays(range().days.concat(prevRange().days));render();}));
 addEventListener("resize",()=>{clearTimeout(render.t);render.t=setTimeout(render,200);});
