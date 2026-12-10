@@ -1,99 +1,350 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>클라리티 문제 페이지</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>클라리티 문제</title>
 <style>
-:root{--fg:#17191f;--muted:#6b7280;--line:#e5e7eb;--bg:#f5f6f8;--panel:#fff;--hot:#e5484d;--hot-soft:#fff0f0;--brand:#2c6bff;--brand-soft:#eef3ff;--ok:#1f9d55;--ok-soft:#e9f8ef;--ai:#8b5cf6;--ai-soft:#f3efff}
-*{box-sizing:border-box}html,body{overflow-x:hidden}
-body{margin:0;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;overflow-wrap:anywhere;word-break:keep-all}
-.wrap{max-width:720px;margin:0 auto;padding:16px 14px 60px}
-.top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.top h1{font-size:14px;margin:0;color:var(--muted);font-weight:700;flex:1}
-.top select{font:inherit;font-size:13px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:#fff;max-width:130px}
-.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px;padding-bottom:2px;scrollbar-width:none}
-.chips button{flex:none;font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--fg);color:#fff;border-color:var(--fg);font-weight:700}
-.hero{background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--hot);border-radius:14px;padding:18px}
-.tags{display:flex;gap:6px;flex-wrap:wrap;font-size:12.5px;font-weight:700}
-.tag{background:var(--bg);border-radius:999px;padding:3px 9px;color:var(--muted)}.tag.new{background:var(--hot-soft);color:var(--hot)}.tag.rep{background:#fff5e6;color:#b45309}
-.hook{font-size:25px;line-height:1.35;font-weight:800;letter-spacing:-.4px;margin:10px 0 6px}
-.fact{font-size:14px;color:var(--muted);margin:0 0 14px}.fact b{color:var(--fg)}
-.how{background:var(--brand-soft);border-radius:10px;padding:12px 14px;font-size:17px;font-weight:700}
-.lab{display:block;font-size:12px;font-weight:700;margin-bottom:3px}.lab.ai{color:var(--ai)}
-.why{font-size:14px;color:var(--muted);margin:10px 2px 0}.why i{font-style:normal;color:var(--ai);font-weight:700;margin-right:4px}
-.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
-.btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;text-decoration:none;font:inherit;font-weight:700;font-size:15px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);color:var(--fg);background:#fff;cursor:pointer;text-align:center}
-.btn.primary{background:var(--hot);border-color:var(--hot);color:#fff;grid-column:1/-1}
-.btn[aria-pressed=true]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:12px}
-.card h2{font-size:15px;margin:0 0 10px}
-.ideas{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.ideas li{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:15px}.ideas li b{color:var(--brand);margin-right:6px}
-.recs a{display:flex;justify-content:space-between;gap:10px;text-decoration:none;color:var(--fg);padding:8px 0;border-top:1px solid var(--line);font-size:14px}.recs a:first-child{border-top:0}
-.list a{display:flex;gap:8px;align-items:baseline;text-decoration:none;color:var(--fg);padding:10px 0;border-top:1px solid var(--line);font-size:15px}
-.list a:first-child{border-top:0}.list a.on{font-weight:800}.list .n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--fg);color:#fff;font-size:12px;display:inline-grid;place-items:center}
-details.weak{margin-top:12px}details.weak summary{cursor:pointer;font-size:14px;color:var(--muted);font-weight:700}
-details.weak a{display:block;font-size:13.5px;color:var(--fg);text-decoration:none;padding:8px 0;border-top:1px solid var(--line)}
-.trend{display:inline-block;margin-top:12px;font-size:14px;font-weight:700;color:var(--brand);text-decoration:none}
-.empty{color:var(--muted);text-align:center;padding:30px 0;font-size:15px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--fg);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;display:none}
-.foot{font-size:12px;color:var(--muted);margin-top:18px;line-height:1.6}
-@media(max-width:480px){.hook{font-size:21px}.how{font-size:16px}}
-</style></head><body><div class="wrap">
-<div class="top"><h1>🔎 클라리티 문제 페이지</h1><select id="day" aria-label="날짜"></select></div>
-<nav class="chips" id="chips" aria-label="팀"></nav>
-<main id="main"></main>
-<div class="card"><h2 id="lh">우리 팀 오늘 문제</h2><div class="list" id="list"></div><div id="weak"></div></div>
-<p class="foot">매일 10시, 콜독이 올린 클라리티 녹화를 자동으로 봅니다. 연타·누른 뒤 오류·반응 없는 클릭 10회 이상, 또는 여러 녹화에서 반복된 문제만 「먼저 볼 문제」로 올리고 나머지는 「약한 신호」로 접어요. How·왜·아이디어는 AI 제안이라 영상으로 꼭 확인하세요. 개인정보로 보이는 글자는 숨겨요.</p>
-</div><div class="toast" id="toast"></div>
+:root{--fg:#191f28;--sub:#4e5968;--muted:#8b95a1;--line:#e5e8eb;--bg:#f2f4f6;--card:#fff;--blue:#3182f6;--blue-soft:#e8f3ff;--red:#f04452;--red-soft:#ffeeee;--orange:#ff8a00;--orange-soft:#fff3e0;--green:#00a661;--green-soft:#e5f8ee;--ai:#7c5cff;--ai-soft:#f1edff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{overflow-x:hidden}
+body{margin:0;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
+.app{max-width:600px;margin:0 auto;padding:0 16px calc(96px + env(safe-area-inset-bottom))}
+header{padding:22px 4px 6px}
+header h1{font-size:24px;font-weight:800;margin:0;letter-spacing:-.5px}
+.intro{margin:6px 0 0;font-size:14px;color:var(--sub);display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.intro button{border:0;background:none;padding:0;color:var(--blue);font-weight:700;font-size:14px}
+.filters{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:0;background:#fff;border-radius:999px;padding:8px 14px;font-size:15px;font-weight:600;color:var(--sub)}
+.chip b{color:var(--red);margin-left:4px}.chip i{font-style:normal;color:var(--muted);margin-left:4px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--fg);color:#fff}.chip[aria-pressed=true] b{color:#ffb4ba}.chip[aria-pressed=true] i{color:#c9ced4}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);background:#e5e8eb;border-radius:12px;padding:3px;margin-top:8px}
+.seg button{border:0;background:none;border-radius:9px;padding:9px 0;font-size:14px;font-weight:600;color:var(--sub)}
+.seg button[aria-pressed=true]{background:#fff;color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.range{display:none;gap:8px;align-items:center;margin-top:8px;background:#fff;border-radius:12px;padding:10px 12px;font-size:14px}
+.range.on{display:flex}.range input{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:7px 8px;flex:1;min-width:0}
+.period{margin:10px 4px 0;font-size:15px;font-weight:700}.period small{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-top:2px}
+.card{background:var(--card);border-radius:20px;padding:20px;margin-top:12px}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.sum button{border:2px solid transparent;background:var(--bg);border-radius:14px;padding:12px 4px 10px}
+.sum button[aria-pressed=true]{border-color:var(--fg);background:#fff}
+.sum b{display:block;font-size:24px;font-weight:800}.sum span{display:block;font-size:13px;color:var(--sub)}
+.sum em{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:4px}
+.sum .r b{color:var(--red)}.sum .o b{color:var(--orange)}
+.sum .tip{grid-column:1/-1;font-size:12.5px;color:var(--muted);margin-top:2px}
+.band{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--fg);color:#fff;border-radius:14px;padding:12px 16px;margin-top:12px;font-size:15px}
+.band button{border:0;background:#fff;color:var(--fg);border-radius:8px;padding:6px 10px;font-weight:700;font-size:13px;flex:none}
+.sec{font-size:18px;font-weight:800;margin:26px 4px 2px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sec small{font-size:13px;color:var(--muted);font-weight:500;text-align:right}
+.row{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:14px 0;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}.row.on{background:var(--blue-soft);border-radius:12px;padding-left:8px;padding-right:8px}
+.row .n{flex:none;width:28px;height:28px;border-radius:10px;background:var(--red-soft);color:var(--red);font-weight:800;font-size:14px;display:grid;place-items:center}
+.row .n.g{background:var(--bg);color:var(--muted)}
+.row .t{flex:1;min-width:0}.row .h{display:block;font-size:16px;font-weight:700;line-height:1.4}
+.row .m{font-size:14px;color:var(--muted);margin-top:5px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.row .go{flex:none;color:#b0b8c1;font-size:20px}
+.pill{display:inline-block;border-radius:6px;padding:2px 7px;font-size:12px;font-weight:700;background:var(--bg);color:var(--sub);border:0}
+.pill.rep{background:var(--orange-soft);color:#c26b00}.pill.new{background:var(--red-soft);color:var(--red)}.pill.ok{background:var(--green-soft);color:var(--green)}
+.empty{text-align:center;color:var(--sub);padding:24px 8px;font-size:15px;line-height:1.6}
+.more{width:100%;border:0;background:#fff;border-radius:14px;padding:14px;font-weight:700;color:var(--fg);margin-top:8px;font-size:15px}
+.path{font-size:12px;color:var(--muted);font-family:ui-monospace,Menlo,monospace;word-break:break-all}
+/* 상세 */
+.back{position:sticky;top:0;z-index:6;display:block;width:calc(100% + 32px);margin:0 -16px;text-align:left;border:0;background:var(--bg);font-size:16px;font-weight:700;padding:16px 16px 8px;color:var(--fg)}
+.dh{font-size:23px;line-height:1.38;font-weight:800;letter-spacing:-.4px;margin:12px 0 0}
+.kv{margin:16px 0 0;display:grid;gap:12px}
+.kv div{display:grid;grid-template-columns:78px 1fr;gap:10px;font-size:15px;line-height:1.55}
+.kv dt{color:var(--muted);font-weight:600}.kv dd{margin:0}
+.how{background:var(--blue-soft);border-radius:16px;padding:16px;margin-top:16px}
+.how .l{font-size:13px;font-weight:700;color:var(--blue)}.how .v{font-size:17px;font-weight:700;margin-top:4px;line-height:1.45}
+.how.none{background:var(--bg)}.how.none .v{font-size:15px;font-weight:500;color:var(--sub)}
+.cta{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:54px;border:0;border-radius:16px;background:var(--blue);color:#fff;font-size:17px;font-weight:700;text-decoration:none;margin-top:16px;text-align:center;padding:8px 12px}
+.cta.w{background:#fff;color:var(--blue)}
+.btn2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.btn2 a,.btn2 button{display:flex;align-items:center;justify-content:center;min-height:50px;border:0;border-radius:14px;background:var(--bg);font-size:15px;font-weight:700;text-decoration:none;color:var(--fg);text-align:center;padding:6px}
+.btn2 button[aria-pressed=true]{background:var(--green-soft);color:var(--green)}
+.btn2 button.no[aria-pressed=true]{background:#e5e8eb;color:var(--sub)}
+.ideas{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ideas li{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.5}
+.days a{display:flex;justify-content:space-between;gap:8px;padding:12px 0;border-top:1px solid var(--line);text-decoration:none;font-size:15px}.days a:first-child{border-top:0}
+.days a span:last-child{color:var(--blue);font-weight:700;flex:none}
+.note{font-size:13px;color:var(--muted);line-height:1.6;margin:10px 4px 0}
+.bar{display:block;height:8px;background:var(--bg);border-radius:4px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red);border-radius:4px}.bar i.g{background:#b0b8c1}
+.help h3{font-size:16px;margin:20px 0 6px}.help h3:first-child{margin-top:0}.help p,.help li{font-size:15px;line-height:1.7;color:var(--sub);margin:0}
+.help ul{padding-left:20px;margin:0}.help b{color:var(--fg)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar nav{max-width:600px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 10px;text-decoration:none;font-size:12.5px;font-weight:600;color:var(--muted)}
+.tabbar a .i{font-size:21px;line-height:1;filter:grayscale(1);opacity:.5}
+.tabbar a[aria-current=page]{color:var(--fg)}.tabbar a[aria-current=page] .i{filter:none;opacity:1}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--fg);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;display:none;z-index:20;max-width:90vw;text-align:center}
+.loading{color:var(--muted);text-align:center;padding:40px 0}
+.split{display:block}.dsw{display:none}
+@media(min-width:1024px){
+ .app{max-width:1120px}.tabbar nav{max-width:1120px}
+ .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+ .split>.right{position:sticky;top:12px}.split .back{display:none}
+ .dsw{display:flex;gap:8px;margin-top:8px}.dsw button{border:0;background:#fff;border-radius:10px;padding:9px 16px;font-weight:700;font-size:14px;color:var(--sub)}.dsw button[aria-pressed=true]{background:var(--fg);color:#fff}
+}
+</style></head><body>
+<div class="app">
+ <header><h1 id="ttl">클라리티 문제</h1>
+  <p class="intro" id="intro"><span>고객 녹화에서 막힌 장면을 매일 10시에 골라 드려요</span><button data-tab-go="help">고르는 기준 보기 ›</button></p></header>
+ <div class="filters" id="filters">
+  <div class="chips" id="chips" role="group" aria-label="팀 선택"></div>
+  <div class="seg" id="seg" role="group" aria-label="기간 선택"><button data-p="1">하루</button><button data-p="7">최근 7일</button><button data-p="30">최근 30일</button><button data-p="c">기간 선택</button></div>
+  <div class="range" id="range"><input type="date" id="from" aria-label="시작일"><span>~</span><input type="date" id="to" aria-label="종료일"></div>
+  <p class="period" id="period"></p>
+  <div class="dsw" id="dsw"><button data-tab="list">🚨 문제 목록</button><button data-tab="screen">📱 화면별</button></div>
+ </div>
+ <main id="main"><p class="loading">불러오는 중…</p></main>
+</div>
+<div class="tabbar"><nav id="tabs" aria-label="메뉴">
+ <a href="#" data-tab="list"><span class="i">🚨</span>문제</a>
+ <a href="#" data-tab="screen"><span class="i">📱</span>화면별</a>
+ <a href="#" data-tab="dash"><span class="i">📊</span>상세 대시보드 ↗</a>
+ <a href="#" data-tab="help"><span class="i">💡</span>사용법</a>
+</nav></div>
+<div class="toast" id="toast" role="status"></div>
 <script>
-const Q=new URLSearchParams(location.search);const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const TEAMS=["중개팀","자리페이팀","그로스팀","마스터팀","자리스테이팀","코어팀","환급팀"];
+const Q=new URLSearchParams(location.search);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const TEAMS=["환급팀","자리페이팀","마스터팀","코어팀","자리스테이팀","중개팀","그로스팀"];
 const TKEY={중개팀:"brokerage",자리페이팀:"pay",그로스팀:"growth",마스터팀:"master",자리스테이팀:"stay",코어팀:"core",환급팀:"refund"};
 const KT=Object.fromEntries(Object.entries(TKEY).map(([a,b])=>[b,a]));
-let D=null,day=Q.get("d"),id=Q.get("id"),team=KT[Q.get("team")]||null;
-async function load(){
-  const days=await fetch("data/index.json?"+Date.now()).then(r=>r.json()).catch(()=>[]);
-  if(!day)day=days[0];
-  document.getElementById("day").innerHTML=days.map(d=>`<option ${d===day?"selected":""}>${d}</option>`).join("");
-  D=day?await fetch(`data/${day}.json?`+Date.now()).then(r=>r.json()).catch(()=>null):null;
-  render();}
-const items=t=>D&&D.teams[t]?D.teams[t].items||[]:[];
+const DASH="../";const JIRA="https://callbuslab.atlassian.net/secure/CreateIssue!default.jspa";
+const LS={get:k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const S={tab:Q.get("tab")||"list",team:KT[Q.get("team")]||null,p:Q.get("p")||null,from:Q.get("from"),to:Q.get("to"),id:Q.get("id"),d:Q.get("d"),screen:Q.get("screen")||null,only:Q.get("only")||null,showWeak:false};
+if(!S.team&&!Q.has("team")&&!S.id)S.team=LS.get("team")||null;
+let DAYS=[],DATA={};
+const md=d=>{const [,m,x]=d.split("-");return `${+m}월 ${+x}일`;};
+const sd=d=>{const [,m,x]=d.split("-");return `${+m}/${+x}`;};
+const addD=(d,n)=>new Date(Date.parse(d)+n*864e5).toISOString().slice(0,10);
+const toast=m=>{const t=document.getElementById("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",2400);};
 const slackUrl=ts=>`https://callbuslab.slack.com/archives/C0BK6SW0RUM/p${String(ts).replace(".","")}`;
-const toast=m=>{const t=document.getElementById("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",1800);};
-function jira(c){return `[${c.team.replace("팀","")}] ${c.screen} — ${c.hook}\n\n현상: ${c.hook}\n근거: ${c.sigs} · 누른 곳 ${c.detail||c.what} · 녹화 ${c.k}개 · ${c.rep}\n${c.why?"추정 원인: "+c.why+"\n":""}화면: ${c.page}\n영상(${c.from}부터): ${c.video}\n\n고칠 방향(AI 제안, 확인 필요): ${c.how}\n${(c.ideas||[]).map(t=>"- "+t).join("\n")}\n\n출처: ${location.href}`;}
+const wide=()=>matchMedia("(min-width:1024px)").matches;
+// 주소 → 한글 화면 이름
+const devPath=p=>String(p||"").replace(/\/(…|[0-9a-f]{8}-[0-9a-f-]{20,}|[0-9a-f]{16,}|\d+|_)(?=\/|$)/gi,"/:id");
+const normPage=p=>String(p||"").replace(/\/([0-9a-f]{8}-[0-9a-f-]{20,}|[0-9a-f]{16,}|\d+|…)(?=\/|$)/gi,"/…");
+const SCREENS=[[/^\/tax-refund-filing\/…\/required\/info/,"환급 서류 제출"],[/^\/tax-refund-filing\/…\/amended-tax-return/,"환급 경정청구 신청"],[/^\/tax-refund-filing\/applications/,"환급 신청 목록"],[/^\/tax-refund-filing\/[^/]+\/complete/,"환급 신청 완료"],[/^\/tax-refund-filing/,"환급 신청"],[/^\/refund/,"월세환급 홈"],
+ [/^\/pay\/complete/,"자리페이 결제 완료"],[/^\/pay\/…/,"자리페이 결제"],[/^\/pay/,"자리페이 홈"],[/^\/bill/,"청구서"],
+ [/^\/vacancy\/list/,"빈방 목록"],[/^\/vacancy/,"빈방 상세"],[/^\/short-term-vacancy/,"단기임대"],[/^\/my\/room\/short-term/,"내 단기임대 방"],[/^\/stay/,"자리스테이"],
+ [/^\/host\/contact\/lessee-bill/,"세입자 청구 보내기"],[/^\/host\/building\/…\/room\/…\/contract/,"계약 정보"],[/^\/host\/building\/…\/room/,"방 상세"],[/^\/host\/building/,"건물 관리"],[/^\/host/,"집주인 홈"],
+ [/^\/(estimate\/)?chat\/room/,"채팅방"],[/^\/estimate/,"견적"],[/^\/reservation/,"예약"],[/^\/kakao\/signUp/,"카카오 가입"],[/^\/(login|signup|sign-up)/i,"로그인·가입"],
+ [/^\/benefit\/fortune/,"운세 혜택"],[/^\/benefit\/point-history/,"포인트 내역"],[/^\/benefit\/weather/,"날씨 혜택"],[/^\/benefit\/tarot/,"타로 혜택"],[/^\/point-shop\/coupons/,"포인트샵 쿠폰"],[/^\/point-shop/,"포인트샵"],[/^\/memo/,"메모"],[/^\/anonymous-talk/,"익명톡"],[/^\/real-estate-map/,"부동산 지도"],[/^\/real-residence-review/,"실거주 후기"],[/^\/vacancy\/chat\/inquiry/,"빈방 문의 상담"],[/^\/my\/room\/new/,"방 등록"],[/^\/benefit/,"혜택"],[/^\/community/,"커뮤니티"],[/^\/my/,"내 정보"],[/^\/?$/,"홈"]];
+let LEARN={};
+function screenOf(it){const np=normPage(it.page);if(it.screen&&!String(it.screen).startsWith("/"))return it.screen;if(LEARN[np])return LEARN[np];const m=SCREENS.find(([re])=>re.test(np));return m?m[1]:np;}
+function learn(){LEARN={};for(const d of Object.keys(DATA))for(const v of Object.values(DATA[d]?.teams||{}))for(const it of v.items||[])if(it.strong&&it.screen&&!String(it.screen).startsWith("/"))LEARN[normPage(it.page)]=LEARN[normPage(it.page)]||it.screen;}
+// 쉬운 말
+const PLAIN=[[/연타\(분노 클릭\)/g,"빠른 연속 터치"],[/\(연타\)/g,"(빠르게 연속)"],[/연타/g,"빠른 연속 터치"],[/반응 없는 클릭/g,"눌러도 반응 없음"],[/스크립트 오류/g,"화면 오류"],[/과도한 스크롤/g,"위아래 반복 스크롤"],[/들어갔다 바로 뒤로/g,"들어갔다 바로 나감"]];
+const plain=s=>PLAIN.reduce((x,[a,b])=>x.replace(a,b),String(s||""));
+const whatCat=w=>/여러 줄/.test(w||"")?"안내 글":(/글자 없는/.test(w||"")||String(w||"").startsWith("/"))?"빈 곳":String(w||"").replace(/[‘’]/g,"");
+const josa=(w,a,b)=>{const c=String(w).trim().slice(-1).charCodeAt(0);return (c>=0xac00&&c<=0xd7a3&&(c-0xac00)%28)?a:b;};
+const inScreen=n=>n.startsWith("/")?`${n} 화면에서`:/화면$/.test(n)?`${n}에서`:`${n} 화면에서`;
+function weakTitle(it){const w=whatCat(it.what);const obj=w==="빈 곳"?"빈 곳":w==="안내 글"?"버튼이 아닌 안내 글":`‘${w}’`;const dead=sigN(it.sigs,/반응 없는 클릭 (\d+)/),rage=/연타/.test(it.sigs||"");const n=dead||sigN(it.sigs,/(\d+)회/);return `${inScreen(screenOf(it))} ${obj}${josa(obj.replace(/[‘’]/g,""),"을","를")} ${n?n+"번 ":""}눌렀${rage?"어요(빠르게 연속)":dead?"는데 반응이 없었어요":"어요"}`;}
+const fixHook=h=>plain(h).replace(/([2-4])번이나/g,"$1번");
+const sigN=(s,re)=>{const m=String(s||"").match(re);return m?+m[1]:0;};
+function reason(it){const s=it.sigs||"";const r=[];if(/연타/.test(s))r.push("같은 곳을 빠르게 연속으로 눌렀어요");if(/누른 뒤 오류/.test(s))r.push("누른 뒤 오류가 났어요");if(/스크립트 오류/.test(s))r.push("화면 오류가 났어요");const dead=sigN(s,/반응 없는 클릭 (\d+)/);if(dead>=10)r.push(`눌러도 반응 없는 터치가 ${dead}번이에요`);if((it.k||1)>=2)r.push(`녹화 ${it.k}개에서 반복됐어요`);return r.length?r.join(" · "):"여러 신호가 겹쳤어요";}
+const pkey=(tm,it)=>`${tm}|${normPage(it.page)}|${whatCat(it.what)}|${it.strong?(it.screen&&!String(it.screen).startsWith("/")?it.screen:"s"):"w"}`;
+const vbase=u=>String(u||"").split("/?t=")[0];
+
+async function boot(){
+  DAYS=await fetch("data/index.json?"+Date.now()).then(r=>r.json()).catch(()=>[]);DAYS.sort().reverse();
+  if(!S.p)S.p=S.d&&!S.id?"1":"7";
+  if(S.p==="1"&&!S.d)S.d=DAYS[0];
+  if(S.id&&S.d)S.openD=S.d;
+  await loadDays(range().days.concat(prevRange().days, S.openD?[S.openD]:[]));
+  if(S.id){const f=findById(S.id,S.openD);if(f)S.team=f.tm;}
+  render();
+  loadDays(DAYS.slice(0,30)).then(()=>render());
+}
+function range(){
+  const last=DAYS[0];if(!last)return{from:null,to:null,days:[]};
+  let f,t;
+  if(S.p==="c"){f=S.from||addD(last,-6);t=S.to||last;}
+  else if(S.p==="1"){f=t=(S.d&&DAYS.includes(S.d))?S.d:last;}
+  else{t=last;f=addD(last,-(+S.p-1));}
+  if(f>t)[f,t]=[t,f];
+  return{from:f,to:t,days:DAYS.filter(d=>d>=f&&d<=t)};
+}
+function prevRange(){const r=range();if(!r.from)return{days:[]};
+  if(S.p==="1"){const i=DAYS.indexOf(r.from);return{days:i>=0&&DAYS[i+1]?[DAYS[i+1]]:[]};}
+  const n=Math.round((Date.parse(r.to)-Date.parse(r.from))/864e5)+1;const t=addD(r.from,-1),f=addD(r.from,-n);return{from:f,to:t,days:DAYS.filter(d=>d>=f&&d<=t)};}
+async function loadDays(list){const need=[...new Set(list)].filter(d=>d&&!DATA[d]);
+  await Promise.all(need.map(d=>fetch(`data/${d}.json?`+Date.now()).then(r=>r.json()).then(j=>DATA[d]=j).catch(()=>DATA[d]={teams:{}})));learn();}
+function problems(days,team){
+  const M=new Map();
+  for(const d of days){const T=DATA[d]?.teams||{};
+    for(const tm of Object.keys(T)){if(team&&tm!==team)continue;
+      for(const it of T[tm].items||[]){const key=pkey(tm,it);
+        if(!M.has(key))M.set(key,{key,team:tm,np:normPage(it.page),occ:[],strong:false});
+        const g=M.get(key);g.occ.push({d,it,ts:T[tm].ts});if(it.strong)g.strong=true;}}}
+  const L=[...M.values()];
+  for(const g of L){g.occ.sort((a,b)=>b.d.localeCompare(a.d)||(b.it.strong-a.it.strong)||((b.it.score||0)-(a.it.score||0)));
+    g.main=g.occ.find(o=>o.it.strong)||g.occ[0];g.ndays=new Set(g.occ.map(o=>o.d)).size;g.last=g.occ[0].d;
+    g.score=g.occ.reduce((x,o)=>x+(o.it.score||(o.it.strong?10:2)),0);g.screen=screenOf(g.main.it);
+    g.sdays=new Set(g.occ.filter(o=>o.it.strong).map(o=>o.d)).size;g.lastS=(g.occ.find(o=>o.it.strong)||{}).d||"";
+    const first=days.length?days[days.length-1]:"";const before=Object.keys(DATA).filter(x=>x<first).sort().reverse();
+    g.prevD=before.find(x=>(DATA[x]?.teams?.[g.team]?.items||[]).some(i=>pkey(g.team,i)===g.key))||null;
+    g.wasStrong=!g.strong&&Object.keys(DATA).some(x=>(DATA[x]?.teams?.[g.team]?.items||[]).some(i=>i.strong&&normPage(i.page)===g.np));}
+  const lastDay=days[0]||"";
+  L.sort((a,b)=>b.strong-a.strong||((b.lastS===lastDay)-(a.lastS===lastDay))||b.sdays-a.sdays||(b.wasStrong-a.wasStrong)||b.ndays-a.ndays||b.last.localeCompare(a.last)||b.score-a.score);
+  return L;
+}
+function findById(id,d){const days=d?[d,...Object.keys(DATA)]:Object.keys(DATA);
+  for(const x of days){const T=DATA[x]?.teams||{};for(const tm of Object.keys(T)){const it=(T[tm].items||[]).find(i=>i.id===id);if(it)return{d:x,tm,it};}}return null;}
+function recN(days,team){return days.reduce((s,d)=>s+Object.entries(DATA[d]?.teams||{}).filter(([t])=>!team||t===team).reduce((x,[,v])=>x+(v.n||0),0),0);}
+function stats(days,team){const P=problems(days,team);return{strong:P.filter(g=>g.strong).length,rep:P.filter(g=>g.strong?g.sdays>1:g.ndays>1).length,repS:P.filter(g=>g.strong&&g.sdays>1).length,weak:P.filter(g=>!g.strong).length,rec:recN(days,team)};}
+
+function syncUrl(){const u=new URLSearchParams();
+  if(S.tab!=="list")u.set("tab",S.tab);if(S.team)u.set("team",TKEY[S.team]);if(S.p!=="7")u.set("p",S.p);
+  if(S.p==="c"){const r=range();u.set("from",r.from||"");u.set("to",r.to||"");}
+  if(S.p==="1"&&S.d)u.set("d",S.d);if(S.id){u.set("id",S.id);if(S.openD)u.set("d",S.openD);}
+  if(S.screen)u.set("screen",S.screen);if(S.only)u.set("only",S.only);
+  history.replaceState(null,"","?"+u.toString());}
+function periodText(){const r=range();if(!r.from)return"데이터가 아직 없어요";
+  const label=r.from===r.to?md(r.from):`${md(r.from)} ~ ${md(r.to)}`;
+  if(S.p==="1")return `${label}<small>매일 10시에 분석한 하루치예요</small>`;
+  const all=[];for(let d=r.from;d<=r.to;d=addD(d,1))all.push(d);
+  const miss=all.filter(d=>!r.days.includes(d)&&![0,6].includes(new Date(d+"T12:00:00+09:00").getDay()));
+  return `${label}<small>분석한 날 ${r.days.length}일${miss.length?` · 분석 안 된 평일 ${miss.length<=4?miss.map(sd).join("·"):miss.length+"일"}`:""} (주말은 분석 안 해요)</small>`;}
 function render(){
-  if(!id&&!team)team=TEAMS.find(t=>items(t).some(x=>x.strong))||TEAMS.find(t=>D&&D.teams[t]);
-  let cur=null;for(const t of TEAMS){const x=items(t).find(y=>y.id===id);if(x){cur=x;team=t;}}
-  if(!cur)cur=items(team).find(x=>x.strong)||null;
-  document.getElementById("chips").innerHTML=TEAMS.filter(t=>D&&D.teams[t]).map(t=>`<button data-team="${t}" aria-pressed="${t===team}">${t.replace("팀","")} ${items(t).filter(x=>x.strong).length}</button>`).join("");
+  const r=range(),days=r.days;
+  const detailOnly=S.id&&!wide();
+  document.getElementById("ttl").textContent=S.tab==="screen"?"화면별 문제":S.tab==="help"?"사용법":"클라리티 문제";
+  document.getElementById("intro").style.display=(S.tab==="help"||detailOnly)?"none":"";
+  document.querySelector("header").style.display=detailOnly?"none":"";
+  document.getElementById("filters").style.display=(S.tab==="help"||detailOnly)?"none":"";
+  const order=S.team?[S.team,...TEAMS.filter(t=>t!==S.team)]:TEAMS;
+  document.getElementById("chips").innerHTML=`<button class="chip" data-team="" aria-pressed="${!S.team}">전체</button>`+order.map(t=>{const s=stats(days,t);return `<button class="chip" data-team="${t}" aria-pressed="${S.team===t}">${t.replace("팀","")}${s.strong?`<b>${s.strong}</b>`:s.weak?`<i>약한 ${s.weak}</i>`:""}</button>`;}).join("");
+  document.querySelectorAll("#seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===S.p));
+  document.getElementById("range").classList.toggle("on",S.p==="c");
+  const fi=document.getElementById("from"),ti=document.getElementById("to");fi.value=r.from||"";ti.value=r.to||"";fi.max=ti.max=DAYS[0]||"";
+  document.getElementById("period").innerHTML=(S.team||"전체 팀")+" · "+periodText().replace("<small>",`<small>녹화 ${recN(r.days,S.team)}개 분석 · `);
+  document.querySelectorAll("#dsw button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===S.tab));
+  document.querySelectorAll("#tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.tab===S.tab?"page":"false"));
   const M=document.getElementById("main");
-  if(!cur){M.innerHTML=`<div class="hero" style="border-left-color:var(--ok)"><p class="empty">✅ ${esc(team||"")} 오늘은 꼭 볼 문제가 없어요</p></div>`;}
-  else{const fb=JSON.parse(localStorage.getItem("fb_"+day+cur.id)||"null");
-  M.innerHTML=`<div class="hero"><div class="tags"><span class="tag">${esc(cur.team.replace("팀",""))} · ${esc(cur.screen)}</span><span class="tag ${/처음/.test(cur.rep)?"new":"rep"}">${esc(cur.rep)}</span><span class="tag">녹화 ${cur.k}개</span>${cur.origin&&cur.origin.length?`<span class="tag">${esc(cur.origin.join("·"))} 녹화에서 발견</span>`:""}</div>
-   <div class="hook">${esc(cur.hook)}</div>
-   ${cur.detail?`<p class="fact">🖐 누른 곳: <b>${esc(cur.detail)}</b></p>`:""}<p class="fact">본 것: <b>${esc(cur.sigs)}</b>${cur.detail?"":` · 누른 것 <b>${esc(cur.what)}</b>`} · ${esc(cur.at)}</p>
-   ${cur.why?`<p class="why"><i>🤔 왜(AI 추측)</i>${esc(cur.why)}</p>`:""}
-   <div class="how"><span class="lab ai">👉 How · AI 제안(영상으로 확인)</span>${esc(cur.how)}</div>
-   
-   <div class="btns"><a class="btn primary" href="${esc(cur.video)}" target="_blank" rel="noopener">▶ 영상 ${esc(cur.from)}부터 보기</a>
-   <button class="btn" data-jira>📋 지라 초안 복사</button>
-   <a class="btn" href="${slackUrl(D.teams[cur.team].ts)}" target="_blank" rel="noopener">💬 슬랙에서 이야기</a>
-   <button class="btn" data-fb="ok" aria-pressed="${fb==="ok"}">✅ 맞는 문제예요</button>
-   <button class="btn" data-fb="no" aria-pressed="${fb==="no"}">❌ 아니에요·무시</button></div>
-   <a class="trend" href="../?team=${TKEY[cur.team]}" >📈 우리 팀 화면별 7일 추세 →</a></div>
-   ${cur.ideas&&cur.ideas.length?`<div class="card"><h2>💡 다른 방향 아이디어 <span style="font-weight:400;font-size:12px;color:var(--ai)">AI 제안</span></h2><ul class="ideas">${cur.ideas.map((t,i)=>`<li><b>${i+1}</b>${esc(t)}</li>`).join("")}</ul></div>`:""}
-   ${cur.recs&&cur.recs.length>1?`<div class="card"><h2>같은 문제 녹화 ${cur.recs.length}개</h2><div class="recs">${cur.recs.map(r=>`<a href="${esc(r.url)}" target="_blank" rel="noopener"><span>▶ ${esc(r.label)} · ${esc(r.from)}부터</span><span style="color:var(--muted);font-size:12.5px">${esc(r.sigs)}</span></a>`).join("")}</div></div>`:""}`;}
-  document.getElementById("lh").textContent=`${team||""} 오늘 문제`;
-  const S=items(team).filter(x=>x.strong),W=items(team).filter(x=>!x.strong);
-  document.getElementById("list").innerHTML=S.length?S.map(x=>`<a href="?d=${day}&id=${x.id}" data-id="${x.id}" class="${cur&&x.id===cur.id?"on":""}"><span class="n">${x.no}</span>${esc(x.hook)}</a>`).join(""):`<p class="empty" style="padding:8px 0">먼저 볼 문제 없음</p>`;
-  document.getElementById("weak").innerHTML=W.length?`<details class="weak"><summary>약한 신호 ${W.length}개 (한 녹화에서 몇 번뿐이라 접어 둠)</summary>${W.map(x=>`<a href="${esc(x.video)}" target="_blank" rel="noopener">▶ ${esc(x.from)} · ${esc(x.page)} · ${esc(x.hook)}</a>`).join("")}</details>`:"";
-  if(cur){id=cur.id;history.replaceState(null,"",`?d=${day}&id=${cur.id}`);}else history.replaceState(null,"",`?d=${day}&team=${TKEY[team]||""}`);
-  window.__cur=cur;}
-document.addEventListener("click",e=>{const b=e.target.closest("[data-team]");if(b){team=b.dataset.team;id=null;render();return;}
-  const a=e.target.closest(".list a");if(a){e.preventDefault();id=a.dataset.id;render();scrollTo(0,0);return;}
-  if(e.target.closest("[data-jira]")){navigator.clipboard.writeText(jira(window.__cur)).then(()=>toast("지라 초안을 복사했어요. 지라 새 이슈에 붙여 넣으세요"));return;}
-  const f=e.target.closest("[data-fb]");if(f){const c=window.__cur;localStorage.setItem("fb_"+day+c.id,JSON.stringify(f.dataset.fb));
-    const line=`${f.dataset.fb==="ok"?"✅ 맞는 문제":"❌ 아니에요/무시"} — ${c.hook} (${location.href})`;navigator.clipboard.writeText(line).catch(()=>{});render();toast("기록했어요. 슬랙 스레드에 붙여 넣으면 다음 판정에 반영돼요");}});
-document.getElementById("day").addEventListener("change",e=>{day=e.target.value;id=null;load();});
-load();
+  if(S.tab==="help")M.innerHTML=help();
+  else if(S.tab==="screen")M.innerHTML=screens(days);
+  else if(detailOnly)M.innerHTML=detail();
+  else if(wide()){const P=listProblems(days);if(!S.id){const f=P.find(g=>g.strong)||P[0];if(f){S.id=f.main.it.id;S.openD=f.main.d;}}
+    M.innerHTML=`<div class="split"><div>${list(days)}</div><div class="right">${S.id?detail():""}</div></div>`;}
+  else M.innerHTML=list(days);
+  syncUrl();
+}
+function listProblems(days){let P=problems(days,S.team);if(S.screen)P=P.filter(g=>g.np===S.screen);if(S.only==="rep")P=P.filter(g=>g.strong?g.sdays>1:g.ndays>1);if(S.only==="weak")P=P.filter(g=>!g.strong);return P;}
+function whyChip(it){const s=it.sigs||"";const d=sigN(s,/반응 없는 클릭 (\d+)/);if(/누른 뒤 오류|스크립트 오류/.test(s))return "오류";if(/연타/.test(s))return "빠른 연속 터치";if(d>=10)return `반응 없음 ${d}번`;if((it.k||1)>=2)return `녹화 ${it.k}개`;return "";}
+function repPill(g){if(g.strong)return g.sdays>1?`<span class="pill rep">${g.sdays}일 반복</span>`:"";return g.ndays>1?`<span class="pill">약한 신호 ${g.ndays}일</span>`:"";}
+function rowHtml(g,i,weak){const it=g.main.it,fb=LS.get("fb_"+g.key);const on=wide()&&S.id===it.id&&S.openD===g.main.d;
+  const title=weak?weakTitle(it):fixHook(it.hook);
+  const hist=weak?"":(g.prevD?`<span class="pill">${sd(g.prevD)}에도 나옴</span>`:`<span class="pill new">${S.p==="1"?"처음":"이 기간 처음"}</span>`);
+  return `<button class="row${on?" on":""}" data-open="${esc(it.id)}" data-d="${g.main.d}"><span class="n${weak?" g":""}">${i+1}</span><span class="t"><span class="h">${esc(title)}</span>
+   <span class="m">${S.team?"":`<span class="pill">${esc(g.team.replace("팀",""))}</span>`}${weak?"":`<span>${esc(g.screen)}</span>`}${!weak&&whyChip(it)?`<span class="pill new">${esc(whyChip(it))}</span>`:""}${repPill(g)}${hist}${weak&&g.wasStrong?`<span class="pill">예전에 문제가 났던 화면</span>`:""}<span>${S.p==="1"?"":(g.strong&&g.sdays>1?"최근 ":"")+md(g.strong?g.lastS:g.last)}</span>${fb==="ok"?`<span class="pill ok">맞는 문제</span>`:fb==="no"?`<span class="pill">아닌 문제</span>`:""}</span></span><span class="go">›</span></button>`;}
+function list(days){
+  if(!days.length)return `<div class="card empty">이 기간에는 분석한 날이 없어요.<br>기간을 넓혀 보세요.</div>`;
+  const P=listProblems(days);
+  const wn=g=>sigN(g.main.it.sigs,/(\d+)회/)+sigN(g.main.it.sigs,/반응 없는 클릭 (\d+)/);
+  const strong=P.filter(g=>g.strong),weak=P.filter(g=>!g.strong).sort((a,b)=>(b.wasStrong-a.wasStrong)||(b.ndays-a.ndays)||(wn(b)-wn(a)));
+  const s=stats(days,S.team),pv=prevRange(),ps=pv.days.length?stats(pv.days,S.team):null;
+  const dl=(a,b)=>ps==null?"지난 기간 데이터 없음":a===b?"지난 기간과 같아요":`지난 기간보다 ${a>b?"+":""}${a-b}`;
+  const cmp=ps?`비교: ${pv.from?`${sd(pv.from)}~${sd(pv.to)}`:sd(pv.days[0])} · 분석 ${pv.days.length}일${pv.days.length!==days.length?" (분석한 날 수가 달라 참고만 해 주세요)":""}`:"";
+  let h=`<div class="card"><div class="sum">
+   <button class="r" data-only="" aria-pressed="${!S.only}"><b>${s.strong}</b><span>먼저 볼 문제</span><em>${dl(s.strong,ps?.strong)}</em></button>
+   <button class="o" data-only="rep" aria-pressed="${S.only==="rep"}"><b>${s.repS}</b><span>여러 날 나온 먼저 볼 문제</span><em>약한 신호 반복 ${s.rep-s.repS}개는 따로</em></button>
+   <button data-only="weak" aria-pressed="${S.only==="weak"}"><b>${s.weak}</b><span>약한 신호</span><em>${dl(s.weak,ps?.weak)}</em></button>
+   <p class="tip">숫자를 누르면 그 문제만 모아 봐요${cmp?" · "+cmp:""}</p></div></div>`;
+  if(!S.team&&!S.screen&&!S.only){const rows=TEAMS.map(t=>({t,a:stats(days,t),b:ps?stats(pv.days,t):null})).filter(x=>x.a.strong||x.a.weak);
+    h+=`<div class="sec">팀별 요약<small>누르면 그 팀만 봐요</small></div><div class="card" style="padding:4px 16px">${rows.map(x=>`<button class="row" data-team="${x.t}"><span class="t"><span class="h">${x.t}</span><span class="m"><span>먼저 볼 ${x.a.strong}</span><span>여러 날 ${x.a.rep}</span><span>약한 ${x.a.weak}</span>${x.b?`<span>지난 기간보다 ${x.a.strong-x.b.strong>=0?"+":""}${x.a.strong-x.b.strong}</span>`:""}</span></span><span class="go">›</span></button>`).join("")}</div>`;}
+  if(S.screen)h+=`<div class="band"><span>📱 ${esc(screenOf({page:S.screen}))}(${esc((S.team||"").replace("팀",""))}) 화면만 보는 중</span><button data-clear>전체 보기</button></div>`;
+  if(S.only==="weak")h+=`<div class="band"><span>약한 신호만 보는 중</span><button data-clear>전체 보기</button></div>`;
+  if(S.only==="rep")h+=`<div class="band"><span>여러 날 나온 문제만 보는 중(약한 신호 반복은 아래)</span><button data-clear>전체 보기</button></div>`;
+  if(S.only!=="weak")h+=`<div class="sec">먼저 볼 문제 ${strong.length}개<small>${S.p==="1"?"누르면 영상과 고칠 방법이 나와요":"마지막 분석일에 나온 문제가 위에 있어요"}</small></div>`;
+  if(S.only==="weak"){}
+  else if(strong.length){const L0=days[0];const a=strong.filter(g=>g.lastS===L0),b=strong.filter(g=>g.lastS!==L0);
+    if(S.p==="1"||!a.length||!b.length)h+=`<div class="card" style="padding:4px 16px">${strong.map((g,i)=>rowHtml(g,i)).join("")}</div>`;
+    else h+=`<p class="note" style="font-weight:700;color:var(--fg)">${md(L0)}(마지막 분석일)에 나온 문제 ${a.length}개</p><div class="card" style="padding:4px 16px;margin-top:6px">${a.map((g,i)=>rowHtml(g,i)).join("")}</div><p class="note" style="font-weight:700;color:var(--fg);margin-top:18px">그 전에 나온 문제 ${b.length}개</p><div class="card" style="padding:4px 16px;margin-top:6px">${b.map((g,i)=>rowHtml(g,a.length+i)).join("")}</div>`;}
+  else{const repW=weak.filter(g=>g.ndays>1).length;
+    h+=`<div class="card empty">✅ 녹화 ${s.rec}개를 봤고, 크게 막힌 문제는 없어요.${weak.length?`<br>약한 신호 ${weak.length}개${repW?`(여러 날 나온 것 ${repW}개)`:""}가 있어요.`:""}${S.p==="1"?`<br><button class="pill" data-p-go="7" style="margin-top:10px;padding:8px 12px;font-size:14px">최근 7일 문제 보기 ›</button>`:""}</div>`;}
+  if(weak.length){
+    h+=`<div class="sec" id="weak">약한 신호 ${weak.length}개<small>한 녹화에서 몇 번뿐이라 접어 뒀어요</small></div>`;
+    h+=(S.showWeak||!strong.length||S.screen||S.only)?(()=>{const top=weak.filter(g=>g.ndays>1||g.wasStrong||wn(g)>=3),low=weak.filter(g=>!top.includes(g));const show=S.allWeak?weak:(top.length?top:weak.slice(0,5));return `<div class="card" style="padding:4px 16px">${show.map((g,i)=>rowHtml(g,i,true)).join("")}${show.length<weak.length?`<button class="more" data-allweak style="background:var(--bg)">1~2번만 누른 신호 ${weak.length-show.length}개 더 보기</button>`:""}</div>`;})():`<button class="more" data-weak>약한 신호 ${weak.length}개 펼쳐 보기</button>`;
+  }
+  return h;
+}
+function screens(days){
+  if(!days.length)return `<div class="card empty">이 기간에는 분석한 날이 없어요.</div>`;
+  const M=new Map();
+  for(const g of problems(days,S.team)){const k=g.team+"|"+g.np;if(!M.has(k))M.set(k,{team:g.team,np:g.np,name:g.screen,strong:0,weak:0,days:new Set(),top:null});const s=M.get(k);g.strong?s.strong++:s.weak++;g.occ.filter(o=>o.it.strong).forEach(o=>s.days.add(o.d));if(g.strong&&!s.top)s.top=plain(g.main.it.hook);}
+  const L=[...M.values()].sort((a,b)=>b.strong-a.strong||b.days.size-a.days.size||b.weak-a.weak);
+  const max=Math.max(1,...L.map(s=>s.strong*3+s.weak));const dup=n=>L.filter(x=>x.name===n).length>1;
+  return `<p class="note" style="margin-top:4px">고른 기간에 문제가 많이 나온 화면 순서예요. 막대는 먼저 볼 문제를 약한 신호의 3배로 쳐서 그렸어요. 화면을 누르면 그 화면 문제만 모아 봐요.</p>
+  <div class="card" style="padding:4px 16px">${L.map((s,i)=>`<button class="row" data-screen="${esc(s.np)}" data-steam="${esc(s.team)}"><span class="n${s.strong?"":" g"}">${i+1}</span><span class="t"><span class="h">${esc(s.name)}</span>${dup(s.name)&&!s.name.startsWith("/")?`<span class="path">${esc(s.np)}</span>`:""}
+   <span class="m">${S.team?"":`<span class="pill">${esc(s.team.replace("팀",""))}</span>`}<span>먼저 볼 ${s.strong} · 약한 ${s.weak}</span>${s.days.size>1?`<span class="pill rep">먼저 볼 문제 ${s.days.size}일</span>`:""}</span>${s.top?`<span class="m" style="color:var(--sub)">${esc(s.top)}</span>`:""}<span class="bar"><i class="${s.strong?"":"g"}" style="width:${Math.round((s.strong*3+s.weak)/max*100)}%"></i></span></span><span class="go">›</span></button>`).join("")}</div>
+  <a class="cta w" href="${DASH}${S.team?"?team="+TKEY[S.team]:""}" target="_blank" rel="noopener">화면별 7일 추세·퍼널은 상세 대시보드에서 보기 ↗</a>`;
+}
+function detail(){
+  const f=findById(S.id,S.openD);const tl=S.team||"전체";
+  const back=`<button class="back" data-back>‹ ${esc(tl.replace("팀",""))}${S.team?"팀":""} 문제 모두 보기</button>`;
+  if(!f)return back+`<div class="card empty">이 문제를 찾지 못했어요. 기간을 바꿔 보세요.</div>`;
+  const {it,tm,d}=f,key=pkey(tm,it);
+  const rdays=range().days.includes(d)?range().days:[d];const P=problems(rdays,tm).find(g=>g.key===key);const P30=problems(DAYS.slice(0,30).filter(x=>DATA[x]),tm).find(g=>g.key===key);
+  const fb=LS.get("fb_"+key),ts=DATA[d].teams[tm].ts;
+  const recs=[];const seen=new Set();for(const r of it.recs||[]){const b=vbase(r.url);if(seen.has(b))continue;seen.add(b);recs.push(r);}
+  const teamsSeen=new Set((it.recs||[]).map(r=>String(r.label||"").split(" ")[0])).size;
+  const occ=(P?.occ||[]).filter(o=>o.it.strong||!it.strong).filter((o,i,A)=>A.findIndex(x=>vbase(x.it.video)===vbase(o.it.video))===i);
+  const byDay=[...new Set(occ.map(o=>o.d))].map(x=>({d:x,list:occ.filter(o=>o.d===x)}));
+  const loaded30=DAYS.slice(0,30).every(x=>DATA[x]);
+  const plabel=S.p==="1"?"":S.p==="c"?"고른 기간 중 ":`최근 ${S.p}일 중 `;const nrep=it.strong?(P?.sdays||1):(P?.ndays||1);
+  const repPill=nrep>1?`<span class="pill rep">${plabel}${nrep}일 반복</span>`:(loaded30&&P30&&(it.strong?P30.sdays:P30.ndays)<=1)?`<span class="pill new">${md(d)} 처음</span>`:`<span class="pill">${md(d)}</span>`;
+  const title=it.strong?fixHook(it.hook):weakTitle(it);
+  const det=it.detail?(()=>{const a=plain(it.detail).split(" · ");const rest=a.slice(2).filter(x=>!/^그 밖/.test(x)).length+(a.some(x=>/^그 밖/.test(x))?1:0);return a.slice(0,2).join(" · ")+(a.length>2?` · 그 밖 ${rest}곳`:"");})():"";
+  return `${back}<div class="card">
+   <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill">${esc(tm.replace("팀",""))}</span><span class="pill">${esc(screenOf(it))}</span>${repPill}<span class="pill">녹화 ${Math.max(1,recs.length)}개${teamsSeen>1?` · ${teamsSeen}개 팀 목록에 같이 나옴`:""}</span>${it.strong?"":`<span class="pill">약한 신호</span>`}</div>
+   <h2 class="dh">${esc(title)}</h2>
+   <dl class="kv">
+    ${det?`<div><dt>누른 곳</dt><dd>${esc(det)}<br><span class="path" style="font-family:inherit">위치가 잡힌 터치만 세서 제목·본 것 숫자와 다를 수 있어요</span></dd></div>`:`<div><dt>누른 곳</dt><dd>${esc(whatCat(it.what))}</dd></div>`}
+    ${it.why?`<div><dt>왜 그랬을까</dt><dd>${esc(it.why)} <span class="pill" style="background:var(--ai-soft);color:var(--ai)">AI 추측</span></dd></div>`:""}
+    <div><dt>본 것</dt><dd>${esc(plain(it.sigs))}<br><span class="path" style="font-family:inherit">녹화 전체에서 센 숫자예요(제목 숫자는 그중 한 곳)</span></dd></div>
+    ${it.strong?`<div><dt>먼저 볼 이유</dt><dd>${esc(reason(it))}</dd></div>`:`<div><dt>약한 이유</dt><dd>한 녹화에서 몇 번뿐이에요. 빠른 연속 터치·오류·반응 없는 터치 10번 이상·여러 녹화 반복 중 하나가 나오면 먼저 볼 문제로 올라가요</dd></div>`}
+    
+   </dl>
+   ${it.how?`<div class="how"><div class="l">👉 이렇게 고쳐 보세요 · AI 제안</div><div class="v">${esc(it.how)}</div></div>`:`<div class="how none"><div class="v">약한 신호라 AI 분석은 하지 않았어요. 영상으로 직접 확인해 주세요.</div></div>`}
+   <a class="cta" href="${esc(it.video)}" target="_blank" rel="noopener">▶ 영상 보기 · ${esc(it.from)}부터${it.at&&it.at!==it.from?` (문제 장면 ${esc(it.at)})`:""}</a>
+   <div class="btn2"><button data-fb="ok" aria-pressed="${fb==="ok"}">맞는 문제예요</button><button class="no" data-fb="no" aria-pressed="${fb==="no"}">아닌 문제예요</button></div>
+   <div class="btn2"><button data-jira>지라에 올리기 ↗</button><a href="${slackUrl(ts)}" target="_blank" rel="noopener">슬랙 스레드 열기 ↗</a></div>
+   <p class="note">「맞는·아닌 문제」 표시는 이 브라우저에만 남아요. 팀과 나누려면 슬랙 스레드에 적어 주세요.</p>
+   <details class="note"><summary>화면 주소 보기(개발용)</summary><span class="path">${esc(devPath(it.page))}</span></details>
+  </div>
+  ${it.ideas&&it.ideas.length?`<div class="sec">다른 방법도 있어요<small>AI 제안</small></div><div class="card"><ul class="ideas">${it.ideas.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:""}
+  ${occ.length>1?`<div class="sec">이 문제가 나온 날 ${byDay.length}일<small>${it.strong?"먼저 볼 문제로 나온 날만":"약한 신호"}</small></div><div class="card days" style="padding:4px 16px">${byDay.map((x,k)=>`<a href="${esc(x.list[0].it.video)}" target="_blank" rel="noopener" ${k>=3&&!S.allDays?'style="display:none"':''}><span>${md(x.d)} · ${esc(plain(x.list[0].it.sigs))}${x.list.length>1?` 외 장면 ${x.list.length-1}개`:""}</span><span>▶ 영상</span></a>`).join("")}${byDay.length>3&&!S.allDays?`<button class="more" data-alldays style="background:var(--bg)">${byDay.length-3}일 더 보기</button>`:""}</div>`:""}
+  ${recs.length>1?`<div class="sec">같은 날 같은 문제 녹화 ${recs.length}개</div><div class="card days" style="padding:4px 16px">${recs.map(r=>`<a href="${esc(r.url)}" target="_blank" rel="noopener"><span>${esc(r.label)} · ${esc(plain(r.sigs))}</span><span>▶ ${esc(r.from)}</span></a>`).join("")}</div>`:""}`;
+}
+function help(){return `<div class="card help">
+  <h3>이 페이지는</h3><p>고객 화면 녹화에서 <b>고객이 막힌 장면</b>을 매일 10시에 골라, 팀마다 「먼저 볼 문제」로 보여 줘요.</p><p>녹화는 사내 콜독 봇이 팀마다 하루 최대 10개를 골라 올려요. 담당 화면: <b>환급</b> 환급 신청·월세환급 / <b>자리페이</b> 자리페이·청구서 / <b>자리스테이</b> 단기임대·스테이 / <b>코어</b> 집주인 화면 / <b>마스터</b> 예약·견적·채팅 / <b>중개</b> 빈방 / <b>그로스</b> 혜택·포인트샵·익명톡. 문제가 난 화면 주소가 다른 팀 화면이면(예: /pay → 자리페이) 그 팀으로 옮겨 보여 줘요.</p>
+  <h3>먼저 볼 문제가 되는 기준</h3><ul><li>같은 곳을 <b>빠르게 연속으로</b> 누른 적이 있어요</li><li>누른 뒤 <b>오류</b>가 났어요</li><li><b>눌러도 반응 없는 터치</b>가 10번 이상이에요</li><li>여러 녹화에서 같은 문제가 나왔어요</li></ul><p>하나라도 맞으면 「먼저 볼 문제」, 아니면 「약한 신호」로 접어 둬요. 문제 상세의 「먼저 볼 이유」에서 어느 기준인지 볼 수 있어요.</p>
+  <h3>메뉴</h3><ul><li><b>🚨 문제</b>: 팀·기간을 고르면 <b>마지막 분석일에 나온 먼저 볼 문제 → 여러 날 반복된 문제</b> 순서로 보여 줘요. 여러 날 나온 문제는 한 장으로 묶어 「N일 반복」으로 표시해요.</li><li><b>📱 화면별</b>: 문제가 많이 나온 화면 순서예요. 누르면 그 화면 문제만 봐요.</li><li><b>📊 상세 대시보드</b>: 화면별 7일 추세·퍼널 같은 깊은 분석이 새 탭으로 열려요.</li></ul>
+  <h3>기간</h3><p>「하루」「최근 7일」「최근 30일」 또는 「기간 선택」으로 시작일·종료일을 정해요. 주말과 분석을 못 한 날은 빠져요.</p>
+  <h3>용어</h3><ul><li><b>빠른 연속 터치</b>: 같은 곳을 짧은 시간에 여러 번 누름(답답할 때 나와요)</li><li><b>눌러도 반응 없음</b>: 눌렀는데 화면이 바뀌지 않음</li><li><b>AI 추측·AI 제안</b>: 「왜」와 「고쳐 보세요」는 AI가 쓴 거라 영상으로 꼭 확인해 주세요</li></ul>
+  <h3>개인정보</h3><p>이름·주소·번호처럼 보이는 글자는 숨겨요.</p></div>`;}
+function jira(it,tm,d){return `[${tm.replace("팀","")}] ${screenOf(it)} — ${it.strong?fixHook(it.hook):weakTitle(it)}\n발생일: ${d} · 녹화 ${it.k||1}개\n\n현상: ${it.strong?fixHook(it.hook):weakTitle(it)}\n누른 곳: ${plain(it.detail||it.what)}\n본 것: ${plain(it.sigs)} · 녹화 ${it.k||1}개\n${it.why?"추정 원인(AI): "+it.why+"\n":""}화면 주소: ${devPath(it.page)}\n영상(${it.from}부터, 문제 장면 ${it.at||it.from}): ${it.video}\n${(it.recs||[]).length>1?"같은 문제 녹화:\n"+[...new Map(it.recs.map(r=>[vbase(r.url),r])).values()].map(r=>`- ${r.label} ${r.from}부터: ${r.url}`).join("\n")+"\n":""}\n고칠 방향(AI 제안, 확인 필요): ${it.how||"(약한 신호라 AI 제안 없음)"}\n${(it.ideas||[]).map(t=>"- "+t).join("\n")}\n\n출처: ${location.href}`;}
+const setTeam=t=>{S.team=t||null;LS.set("team",S.team);};
+document.addEventListener("click",async e=>{
+  const tab=e.target.closest("[data-tab]");
+  if(tab){e.preventDefault();const t=tab.dataset.tab;if(t==="dash"){window.open(DASH+(S.team?"?team="+TKEY[S.team]:""),"_blank","noopener");return;}S.tab=t;S.id=null;S.screen=null;S.only=null;render();scrollTo(0,0);return;}
+  const go=e.target.closest("[data-tab-go]");if(go){S.tab=go.dataset.tabGo;S.id=null;render();scrollTo(0,0);return;}
+  const tm=e.target.closest("[data-team]");if(tm){setTeam(tm.dataset.team);S.screen=null;S.id=null;render();return;}
+  const sg=e.target.closest("#seg button");if(sg){S.p=sg.dataset.p;if(S.p==="1")S.d=DAYS[0];S.id=null;await loadDays(range().days.concat(prevRange().days));render();return;}
+  const op=e.target.closest("[data-open]");if(op){S.allDays=false;S.id=op.dataset.open;S.openD=op.dataset.d;if(!wide()){S.listY=scrollY;}render();if(!wide())scrollTo(0,0);loadDays(DAYS.slice(0,30)).then(()=>render());return;}
+  if(e.target.closest("[data-back]")){S.id=null;S.openD=null;render();scrollTo(0,S.listY||0);return;}
+  const on=e.target.closest("[data-only]");if(on){S.only=on.dataset.only||null;S.id=null;render();return;}
+  if(e.target.closest("[data-weak-go]")){S.showWeak=true;render();document.getElementById("weak")?.scrollIntoView({behavior:"smooth"});return;}
+  if(e.target.closest("[data-allweak]")){S.allWeak=true;render();return;}
+  if(e.target.closest("[data-alldays]")){S.allDays=true;render();return;}
+  if(e.target.closest("[data-weak]")){S.showWeak=true;render();return;}
+  const sc=e.target.closest("[data-screen]");if(sc){S.teamBefore=S.team;S.screen=sc.dataset.screen;setTeam(sc.dataset.steam||S.team);S.tab="list";S.id=null;render();scrollTo(0,0);return;}
+  const pg=e.target.closest("[data-p-go]");if(pg){S.p=pg.dataset.pGo;S.id=null;await loadDays(range().days.concat(prevRange().days));render();return;}
+  if(e.target.closest("[data-clear]")){if(S.screen&&S.teamBefore!==undefined){setTeam(S.teamBefore);S.teamBefore=undefined;}S.screen=null;S.only=null;S.id=null;render();return;}
+  const fbb=e.target.closest("[data-fb]");if(fbb){const f=findById(S.id,S.openD);const key=pkey(f.tm,f.it);const v=LS.get("fb_"+key)===fbb.dataset.fb?null:fbb.dataset.fb;LS.set("fb_"+key,v);render();toast(v==="ok"?"맞는 문제로 표시했어요":v==="no"?"아닌 문제로 표시했어요":"표시를 지웠어요");return;}
+  if(e.target.closest("[data-jira]")){const f=findById(S.id,S.openD);navigator.clipboard.writeText(jira(f.it,f.tm,f.d)).then(()=>{toast("내용을 복사했어요. 열린 지라 새 이슈에 붙여 넣으세요");window.open(JIRA,"_blank","noopener");},()=>toast("복사가 안 됐어요. 다시 눌러 주세요"));return;}
+});
+["from","to"].forEach(k=>document.getElementById(k).addEventListener("change",async e=>{S[k]=e.target.value;S.p="c";S.id=null;await loadDays(range().days.concat(prevRange().days));render();}));
+addEventListener("resize",()=>{clearTimeout(render.t);render.t=setTimeout(render,200);});
+boot();
 </script></body></html>

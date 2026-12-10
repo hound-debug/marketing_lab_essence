@@ -1,0 +1,1223 @@
+{
+ "day": "2026-12-01",
+ "teams": {
+  "코어팀": {
+   "team": "코어팀",
+   "key": "core",
+   "ts": "1796083212.213289",
+   "n": 7,
+   "idle": 0,
+   "items": [
+    {
+     "id": "core-1",
+     "no": 1,
+     "strong": true,
+     "team": "코어팀",
+     "screen": "고객센터 문의",
+     "hook": "고객센터 문의 화면에서 버튼이 아닌 안내 글과 빈 곳을 3번이나 눌렀어요",
+     "how": "답변 지연 안내 글 아래에 ‘상담원 연결’ 버튼을 붙이기",
+     "why": "답변 지연 안내를 눌러 상담에 연결되길 기대한 것 같아요",
+     "ideas": [
+      "안내 글 자체를 눌러 상담원에 연결되게 하기",
+      "지연 안내 옆에 예상 답변 시간을 보여주기"
+     ],
+     "detail": "",
+     "gkey": "fa17b3559091",
+     "rep": "🆕 처음",
+     "k": 2,
+     "sigs": "반응 없는 클릭 3회",
+     "what": "글이 여러 줄 묶인 곳",
+     "at": "5:59",
+     "from": "5:56",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/xaqesj/1cr5zxf/?t=356758",
+     "page": "/host",
+     "score": 12,
+     "origin": [
+      "중개팀"
+     ],
+     "recs": [
+      {
+       "label": "코어 1번",
+       "url": "https://clarity.microsoft.com/player/smte2s3mpd/xaqesj/1cr5zxf/?t=356758",
+       "from": "5:56",
+       "sigs": "반응 없는 클릭 3회"
+      },
+      {
+       "label": "중개 1번",
+       "url": "https://clarity.microsoft.com/player/smte2s3mpd/xaqesj/1cr5zxf/?t=356758",
+       "from": "5:56",
+       "sigs": "반응 없는 클릭 3회"
+      }
+     ]
+    },
+    {
+     "id": "core-2",
+     "no": 2,
+     "strong": true,
+     "team": "코어팀",
+     "screen": "메모 작성",
+     "hook": "메모 작성 화면에서 버튼이 아닌 # 표시를 10번이나 눌렀어요",
+     "how": "# 표시를 ‘카테고리 선택’ 버튼으로 바꾸고 눌림 표시 넣기",
+     "why": "# 표시를 누르면 카테고리를 고를 수 있다고 기대한 것 같아요",
+     "ideas": [
+      "# 표시 옆에 ‘눌러서 분류 선택’ 안내 문구 넣기",
+      "# 표시를 눌러도 카테고리 목록이 열리게 하기"
+     ],
+     "detail": "",
+     "gkey": "91484eb3fe26",
+     "rep": "🆕 처음",
+     "k": 1,
+     "sigs": "반응 없는 클릭 10회 · 들어갔다 바로 뒤로 1회",
+     "what": "글이 여러 줄 묶인 곳",
+     "at": "0:50",
+     "from": "0:47",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/1h7r0gh/nrlait/?t=47662",
+     "page": "/memo",
+     "score": 10,
+     "origin": [],
+     "recs": [
+      {
+       "label": "코어 3번",
+       "url": "https://clarity.microsoft.com/player/smte2s3mpd/1h7r0gh/nrlait/?t=47662",
+       "from": "0:47",
+       "sigs": "반응 없는 클릭 10회 · 들어갔다 바로 뒤로 1회"
+      }
+     ]
+    },
+    {
+     "id": "core-w1",
+     "strong": false,
+     "gkey": "6ea268c2edbd",
+     "team": "코어팀",
+     "screen": "/memo",
+     "hook": "글자 없는 곳(이미지·빈 영역) — 반응 없는 클릭 3회 · 들어갔다 바로 뒤로 1회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/memo",
+     "from": "2:01",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/twddtz/1q4ebiz/?t=121341",
+     "sigs": "반응 없는 클릭 3회 · 들어갔다 바로 뒤로 1회",
+     "what": "글자 없는 곳(이미지·빈 영역)",
+     "origin": []
+    },
+    {
+     "id": "core-w2",
+     "strong": false,
+     "gkey": "a5eb39b5bec9",
+     "team": "코어팀",
+     "screen": "/my/room/…/modify",
+     "hook": "글자 없는 곳(이미지·빈 영역) — 반응 없는 클릭 3회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/my/room/…/modify",
+     "from": "20:40",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/1geru9o/1qd19n6/?t=1240166",
+     "sigs": "반응 없는 클릭 3회",
+     "what": "글자 없는 곳(이미지·빈 영역)",
+     "origin": []
+    },
+    {
+     "id": "core-w3",
+     "strong": false,
+     "gkey": "455d1ccfe047",
+     "team": "코어팀",
+     "screen": "/host/building/…/room/…",
+     "hook": "‘9월 부가세만원’ — 반응 없는 클릭 5회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/host/building/…/room/…",
+     "from": "0:28",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/1bk90/s8gpba/?t=28379",
+     "sigs": "반응 없는 클릭 5회",
+     "what": "‘9월 부가세만원’",
+     "origin": []
+    },
+    {
+     "id": "core-w4",
+     "strong": false,
+     "gkey": "9467dc865f34",
+     "team": "코어팀",
+     "screen": "/host/building/…/room/…",
+     "hook": "글이 여러 줄 묶인 곳 — 반응 없는 클릭 2회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/host/building/…/room/…",
+     "from": "2:16",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/17v7793/1ah3j7i/?t=136843",
+     "sigs": "반응 없는 클릭 2회",
+     "what": "글이 여러 줄 묶인 곳",
+     "origin": []
+    },
+    {
+     "id": "core-w5",
+     "strong": false,
+     "gkey": "e8db305e155c",
+     "team": "코어팀",
+     "screen": "/host/building/…/room/…",
+     "hook": "글이 여러 줄 묶인 곳 — 반응 없는 클릭 2회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/host/building/…/room/…",
+     "from": "1:04",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/gi7sbu/1v7i76m/?t=64172",
+     "sigs": "반응 없는 클릭 2회",
+     "what": "글이 여러 줄 묶인 곳",
+     "origin": []
+    }
+   ]
+  },
+  "환급팀": {
+   "team": "환급팀",
+   "key": "refund",
+   "ts": "1796083210.426179",
+   "n": 21,
+   "idle": 0,
+   "items": [
+    {
+     "id": "refund-1",
+     "no": 1,
+     "strong": true,
+     "team": "환급팀",
+     "screen": "환급 신청 내역",
+     "hook": "환급 신청 내역 화면에서 버튼이 아닌 결제일·신청년도 안내 글을 32번이나 눌렀어요",
+     "how": "신청 내역 각 줄 전체를 탭 영역으로 만들고 눌렀을 때 상세 화면으로 이동",
+     "why": "결제일·신청년도 글을 눌러 상세를 볼 수 있다고 기대한 것 같아요",
+     "ideas": [
+      "줄 오른쪽에 ‘상세 보기 >’ 화살표 추가",
+      "결제일·취소일은 줄 아래 작은 글로 옮기기"
+     ],
+     "detail": "결제일·취소일 안내 글 7번(연타) · 빈 곳(글자 없음) 4번 · 결제일·신청년도 안내 글 4번 · 신청년도 안내 글 3번 · 그 밖 14번",
+     "gkey": "702955b67aeb",
+     "rep": "🆕 처음",
+     "k": 1,
+     "sigs": "연타(분노 클릭) 4회 · 반응 없는 클릭 34회 · 들어갔다 바로 뒤로 1회",
+     "what": "글이 여러 줄 묶인 곳",
+     "at": "24:01",
+     "from": "23:58",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/djym7h/42ip7n/?t=1438371",
+     "page": "/tax-refund-filing/applications",
+     "score": 25,
+     "origin": [],
+     "recs": [
+      {
+       "label": "환급 서류제출 3번",
+       "url": "https://clarity.microsoft.com/player/smte2s3mpd/djym7h/42ip7n/?t=1438371",
+       "from": "23:58",
+       "sigs": "연타(분노 클릭) 4회 · 반응 없는 클릭 34회 · 들어갔다 바로 뒤로 1회"
+      }
+     ]
+    },
+    {
+     "id": "refund-2",
+     "no": 2,
+     "strong": true,
+     "team": "환급팀",
+     "screen": "서류 제출",
+     "hook": "서류 제출 화면에서 파일 이름 글(PDF)을 12번이나 눌렀어요",
+     "how": "PDF 파일 이름 글을 누르면 서류 미리보기가 열리게 바꾸기",
+     "why": "파일 이름을 눌러 올린 서류를 열어 볼 수 있다고 기대한 것 같아요",
+     "ideas": [
+      "파일 이름 옆에 ‘미리보기’ 버튼 추가",
+      "올린 서류를 작은 썸네일 카드로 보여주기"
+     ],
+     "detail": "‘2022년도.pdf’ 11번(연타) · 그 밖 1번",
+     "gkey": "a7ce7b1ab54f",
+     "rep": "🆕 처음",
+     "k": 1,
+     "sigs": "연타(분노 클릭) 6회 · 반응 없는 클릭 12회",
+     "what": "‘2022년도.pdf’",
+     "at": "0:48",
+     "from": "0:44",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/p97m8n/1n3jbji/?t=44374",
+     "page": "/tax-refund-filing/…/required/info",
+     "score": 23,
+     "origin": [],
+     "recs": [
+      {
+       "label": "환급 서류제출 1번",
+       "url": "https://clarity.microsoft.com/player/smte2s3mpd/p97m8n/1n3jbji/?t=44374",
+       "from": "0:44",
+       "sigs": "연타(분노 클릭) 6회 · 반응 없는 클릭 12회"
+      }
+     ]
+    },
+    {
+     "id": "refund-3",
+     "no": 3,
+     "strong": true,
+     "team": "환급팀",
+     "screen": "계약서·이체증 올리기",
+     "hook": "계약서·이체증 올리기 화면에서 글자 없는 빈 곳을 4번이나 눌렀어요, 그러곤 앱을 나갔어요",
+     "how": "‘올리기’ 버튼을 화면 하단에 큰 고정 버튼으로 바꾸기",
+     "why": "빈 곳이 올리기 버튼 영역인 줄 알고 눌렀던 것 같아요",
+     "ideas": [
+      "‘올리기’ 옆에 필요한 서류 안내 문구 추가",
+      "누른 곳이 반응 없을 때 ‘올리기를 눌러주세요’ 안내 표시"
+     ],
+     "detail": "빈 곳(글자 없음) 4번",
+     "gkey": "cd5bcab0fc9e",
+     "rep": "🆕 처음",
+     "k": 2,
+     "sigs": "반응 없는 클릭 6회",
+     "what": "글자 없는 곳(이미지·빈 영역)",
+     "at": "7:35",
+     "from": "7:32",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/png3jt/1gcj3v2/?t=452141",
+     "page": "/tax-refund-filing/…/required/info",
+     "score": 12,
+     "origin": [
+      "그로스팀"
+     ],
+     "recs": [
+      {
+       "label": "환급 신청완료 2번",
+       "url": "https://clarity.microsoft.com/player/smte2s3mpd/png3jt/1gcj3v2/?t=452141",
+       "from": "7:32",
+       "sigs": "반응 없는 클릭 6회"
+      },
+      {
+       "label": "그로스 6번",
+       "url": "https://clarity.microsoft.com/player/smte2s3mpd/png3jt/1gcj3v2/?t=452141",
+       "from": "7:32",
+       "sigs": "반응 없는 클릭 6회"
+      }
+     ]
+    },
+    {
+     "id": "refund-w1",
+     "strong": false,
+     "gkey": "0b93e011f94d",
+     "team": "환급팀",
+     "screen": "/tax-refund-filing/income-inquiry/auth",
+     "hook": "글이 여러 줄 묶인 곳 — 반응 없는 클릭 4회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/tax-refund-filing/income-inquiry/auth",
+     "from": "17:46",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/1xy5642/1ioaxrq/?t=1066769",
+     "sigs": "반응 없는 클릭 4회",
+     "what": "글이 여러 줄 묶인 곳",
+     "origin": []
+    },
+    {
+     "id": "refund-w2",
+     "strong": false,
+     "gkey": "edbd4a6e4ce3",
+     "team": "환급팀",
+     "screen": "/real-residence-review/auth",
+     "hook": "글자 없는 곳(이미지·빈 영역) — 반응 없는 클릭 5회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/real-residence-review/auth",
+     "from": "14:18",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/10gf5vh/6w3l4h/?t=858957",
+     "sigs": "반응 없는 클릭 5회",
+     "what": "글자 없는 곳(이미지·빈 영역)",
+     "origin": []
+    },
+    {
+     "id": "refund-w3",
+     "strong": false,
+     "gkey": "86bd3771d30e",
+     "team": "환급팀",
+     "screen": "/tax-refund-filing/income-inquiry/auth",
+     "hook": "글이 여러 줄 묶인 곳 — 반응 없는 클릭 1회 · 들어갔다 바로 뒤로 1회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/tax-refund-filing/income-inquiry/auth",
+     "from": "2:54",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/qgvc37/1oij3y5/?t=174543",
+     "sigs": "반응 없는 클릭 1회 · 들어갔다 바로 뒤로 1회",
+     "what": "글이 여러 줄 묶인 곳",
+     "origin": []
+    },
+    {
+     "id": "refund-w4",
+     "strong": false,
+     "gkey": "699154af76a2",
+     "team": "환급팀",
+     "screen": "/tax-refund-filing/…/required/info",
+     "hook": "글이 여러 줄 묶인 곳 — 반응 없는 클릭 1회",
+     "k": 3,
+     "rep": "🆕 처음",
+     "page": "/tax-refund-filing/…/required/info",
+     "from": "14:03",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/kxn0qv/1ur4509/?t=843944",
+     "sigs": "반응 없는 클릭 1회",
+     "what": "글이 여러 줄 묶인 곳",
+     "origin": [
+      "그로스팀",
+      "중개팀"
+     ]
+    },
+    {
+     "id": "refund-w5",
+     "strong": false,
+     "gkey": "1feb64e72109",
+     "team": "환급팀",
+     "screen": "/tax-refund-filing/…/required/info",
+     "hook": "글자 없는 곳(이미지·빈 영역) — 반응 없는 클릭 4회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/tax-refund-filing/…/required/info",
+     "from": "2:25",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/1asb74q/fn0vt3/?t=145294",
+     "sigs": "반응 없는 클릭 4회",
+     "what": "글자 없는 곳(이미지·빈 영역)",
+     "origin": []
+    },
+    {
+     "id": "refund-w6",
+     "strong": false,
+     "gkey": "92fa5fe66a31",
+     "team": "환급팀",
+     "screen": "/tax-refund-filing/…/required/info",
+     "hook": "글이 여러 줄 묶인 곳 — 반응 없는 클릭 8회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/tax-refund-filing/…/required/info",
+     "from": "16:58",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/jgdcur/qs173e/?t=1018304",
+     "sigs": "반응 없는 클릭 8회",
+     "what": "글이 여러 줄 묶인 곳",
+     "origin": []
+    },
+    {
+     "id": "refund-w7",
+     "strong": false,
+     "gkey": "54784ac4f662",
+     "team": "환급팀",
+     "screen": "/tax-refund-filing/…/required/info",
+     "hook": "글이 여러 줄 묶인 곳 — 반응 없는 클릭 4회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/tax-refund-filing/…/required/info",
+     "from": "26:38",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/1suadhh/14aldel/?t=1598245",
+     "sigs": "반응 없는 클릭 4회",
+     "what": "글이 여러 줄 묶인 곳",
+     "origin": []
+    },
+    {
+     "id": "refund-w8",
+     "strong": false,
+     "gkey": "acdce2b4a274",
+     "team": "환급팀",
+     "screen": "/tax-refund-filing/…/required/info",
+     "hook": "‘(0/2) 환급 신청하기’ — 반응 없는 클릭 14회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/tax-refund-filing/…/required/info",
+     "from": "0:21",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/18dbhjm/451rmp/?t=21138",
+     "sigs": "반응 없는 클릭 14회",
+     "what": "‘(0/2) 환급 신청하기’",
+     "origin": []
+    },
+    {
+     "id": "refund-w9",
+     "strong": false,
+     "gkey": "d46fc676b892",
+     "team": "환급팀",
+     "screen": "/refund",
+     "hook": "글자 없는 곳(이미지·빈 영역) — 반응 없는 클릭 2회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/refund",
+     "from": "1:29",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/1ohrjwq/1sy9ekm/?t=89088",
+     "sigs": "반응 없는 클릭 2회",
+     "what": "글자 없는 곳(이미지·빈 영역)",
+     "origin": []
+    },
+    {
+     "id": "refund-w10",
+     "strong": false,
+     "gkey": "b414245c7472",
+     "team": "환급팀",
+     "screen": "/tax-refund-filing/income-inquiry/auth",
+     "hook": "글이 여러 줄 묶인 곳 — 반응 없는 클릭 1회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/tax-refund-filing/income-inquiry/auth",
+     "from": "3:09",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/4ucrld/x3ox9a/?t=189962",
+     "sigs": "반응 없는 클릭 1회",
+     "what": "글이 여러 줄 묶인 곳",
+     "origin": []
+    },
+    {
+     "id": "refund-w11",
+     "strong": false,
+     "gkey": "ffad8db384ae",
+     "team": "환급팀",
+     "screen": "/refund",
+     "hook": "글이 여러 줄 묶인 곳 — 반응 없는 클릭 1회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/refund",
+     "from": "36:33",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/r0s8sm/c0wqq/?t=2193248",
+     "sigs": "반응 없는 클릭 1회",
+     "what": "글이 여러 줄 묶인 곳",
+     "origin": []
+    },
+    {
+     "id": "refund-w12",
+     "strong": false,
+     "gkey": "612ad42bf6e4",
+     "team": "환급팀",
+     "screen": "/tax-refund-filing/…/required/info",
+     "hook": "‘✅ 이체확인증 준비 방법’ — 반응 없는 클릭 1회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/tax-refund-filing/…/required/info",
+     "from": "0:21",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/1y26fpy/1nzpzpw/?t=21046",
+     "sigs": "반응 없는 클릭 1회",
+     "what": "‘✅ 이체확인증 준비 방법’",
+     "origin": []
+    }
+   ]
+  },
+  "자리스테이팀": {
+   "team": "자리스테이팀",
+   "key": "stay",
+   "ts": "1796083208.636419",
+   "n": 10,
+   "idle": 0,
+   "items": [
+    {
+     "id": "stay-1",
+     "no": 1,
+     "strong": true,
+     "team": "자리스테이팀",
+     "screen": "메모 작성",
+     "hook": "메모 작성 화면에서 버튼이 아닌 # 표시를 1번 눌렀어요",
+     "how": "# 표시를 누르면 태그 목록이 열리는 버튼으로 바꾸기",
+     "why": "#를 태그를 고르는 버튼으로 착각한 것 같아요",
+     "ideas": [
+      "# 옆에 ‘태그 추가’ 안내 문구 넣기",
+      "태그 입력창을 메모 위에 따로 두기"
+     ],
+     "detail": "",
+     "gkey": "20340a4eb423",
+     "rep": "🆕 처음",
+     "k": 1,
+     "sigs": "반응 없는 클릭 10회 · 들어갔다 바로 뒤로 1회",
+     "what": "글이 여러 줄 묶인 곳",
+     "at": "0:50",
+     "from": "0:47",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/1h7r0gh/nrlait/?t=47662",
+     "page": "/memo",
+     "score": 10,
+     "origin": [],
+     "recs": [
+      {
+       "label": "자리스테이 9번",
+       "url": "https://clarity.microsoft.com/player/smte2s3mpd/1h7r0gh/nrlait/?t=47662",
+       "from": "0:47",
+       "sigs": "반응 없는 클릭 10회 · 들어갔다 바로 뒤로 1회"
+      }
+     ]
+    },
+    {
+     "id": "stay-2",
+     "no": 2,
+     "strong": true,
+     "team": "자리스테이팀",
+     "screen": "예약 결제",
+     "hook": "예약 결제 화면에서 버튼이 아닌 숙소 제목·주소 글을 2번 눌렀어요, 그러곤 앱을 나갔어요",
+     "how": "숙소 제목·주소 글을 누르면 숙소 상세로 가는 링크로 바꾸기",
+     "why": "숙소 글을 누르면 숙소 상세로 갈 거라 기대한 것 같아요",
+     "ideas": [
+      "숙소 정보 옆에 ‘상세 보기’ 버튼 넣기",
+      "결제 화면 위에 숙소 사진 카드 두기"
+     ],
+     "detail": "",
+     "gkey": "3798e537b9b0",
+     "rep": "🆕 처음",
+     "k": 1,
+     "sigs": "반응 없는 클릭 29회",
+     "what": "‘서울 성북구 동선동3가 23’",
+     "at": "3:22",
+     "from": "3:19",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/1nf5sin/1wiqzlt/?t=199622",
+     "page": "/short-term-vacancy/reservation/…/payment",
+     "score": 6,
+     "origin": [],
+     "recs": [
+      {
+       "label": "자리스테이 3번",
+       "url": "https://clarity.microsoft.com/player/smte2s3mpd/1nf5sin/1wiqzlt/?t=199622",
+       "from": "3:19",
+       "sigs": "반응 없는 클릭 29회"
+      }
+     ]
+    },
+    {
+     "id": "stay-3",
+     "no": 3,
+     "strong": true,
+     "team": "자리스테이팀",
+     "screen": "예약 채팅방",
+     "hook": "예약 채팅방 화면에서 버튼이 아닌 예약 이름·안내·문의 글을 7번 눌렀어요, 그러곤 앱을 나갔어요",
+     "how": "예약 이름 글을 누르면 해당 예약 상세가 열리게 바꾸기",
+     "why": "예약 이름과 대화 글을 누르면 상세가 열릴 거라 기대한 것 같아요",
+     "ideas": [
+      "채팅 위에 예약 요약 카드 고정하기",
+      "총 금액 문의 글 아래 ‘결제 금액 보기’ 버튼 넣기"
+     ],
+     "detail": "첫 번째 예약 이름 2번 · 두 번째 예약 이름 2번 · 입실 불가 안내 2번 · 그 밖 1번",
+     "gkey": "bff8e7c9f2f2",
+     "rep": "🆕 처음",
+     "k": 1,
+     "sigs": "반응 없는 클릭 12회",
+     "what": "글이 여러 줄 묶인 곳",
+     "at": "0:00",
+     "from": "0:00",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/196pffe/15a5la1/?t=0",
+     "page": "/my/room/short-term/chat/room/…",
+     "score": 6,
+     "origin": [],
+     "recs": [
+      {
+       "label": "자리스테이 7번",
+       "url": "https://clarity.microsoft.com/player/smte2s3mpd/196pffe/15a5la1/?t=0",
+       "from": "0:00",
+       "sigs": "반응 없는 클릭 12회"
+      }
+     ]
+    },
+    {
+     "id": "stay-w1",
+     "strong": false,
+     "gkey": "88a70c8d94a4",
+     "team": "자리스테이팀",
+     "screen": "/stay",
+     "hook": "/stay — 반응 없는 클릭 2회 · 들어갔다 바로 뒤로 5회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/stay",
+     "from": "7:43",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/2yxm0n/eekmhf/?t=463315",
+     "sigs": "반응 없는 클릭 2회 · 들어갔다 바로 뒤로 5회",
+     "what": "/stay",
+     "origin": []
+    },
+    {
+     "id": "stay-w2",
+     "strong": false,
+     "gkey": "0c36427d5716",
+     "team": "자리스테이팀",
+     "screen": "/short-term-vacancy",
+     "hook": "글자 없는 곳(이미지·빈 영역) — 반응 없는 클릭 13회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/short-term-vacancy",
+     "from": "0:30",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/93oku9/1amqtd4/?t=30224",
+     "sigs": "반응 없는 클릭 13회",
+     "what": "글자 없는 곳(이미지·빈 영역)",
+     "origin": []
+    },
+    {
+     "id": "stay-w3",
+     "strong": false,
+     "gkey": "39a3806933a8",
+     "team": "자리스테이팀",
+     "screen": "/vacancy",
+     "hook": "글자 없는 곳(이미지·빈 영역) — 반응 없는 클릭 1회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/vacancy",
+     "from": "0:40",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/5qqt3c/b4tplk/?t=40848",
+     "sigs": "반응 없는 클릭 1회",
+     "what": "글자 없는 곳(이미지·빈 영역)",
+     "origin": []
+    },
+    {
+     "id": "stay-w4",
+     "strong": false,
+     "gkey": "43c84c334961",
+     "team": "자리스테이팀",
+     "screen": "/short-term-vacancy/…/recommendations",
+     "hook": "‘괜찮아요’ — 반응 없는 클릭 1회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/short-term-vacancy/…/recommendations",
+     "from": "33:13",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/q9ybp/1d51mv4/?t=1993596",
+     "sigs": "반응 없는 클릭 1회",
+     "what": "‘괜찮아요’",
+     "origin": []
+    },
+    {
+     "id": "stay-w5",
+     "strong": false,
+     "gkey": "b5f310fbcef0",
+     "team": "자리스테이팀",
+     "screen": "/short-term-vacancy/reservation/…/payment",
+     "hook": "글이 여러 줄 묶인 곳 — 반응 없는 클릭 1회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/short-term-vacancy/reservation/…/payment",
+     "from": "3:16",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/28qs9w/p9cm6v/?t=196778",
+     "sigs": "반응 없는 클릭 1회",
+     "what": "글이 여러 줄 묶인 곳",
+     "origin": []
+    }
+   ]
+  },
+  "마스터팀": {
+   "team": "마스터팀",
+   "key": "master",
+   "ts": "1796083206.864539",
+   "n": 5,
+   "idle": 0,
+   "items": [
+    {
+     "id": "master-w1",
+     "strong": false,
+     "gkey": "eeabc3e5597e",
+     "team": "마스터팀",
+     "screen": "/channel-talk",
+     "hook": "글이 여러 줄 묶인 곳 — 반응 없는 클릭 3회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/channel-talk",
+     "from": "36:07",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/19cq7ld/1t7hgdt/?t=2167503",
+     "sigs": "반응 없는 클릭 3회",
+     "what": "글이 여러 줄 묶인 곳",
+     "origin": []
+    },
+    {
+     "id": "master-w2",
+     "strong": false,
+     "gkey": "9f4399097cbe",
+     "team": "마스터팀",
+     "screen": "/order",
+     "hook": "글자 없는 곳(이미지·빈 영역) — 반응 없는 클릭 2회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/order",
+     "from": "1:22",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/1x4pwsz/1guxngs/?t=82262",
+     "sigs": "반응 없는 클릭 2회",
+     "what": "글자 없는 곳(이미지·빈 영역)",
+     "origin": []
+    },
+    {
+     "id": "master-w3",
+     "strong": false,
+     "gkey": "3f3b0927ae73",
+     "team": "마스터팀",
+     "screen": "/reservation",
+     "hook": "‘견적 상세’ — 반응 없는 클릭 1회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/reservation",
+     "from": "4:07",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/1x4pwsz/1mbcg5u/?t=247203",
+     "sigs": "반응 없는 클릭 1회",
+     "what": "‘견적 상세’",
+     "origin": []
+    }
+   ]
+  },
+  "그로스팀": {
+   "team": "그로스팀",
+   "key": "growth",
+   "ts": "1796083205.053239",
+   "n": 10,
+   "idle": 0,
+   "items": [
+    {
+     "id": "growth-1",
+     "no": 1,
+     "strong": true,
+     "team": "그로스팀",
+     "screen": "/memo",
+     "hook": "글이 여러 줄 묶인 곳 반응 없는 클릭 10회",
+     "how": "버튼처럼 보이는데 안 눌리는 요소인지 확인",
+     "why": "",
+     "ideas": [],
+     "detail": "",
+     "gkey": "2f742fd7e222",
+     "rep": "🆕 처음",
+     "k": 1,
+     "sigs": "반응 없는 클릭 10회 · 들어갔다 바로 뒤로 1회",
+     "what": "글이 여러 줄 묶인 곳",
+     "at": "0:50",
+     "from": "0:47",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/1h7r0gh/nrlait/?t=47662",
+     "page": "/memo",
+     "score": 10,
+     "origin": [],
+     "recs": [
+      {
+       "label": "그로스 3번",
+       "url": "https://clarity.microsoft.com/player/smte2s3mpd/1h7r0gh/nrlait/?t=47662",
+       "from": "0:47",
+       "sigs": "반응 없는 클릭 10회 · 들어갔다 바로 뒤로 1회"
+      }
+     ]
+    },
+    {
+     "id": "growth-w1",
+     "strong": false,
+     "gkey": "1bc9a33f76eb",
+     "team": "그로스팀",
+     "screen": "/benefit/fortune",
+     "hook": "글이 여러 줄 묶인 곳 — 반응 없는 클릭 2회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/benefit/fortune",
+     "from": "15:16",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/na91fp/2ilnih/?t=916238",
+     "sigs": "반응 없는 클릭 2회",
+     "what": "글이 여러 줄 묶인 곳",
+     "origin": []
+    }
+   ]
+  },
+  "자리페이팀": {
+   "team": "자리페이팀",
+   "key": "pay",
+   "ts": "1796083203.312159",
+   "n": 10,
+   "idle": 0,
+   "items": [
+    {
+     "id": "pay-1",
+     "no": 1,
+     "strong": true,
+     "team": "자리페이팀",
+     "screen": "/bill/new",
+     "hook": "글이 여러 줄 묶인 곳 반응 없는 클릭 11회",
+     "how": "버튼처럼 보이는데 안 눌리는 요소인지 확인",
+     "why": "",
+     "ideas": [],
+     "detail": "긴 안내 글 5번",
+     "gkey": "93beba1a4633",
+     "rep": "🆕 처음",
+     "k": 3,
+     "sigs": "반응 없는 클릭 11회",
+     "what": "글이 여러 줄 묶인 곳",
+     "at": "14:40",
+     "from": "14:37",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/vo6w6w/3vubgy/?t=877309",
+     "page": "/bill/new",
+     "score": 14,
+     "origin": [
+      "환급팀",
+      "자리스테이팀",
+      "중개팀"
+     ],
+     "recs": [
+      {
+       "label": "자리스테이 5번",
+       "url": "https://clarity.microsoft.com/player/smte2s3mpd/vo6w6w/3vubgy/?t=877309",
+       "from": "14:37",
+       "sigs": "반응 없는 클릭 11회"
+      },
+      {
+       "label": "중개 4번",
+       "url": "https://clarity.microsoft.com/player/smte2s3mpd/vo6w6w/3vubgy/?t=877309",
+       "from": "14:37",
+       "sigs": "반응 없는 클릭 11회"
+      },
+      {
+       "label": "환급 결제 2번",
+       "url": "https://clarity.microsoft.com/player/smte2s3mpd/1mtqpay/1bzlazq/?t=178384",
+       "from": "2:58",
+       "sigs": "반응 없는 클릭 1회"
+      }
+     ]
+    },
+    {
+     "id": "pay-2",
+     "no": 2,
+     "strong": true,
+     "team": "자리페이팀",
+     "screen": "/pay",
+     "hook": "글이 여러 줄 묶인 곳 반응 없는 클릭 6회",
+     "how": "버튼처럼 보이는데 안 눌리는 요소인지 확인",
+     "why": "",
+     "ideas": [],
+     "detail": "빈 곳(글자 없음) 2번 · 그 밖 2번",
+     "gkey": "1df82fa9ae8d",
+     "rep": "🆕 처음",
+     "k": 2,
+     "sigs": "반응 없는 클릭 6회",
+     "what": "글이 여러 줄 묶인 곳",
+     "at": "0:37",
+     "from": "0:34",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/9bv0bp/1bbfxi3/?t=34691",
+     "page": "/pay",
+     "score": 12,
+     "origin": [
+      "환급팀"
+     ],
+     "recs": [
+      {
+       "label": "환급 신청내역 2번",
+       "url": "https://clarity.microsoft.com/player/smte2s3mpd/9bv0bp/1bbfxi3/?t=34691",
+       "from": "0:34",
+       "sigs": "반응 없는 클릭 6회"
+      },
+      {
+       "label": "자리페이 8번",
+       "url": "https://clarity.microsoft.com/player/smte2s3mpd/c0voei/1ibfs6/?t=8141",
+       "from": "0:08",
+       "sigs": "반응 없는 클릭 3회"
+      }
+     ]
+    },
+    {
+     "id": "pay-3",
+     "no": 3,
+     "strong": true,
+     "team": "자리페이팀",
+     "screen": "/channel-talk",
+     "hook": "‘식자재 • 인건비 등’ 반응 없는 클릭 11회",
+     "how": "버튼처럼 보이는데 안 눌리는 요소인지 확인",
+     "why": "",
+     "ideas": [],
+     "detail": "‘1) 자리톡 앱 실행’ 3번 · 긴 안내 글 2번 · 그 밖 5번",
+     "gkey": "c2f26543462c",
+     "rep": "🆕 처음",
+     "k": 1,
+     "sigs": "반응 없는 클릭 11회 · 들어갔다 바로 뒤로 1회",
+     "what": "‘식자재 • 인건비 등’",
+     "at": "1:12",
+     "from": "1:09",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/v5prgd/15cxo7k/?t=69017",
+     "page": "/channel-talk",
+     "score": 10,
+     "origin": [],
+     "recs": [
+      {
+       "label": "자리페이 2번",
+       "url": "https://clarity.microsoft.com/player/smte2s3mpd/v5prgd/15cxo7k/?t=69017",
+       "from": "1:09",
+       "sigs": "반응 없는 클릭 11회 · 들어갔다 바로 뒤로 1회"
+      }
+     ]
+    },
+    {
+     "id": "pay-w1",
+     "strong": false,
+     "gkey": "63dd075db2e1",
+     "team": "자리페이팀",
+     "screen": "/bill/working",
+     "hook": "/bill/working — 반응 없는 클릭 2회 · 들어갔다 바로 뒤로 3회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/bill/working",
+     "from": "12:41",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/mynkn9/eyg5uo/?t=761619",
+     "sigs": "반응 없는 클릭 2회 · 들어갔다 바로 뒤로 3회",
+     "what": "/bill/working",
+     "origin": [
+      "환급팀"
+     ]
+    },
+    {
+     "id": "pay-w2",
+     "strong": false,
+     "gkey": "aa7ed0e132a0",
+     "team": "자리페이팀",
+     "screen": "/bill/working",
+     "hook": "/bill/working — 반응 없는 클릭 2회 · 들어갔다 바로 뒤로 2회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/bill/working",
+     "from": "5:48",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/1ronshe/10uqm8m/?t=348445",
+     "sigs": "반응 없는 클릭 2회 · 들어갔다 바로 뒤로 2회",
+     "what": "/bill/working",
+     "origin": [
+      "자리스테이팀"
+     ]
+    },
+    {
+     "id": "pay-w3",
+     "strong": false,
+     "gkey": "1046aff533cb",
+     "team": "자리페이팀",
+     "screen": "/channel-talk",
+     "hook": "글이 여러 줄 묶인 곳 — 반응 없는 클릭 8회 · 들어갔다 바로 뒤로 1회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/channel-talk",
+     "from": "0:01",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/1ubbv4a/1qs6m4b/?t=1166",
+     "sigs": "반응 없는 클릭 8회 · 들어갔다 바로 뒤로 1회",
+     "what": "글이 여러 줄 묶인 곳",
+     "origin": []
+    },
+    {
+     "id": "pay-w4",
+     "strong": false,
+     "gkey": "ee77f691b319",
+     "team": "자리페이팀",
+     "screen": "/pay",
+     "hook": "글이 여러 줄 묶인 곳 — 반응 없는 클릭 2회",
+     "k": 2,
+     "rep": "🆕 처음",
+     "page": "/pay",
+     "from": "0:14",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/zh9xuy/15bbo94/?t=14131",
+     "sigs": "반응 없는 클릭 2회",
+     "what": "글이 여러 줄 묶인 곳",
+     "origin": []
+    },
+    {
+     "id": "pay-w5",
+     "strong": false,
+     "gkey": "ccaecd002357",
+     "team": "자리페이팀",
+     "screen": "/bill/working",
+     "hook": "글이 여러 줄 묶인 곳 — 반응 없는 클릭 4회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/bill/working",
+     "from": "5:58",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/jlf4tg/ui8mv6/?t=358862",
+     "sigs": "반응 없는 클릭 4회",
+     "what": "글이 여러 줄 묶인 곳",
+     "origin": []
+    },
+    {
+     "id": "pay-w6",
+     "strong": false,
+     "gkey": "37476e19c9fb",
+     "team": "자리페이팀",
+     "screen": "/pay",
+     "hook": "글자 없는 곳(이미지·빈 영역) — 반응 없는 클릭 3회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/pay",
+     "from": "1:05",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/1qwckht/rd4trt/?t=65595",
+     "sigs": "반응 없는 클릭 3회",
+     "what": "글자 없는 곳(이미지·빈 영역)",
+     "origin": []
+    },
+    {
+     "id": "pay-w7",
+     "strong": false,
+     "gkey": "bb1081c9ed46",
+     "team": "자리페이팀",
+     "screen": "/bill/prev-new",
+     "hook": "글이 여러 줄 묶인 곳 — 반응 없는 클릭 5회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/bill/prev-new",
+     "from": "0:11",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/8a85c/1wypz51/?t=11004",
+     "sigs": "반응 없는 클릭 5회",
+     "what": "글이 여러 줄 묶인 곳",
+     "origin": [
+      "중개팀"
+     ]
+    },
+    {
+     "id": "pay-w8",
+     "strong": false,
+     "gkey": "15dab4e83b4b",
+     "team": "자리페이팀",
+     "screen": "/pay",
+     "hook": "글자 없는 곳(이미지·빈 영역) — 반응 없는 클릭 2회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/pay",
+     "from": "1:02",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/7g6b8s/58ciym/?t=62038",
+     "sigs": "반응 없는 클릭 2회",
+     "what": "글자 없는 곳(이미지·빈 영역)",
+     "origin": [
+      "환급팀"
+     ]
+    },
+    {
+     "id": "pay-w9",
+     "strong": false,
+     "gkey": "6c6ae99ad800",
+     "team": "자리페이팀",
+     "screen": "/pay/complete",
+     "hook": "글이 여러 줄 묶인 곳 — 반응 없는 클릭 2회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/pay/complete",
+     "from": "38:05",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/1e84yd1/16ozgsj/?t=2285537",
+     "sigs": "반응 없는 클릭 2회",
+     "what": "글이 여러 줄 묶인 곳",
+     "origin": []
+    },
+    {
+     "id": "pay-w10",
+     "strong": false,
+     "gkey": "718174f25ada",
+     "team": "자리페이팀",
+     "screen": "/pay/complete",
+     "hook": "‘사진 등록하기’ — 반응 없는 클릭 2회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/pay/complete",
+     "from": "6:27",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/z55jup/wlaecg/?t=387187",
+     "sigs": "반응 없는 클릭 2회",
+     "what": "‘사진 등록하기’",
+     "origin": [
+      "중개팀"
+     ]
+    },
+    {
+     "id": "pay-w11",
+     "strong": false,
+     "gkey": "eeb9e28a6065",
+     "team": "자리페이팀",
+     "screen": "/pay",
+     "hook": "‘임대인 계좌 입력’ — 반응 없는 클릭 1회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/pay",
+     "from": "0:24",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/1juq4xz/q1caws/?t=24097",
+     "sigs": "반응 없는 클릭 1회",
+     "what": "‘임대인 계좌 입력’",
+     "origin": []
+    },
+    {
+     "id": "pay-w12",
+     "strong": false,
+     "gkey": "12d81c2b195d",
+     "team": "자리페이팀",
+     "screen": "/pay/payment-list",
+     "hook": "글이 여러 줄 묶인 곳 — 반응 없는 클릭 1회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/pay/payment-list",
+     "from": "32:31",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/3sfreg/a976dk/?t=1951976",
+     "sigs": "반응 없는 클릭 1회",
+     "what": "글이 여러 줄 묶인 곳",
+     "origin": []
+    },
+    {
+     "id": "pay-w13",
+     "strong": false,
+     "gkey": "1556e5e32f78",
+     "team": "자리페이팀",
+     "screen": "/bill/complete",
+     "hook": "‘모두 확인했습니다.동의’ — 반응 없는 클릭 1회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/bill/complete",
+     "from": "3:11",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/19e9abe/uwkn11/?t=191345",
+     "sigs": "반응 없는 클릭 1회",
+     "what": "‘모두 확인했습니다.동의’",
+     "origin": [
+      "중개팀"
+     ]
+    }
+   ]
+  },
+  "중개팀": {
+   "team": "중개팀",
+   "key": "brokerage",
+   "ts": "1796083200.667029",
+   "n": 10,
+   "idle": 0,
+   "items": [
+    {
+     "id": "brokerage-1",
+     "no": 1,
+     "strong": true,
+     "team": "중개팀",
+     "screen": "/memo",
+     "hook": "글이 여러 줄 묶인 곳 반응 없는 클릭 10회",
+     "how": "버튼처럼 보이는데 안 눌리는 요소인지 확인",
+     "why": "",
+     "ideas": [],
+     "detail": "",
+     "gkey": "353ea73ea6a6",
+     "rep": "🆕 처음",
+     "k": 1,
+     "sigs": "반응 없는 클릭 10회 · 들어갔다 바로 뒤로 1회",
+     "what": "글이 여러 줄 묶인 곳",
+     "at": "0:50",
+     "from": "0:47",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/1h7r0gh/nrlait/?t=47662",
+     "page": "/memo",
+     "score": 10,
+     "origin": [],
+     "recs": [
+      {
+       "label": "중개 10번",
+       "url": "https://clarity.microsoft.com/player/smte2s3mpd/1h7r0gh/nrlait/?t=47662",
+       "from": "0:47",
+       "sigs": "반응 없는 클릭 10회 · 들어갔다 바로 뒤로 1회"
+      }
+     ]
+    },
+    {
+     "id": "brokerage-w1",
+     "strong": false,
+     "gkey": "5e4a5bd66467",
+     "team": "중개팀",
+     "screen": "/memo",
+     "hook": "글자 없는 곳(이미지·빈 영역) — 반응 없는 클릭 3회 · 들어갔다 바로 뒤로 1회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/memo",
+     "from": "2:01",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/twddtz/1q4ebiz/?t=121341",
+     "sigs": "반응 없는 클릭 3회 · 들어갔다 바로 뒤로 1회",
+     "what": "글자 없는 곳(이미지·빈 영역)",
+     "origin": []
+    },
+    {
+     "id": "brokerage-w2",
+     "strong": false,
+     "gkey": "f7c8d6a786c7",
+     "team": "중개팀",
+     "screen": "/real-residence-review/brokerage-desired-condition",
+     "hook": "글이 여러 줄 묶인 곳 — 반응 없는 클릭 7회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/real-residence-review/brokerage-desired-condition",
+     "from": "0:00",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/t1vrh6/1ktvmo/?t=68",
+     "sigs": "반응 없는 클릭 7회",
+     "what": "글이 여러 줄 묶인 곳",
+     "origin": []
+    },
+    {
+     "id": "brokerage-w3",
+     "strong": false,
+     "gkey": "2c370232af6d",
+     "team": "중개팀",
+     "screen": "/benefit/present",
+     "hook": "‘앱에서 받기’ — 반응 없는 클릭 1회",
+     "k": 1,
+     "rep": "🆕 처음",
+     "page": "/benefit/present",
+     "from": "4:42",
+     "video": "https://clarity.microsoft.com/player/smte2s3mpd/tcyq9l/r7m4fj/?t=282058",
+     "sigs": "반응 없는 클릭 1회",
+     "what": "‘앱에서 받기’",
+     "origin": []
+    }
+   ]
+  }
+ },
+ "updated": "2026-12-10T05:07:13.364Z"
+}
