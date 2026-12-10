@@ -637,6 +637,18 @@ main{padding:0 20px 112px}
 .v-track.all li::before{background:var(--primary);border-color:var(--primary)}
 .v-track-all{margin:16px 0 0;padding:10px 12px;border-radius:12px;background:var(--okbg);color:#1f7a33;font-size:14px;line-height:20px;font-weight:700;text-align:center}
 .v-track-gen{margin:8px 0 0;font-size:13px;line-height:18px;color:var(--gray700);text-align:center}
+/* v5 — 1차 필터링 흐름·반복 연결·환불 */
+.v-filter{display:flex;align-items:center;gap:6px;margin:16px 0 0;padding:12px;border-radius:14px;background:var(--faint);font-size:13px;line-height:18px;text-align:center}
+.v-filter span,.v-filter b{flex:1;padding:8px 4px;border-radius:10px;background:#fff;color:var(--gray900);word-break:keep-all}
+.v-filter b{background:var(--primary);color:#fff}
+.v-filter i{font-style:normal;color:var(--gray500)}
+.v-guar{display:grid;gap:10px;margin:20px 0 0}
+.v-guar div{display:grid;grid-template-columns:44px 1fr;column-gap:12px;padding:18px 16px;border-radius:18px;background:var(--faint)}
+.v-guar span{grid-row:span 2;width:44px;height:44px;border-radius:50%;background:#fff;font-size:22px;line-height:44px;text-align:center}
+.v-guar b{font-size:17px;line-height:24px;color:var(--black);word-break:keep-all}
+.v-guar p{margin:4px 0 0;font-size:15px;line-height:22px;color:var(--gray900);word-break:keep-all}
+.v-guar div:last-child{background:var(--deep)}
+.v-guar div:last-child b,.v-guar div:last-child p{color:#fff}
 
 </style>
 </head>
@@ -790,11 +802,21 @@ main{padding:0 20px 112px}
 </section>
 
 <section class="v-sec">
+  <p class="v-step">맡긴 다음에도</p>
+  <h2 class="v-h2">마음에 들면 계속,<br /><em>마음에 안 들면 100% 환불</em></h2>
+  <div class="v-guar">
+    <div><span>🤝</span><b>마음에 든 마스터를 계속 연결해요</b><p>한 번 맡겨 보고 마음에 들면, 다음 이사도 같은 마스터에게 맡길 수 있어요.</p></div>
+    <div><span>💯</span><b>마음에 안 들면 100% 환불해요</b><p>결과가 마음에 들지 않으면 100% 환불해 드려요.</p></div>
+  </div>
+</section>
+
+<section class="v-sec">
   <p class="v-step">자주 묻는 질문</p>
   <h2 class="v-h2">요청 전에 궁금한 것</h2>
   <div class="lp-faq">
     <details><summary>견적을 받는 데 돈이 드나요?</summary><p>견적 받기까지 무료예요.</p></details>
     <details><summary>가전 하나만 옮겨도 되나요?</summary><p>네. ‘가구·가전 몇 개’를 골라 견적을 요청할 수 있어요.</p></details>
+    <details><summary>마음에 안 들면 어떻게 하나요?</summary><p>100% 환불해 드려요. 마음에 든 마스터는 다음 이사에도 계속 연결해 드려요.</p></details>
     <details><summary>현장에서 추가금이 붙지 않나요?</summary><p>요청할 때 계단·큰 가전·2인 작업 같은 조건을 미리 넣어요. 그 조건으로 정해진 가격 범위 안에서 견적을 받아요.</p></details>
   </div>
 </section>
