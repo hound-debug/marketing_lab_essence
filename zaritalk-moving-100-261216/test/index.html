@@ -53,16 +53,16 @@ $('authForm').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;$('
  if(step===0){const p=digits();if(!/^01[016789]\d{7,8}$/.test(p))return err('휴대폰 번호를 확인해 주세요.');
   const r=await api('/auth/cert-number',{phoneNumber:p});const d=(r.json&&r.json.data)||{};
   if(!r.ok)return err(apiErr(r.json));if(d.isSend===false)return err(d.message||'인증번호를 이미 보냈어요. 1분 후 다시 시도해 주세요.');
-  who.phone=p;authStep(1);$('code').focus();}
+  who.phone=p;if(window.fbq)fbq('trackCustom','PhoneSubmit',{content_name:PAGE});window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'moving100_phone_submit'});authStep(1);$('code').focus();}
  else if(step===1){const c=$('code').value.replace(/\D/g,'');if(c.length!==4)return err('인증번호 4자리를 넣어 주세요.');
   for(const t of['lessee','lessor']){const r=await api('/account/'+t+'/login',{phoneNum:who.phone,certNum:c});
-   if(r.ok){who.profileType=t.toUpperCase();who.newSignup='N';return done();}
+   if(r.ok){who.token=((r.json&&r.json.data)||{}).token||'';who.profileType=t.toUpperCase();who.newSignup='N';return done();}
    if(r.status!==401)return err(apiErr(r.json));}
   who.cert=c;authStep(2);}
  else{if(!Array.from(document.querySelectorAll('.required')).every(x=>x.checked))return;const m=$('mkt').checked;
   const r=await api('/account/lessee/join',{phoneNum:who.phone,certNum:who.cert,agreeMarketing:m,agreeBenefitNotification:m,signUpSource:'BY_ESTIMATE_AD'});
   if(!r.ok){if(r.json&&r.json.message==='invalid cert number'){authStep(0);return err('인증 시간이 지났어요. 인증번호를 다시 받아 주세요.');}return err(apiErr(r.json));}
-  who.profileType='LESSEE';who.newSignup='Y';if(window.fbq)fbq('trackCustom','SIGN_UP_LESSEE');done();}
+  who.token=((r.json&&r.json.data)||{}).token||'';who.profileType='LESSEE';who.newSignup='Y';if(window.fbq)fbq('trackCustom','SIGN_UP_LESSEE');done();}
 }catch(x){err('잠시 후 다시 시도해 주세요.');}finally{busy=false;if(step!==2)$('authNext').disabled=false;else $('authNext').disabled=!Array.from(document.querySelectorAll('.required')).every(x=>x.checked);}};
 if(Q.get('phone')){let d=Q.get('phone').replace(/\D/g,'').replace(/^82/,'0').slice(0,11);$('phone').value=d.length>7?d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7):d;}
 record('view');
@@ -70,7 +70,7 @@ const today=new Date();const pad=x=>String(x).padStart(2,'0');const ym=today.get
 function checkDate(){const v=$('dateinput').value;$('saveDate').disabled=!choice||(choice!=='unknown'&&(!v||!$('dateinput').checkValidity()));}
 document.querySelectorAll('.choice').forEach(btn=>btn.onclick=()=>{choice=btn.dataset.choice;document.querySelectorAll('.choice').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));$('datebox').hidden=choice==='unknown';$('dateinput').type=choice==='month'?'month':'date';$('dateinput').min=choice==='month'?ym:ymd;$('dateinput').value='';$('dateLabel').textContent=choice==='month'?'이사 예정 월':'이사 예정일';checkDate()});$('dateinput').oninput=checkDate;
 function finish(skip){$('dateStep').hidden=true;$('dateDone').hidden=false;const v=$('dateinput').value;const formatted=v.split('-').map((x,i)=>Number(x)+['년','월','일'][i]).join(' ');$('dateResult').textContent=skip?'이사 일정은 나중에 등록할 수 있어요.':choice==='unknown'?'이사 일정 미정으로 등록했어요.':formatted+' 이사 일정으로 등록했어요.';}
-$('saveDate').onclick=()=>{finish(false);record('moving_date',{moveChoice:choice,moveDate:$('dateinput').value});};$('editDate').onclick=()=>{$('dateStep').hidden=false;$('dateDone').hidden=true;};$('appOpen').onclick=()=>{const ua=navigator.userAgent;if(/iPhone|iPad/i.test(ua))window.open('https://apps.apple.com/kr/app/id1583506656','_blank','noopener');else if(/Android/i.test(ua))window.open('https://play.google.com/store/apps/details?id=com.callbus.zaritalk','_blank','noopener');else $('stores').hidden=!$('stores').hidden;};$('restart').onclick=()=>location.reload();
+$('saveDate').onclick=async()=>{finish(false);const md=$('dateinput').value;let ds='skip';if(choice!=='unknown'&&md&&who.token&&who.profileType==='LESSEE'){try{const r=await fetch(API_BASE+'/brokerage-desired-conditions/move-in-date',{method:'PATCH',headers:{'Content-Type':'application/json','Authorization':'Bearer '+who.token},body:JSON.stringify({moveInDate:md})});ds=r.ok?'saved':(r.status===404?'no_condition':'err_'+r.status);}catch(x){ds='err_net';}}record('moving_date',{moveChoice:choice,moveDate:md,desiredCondition:ds});};$('editDate').onclick=()=>{$('dateStep').hidden=false;$('dateDone').hidden=true;};$('appOpen').onclick=()=>{const ua=navigator.userAgent;if(/iPhone|iPad/i.test(ua))window.open('https://apps.apple.com/kr/app/id1583506656','_blank','noopener');else if(/Android/i.test(ua))window.open('https://play.google.com/store/apps/details?id=com.callbus.zaritalk','_blank','noopener');else $('stores').hidden=!$('stores').hidden;};$('restart').onclick=()=>location.reload();
 
 function showSchedule(){if(!$('auth').hidden)closeAuth();$('landing').hidden=true;$('schedule').hidden=false;$('previewNext').hidden=true;window.scrollTo(0,0);}
 $('previewNext').hidden=true;$('previewNext').onclick=null;
