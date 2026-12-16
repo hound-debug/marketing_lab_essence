@@ -1,0 +1,76 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>그로스팀 만보기 클라리티 뷰</title>
+<style>
+:root{--b:#3182f6;--g:#191f28;--s:#6b7684;--l:#f2f4f6;--line:#e5e8eb}
+*{box-sizing:border-box;min-width:0}html,body{overflow-x:hidden}body{margin:0;font-family:-apple-system,"Pretendard","Apple SD Gothic Neo",sans-serif;color:var(--g);background:#fff}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:4px 0 6px}.sub{color:var(--s);font-size:14px;line-height:1.5}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 8px;align-items:center}
+select,button{font:inherit;font-size:14px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;cursor:pointer}
+button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.tab{border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;background:#fff;text-align:left}
+.tab.on{border-color:var(--b);box-shadow:0 0 0 2px #3182f622}.tab b{display:block;font-size:22px}.tab span{font-size:13px;color:var(--s)}
+.q{background:var(--l);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.6;margin:8px 0 16px}
+.q a{color:var(--b)}
+h2{font-size:17px;margin:22px 0 8px}
+.grp{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.grp em{font-style:normal;color:var(--b);font-weight:700;white-space:nowrap}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.card .h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 8px;font-size:13px;color:var(--s)}
+.card .p{font-weight:700;font-size:15px;margin:6px 0}
+.card ol{margin:4px 0 8px 18px;padding:0;font-size:14px;line-height:1.6}
+.tag{display:inline-block;font-size:12px;border-radius:6px;padding:2px 6px;background:var(--l);margin-right:4px}
+.tag.list{background:#fff0e0;color:#c25e00}
+.tag.and{background:#e8f7ee;color:#1b8a4c}.tag.ios{background:#eef1ff;color:#3d4fd6}
+a.v{display:inline-block;background:var(--b);color:#fff;text-decoration:none;border-radius:10px;padding:8px 12px;font-size:14px}
+.note{font-size:12px;color:var(--s);line-height:1.6;margin-top:28px}
+.empty{color:var(--s);padding:20px 0}
+@media(max-width:520px){.tabs{grid-template-columns:repeat(2,1fr)}}
+</style></head><body><div class="wrap">
+<h1>만보기 — 그로스팀 클라리티 뷰</h1>
+<div class="sub">혜택 홈(/benefit)·만보기(/benefit/pedometer)·세입자 홈(/bill/working) 녹화만 모았어요. 켜 두고 방치한 긴 세션(10분↑·클릭 3회 이하, 20분↑)은 뺐고, 짧은 세션부터 보여 줘요. 12/28까지 매일 아침 전날 녹화로 갱신돼요.</div>
+<div class="bar"><select id="day"></select>
+<button data-os="all" class="on">전체</button><button data-os="Android">안드로이드</button><button data-os="iOS">iOS</button>
+<button id="onlyList">명단 78명만</button></div>
+<div class="tabs" id="tabs"></div>
+<div id="body"></div>
+<div class="note" id="note"></div>
+</div>
+<script>
+const M={1:{t:'① 보고도 안 누름',q:'혜택 홈·세입자 홈을 2초 넘게 봤는데 만보기 칸을 안 누른 세션이에요. 위쪽 어디를 보는지는 히트맵으로 같이 보세요.'},
+2:{t:'② 권한 창에서 복귀',q:'「권한 허용·설정 열기」를 누르고 앱 밖(권한 창)으로 나갔다가 돌아온 직후 30초 행동이에요. 클라리티는 허용/거절 결과를 못 봐서, 돌아온 뒤 행동으로 나눴어요.'},
+3:{t:'③ 보상 없는 화면',q:'만보기 화면에서 받기를 한 번도 못 누른 세션 중 0걸음 칸·다시 시도·새로고침·연타·반응 없는 곳 클릭이 있는 세션이에요.'},
+4:{t:'④ 광고에서 안 돌아옴',q:'「받기」를 누르고 몇 초 안에 앱 밖(광고)으로 나간 뒤 다시 돌아오지 않고 끝난 세션이에요.'}};
+let D=null,os='all',tab=1,onlyList=false;const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function load(day){D=await (await fetch('data/'+day+'.json?c='+Date.now())).json();render();}
+function rows(){return D.items.filter(x=>(os==='all'||x.os===os)&&(!onlyList||x.inList));}
+function render(){
+ const r=rows();
+ $('#tabs').innerHTML=[1,2,3,4].map(k=>`<div class="tab ${k===tab?'on':''}" data-k="${k}"><span>${M[k].t}</span><b>${r.filter(x=>x.m===k).length}</b><span>세션</span></div>`).join('');
+ document.querySelectorAll('.tab').forEach(e=>e.onclick=()=>{tab=+e.dataset.k;render();});
+ const it=r.filter(x=>x.m===tab);
+ let h=`<div class="q">${M[tab].q}`;
+ if(tab===1)h+=`<br>🔥 히트맵(클릭·스크롤·어텐션): <a target="_blank" href="${D.heatmaps.benefit}">혜택 홈</a> · <a target="_blank" href="${D.heatmaps.working}">세입자 홈</a>`;
+ if(tab===3)h+=`<br>🔥 히트맵: <a target="_blank" href="${D.heatmaps.pedometer}">만보기 화면</a>`;
+ h+='</div>';
+ const g={};it.forEach(x=>{g[x.pattern]=(g[x.pattern]||{n:0,a:0,i:0});g[x.pattern].n++;x.os==='Android'?g[x.pattern].a++:g[x.pattern].i++;});
+ const gs=Object.entries(g).sort((a,b)=>b[1].n-a[1].n);
+ h+=`<h2>같은 행동 묶음</h2>`+(gs.length?gs.slice(0,8).map(([p,v])=>`<div class="grp"><span>${esc(p)}</span><em>${v.n}건 <small style="color:#6b7684;font-weight:400">(안드 ${v.a}·iOS ${v.i})</small></em></div>`).join('')+(gs.length>8?`<div class="grp"><span style="color:#6b7684">그 밖 ${gs.length-8}가지 행동</span><em>${gs.slice(8).reduce((a,[,v])=>a+v.n,0)}건</em></div>`:''):'<div class="empty">이 날짜·필터에 해당 세션이 없어요.</div>');
+ if(tab===1&&D.otherRank){const o=os==='all'?Object.values(D.otherRank).reduce((a,m)=>{for(const k in m)a[k]=(a[k]||0)+m[k];return a;},{}):(D.otherRank[os]||{});
+  const top=Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,8);if(top.length)h+=`<h2>만보기 대신 누른 것</h2>`+top.map(([k,n])=>`<div class="grp"><span>「${esc(k)}」</span><em>${n}명</em></div>`).join('');}
+ const pick=[...it].sort((a,b)=>(b.inList?1:0)-(a.inList?1:0)||a.dur-b.dur).slice(0,10);
+ h+=`<h2>오늘 볼 녹화 ${pick.length}개 <small style="color:#6b7684;font-weight:400">· 명단 포함 → 짧은 세션 순</small></h2>`;
+ h+=pick.map(x=>`<div class="card"><div class="h"><span><span class="tag ${x.os==='iOS'?'ios':'and'}">${x.os}</span>${x.inList?`<span class="tag list">명단 78명 · ${esc(x.inList)}</span>`:''}${esc(x.who)}</span><span>${esc(x.start)} · ${Math.floor(x.dur/60)}분 ${x.dur%60}초</span></div>
+ <div class="p">${esc(x.pattern)}</div><ol>${x.story.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+ <a class="v" target="_blank" href="${x.video}">▶ ${x.at} 직전부터 보기</a></div>`).join('');
+ $('#body').innerHTML=h;
+ const t=D.totals;$('#note').innerHTML=`기간 ${new Date(D.range[0]).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})} ~ ${new Date(D.range[1]).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})} · 클라리티 녹화 ${t.listed}개(안드 ${t.android}·iOS ${t.ios}) 중 방치·긴 세션 ${t.idleOrLong}개 제외, ${t.analyzed}개 분석 · 회원번호 붙은 세션 ${t.withId}개(로그인 안 한 방문은 녹화 없음).<br>회원번호는 끝 3자리만 보여요. 녹화 보기는 클라리티 로그인이 필요해요. 판정 규칙은 클릭 글자·앱 밖/복귀 이벤트로 코드가 센 값이라, 녹화로 꼭 확인해 주세요. 갱신 ${new Date(D.updated).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})}`;
+}
+document.querySelectorAll('[data-os]').forEach(b=>b.onclick=()=>{os=b.dataset.os;document.querySelectorAll('[data-os]').forEach(x=>x.classList.toggle('on',x===b));render();});
+$('#onlyList').onclick=e=>{onlyList=!onlyList;e.target.classList.toggle('on',onlyList);render();};
+(async()=>{const idx=await (await fetch('data/index.json?c='+Date.now())).json();const p=new URLSearchParams(location.search);
+ $('#day').innerHTML=idx.days.map(d=>`<option>${d}</option>`).join('');const d=p.get('d')||idx.days[0];$('#day').value=d;
+ if(p.get('m'))tab=+p.get('m');$('#day').onchange=e=>load(e.target.value);load(d);})();
+</script></body></html>
