@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>이사 정보 입력 | 자리톡</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://estimate.zaritalk.com">
+<style>
+/* zaritalk-design 1.5.2 에서 자동 생성. 직접 고치지 않는다. */
+:root{
+  --bg-default: #ffffff;
+  --bg-subtle: #f8f8f9;
+  --bg-muted: #f2f2f2;
+  --bg-disabled: #e7e7e8;
+  --bg-inverse: #222222;
+  --bg-inverse-pressed: #37383d;
+  --bg-brand: #2c7fff;
+  --bg-brand-weak: #dbe9ff;
+  --bg-brand-subtle: #eaf2ff;
+  --bg-brand-pressed: #0041a2;
+  --bg-success: #33b34d;
+  --bg-success-weak: #e3f8e7;
+  --bg-warning: #ffbd35;
+  --bg-warning-weak: #fff5e2;
+  --bg-critical: #e74d5a;
+  --bg-critical-weak: #fef2f3;
+  --bg-critical-pressed: #91141e;
+  --bg-neutral: #747579;
+  --bg-neutral-weak: #b3b4b6;
+  --bg-control-off: #cacacc;
+  --bg-hover: #23242a08;
+  --bg-pressed: #23242a0f;
+  --bg-overlay: #22222280;
+  --bg-kakao: #ffd94a;
+  --bg-naver: #03c75a;
+  --text-primary: #222222;
+  --text-secondary: #747579;
+  --text-tertiary: #98989b;
+  --text-placeholder: #b3b4b6;
+  --text-disabled: #b3b4b6;
+  --text-inverse: #ffffff;
+  --text-brand: #2c7fff;
+  --text-success: #33b34d;
+  --text-warning: #eca20c;
+  --text-critical: #e74d5a;
+  --text-icon-default: #222222;
+  --text-icon-subtle: #747579;
+  --text-icon-disabled: #b3b4b6;
+  --text-icon-inverse: #ffffff;
+  --text-icon-brand: #2c7fff;
+  --text-icon-success: #33b34d;
+  --text-icon-critical: #e74d5a;
+  --text-icon-warning: #eca20c;
+  --border-default: #e7e7e8;
+  --border-subtle: #f2f2f2;
+  --border-strong: #cacacc;
+  --border-focus: #2c7fff;
+  --border-brand: #2c7fff;
+  --border-critical-weak: #f5b1b7;
+  --border-critical: #e74d5a;
+  --text-title-1-size: 28px;
+  --text-title-1-line: 38px;
+  --text-title-2-size: 24px;
+  --text-title-2-line: 32px;
+  --text-title-3-size: 20px;
+  --text-title-3-line: 28px;
+  --text-heading-size: 18px;
+  --text-heading-line: 26px;
+  --text-body-1-size: 16px;
+  --text-body-1-line: 24px;
+  --text-body-2-size: 14px;
+  --text-body-2-line: 20px;
+  --text-body-3-size: 13px;
+  --text-body-3-line: 18px;
+  --text-caption-1-size: 12px;
+  --text-caption-1-line: 18px;
+  --text-caption-2-size: 11px;
+  --text-caption-2-line: 16px;
+  --rounded-xs: 4px;
+  --rounded-sm: 6px;
+  --rounded-md: 8px;
+  --rounded-lg: 10px;
+  --rounded-xl: 12px;
+  --rounded-2xl: 16px;
+  --rounded-3xl: 20px;
+  --rounded-full: 999px;
+  --shadow-1: 0 0 7px 2px rgb(180 180 180 / 0.05);
+  --shadow-2: 0 0 7px 2px rgb(122 122 122 / 0.12);
+  --shadow-3: 0 7px 12px 3px rgb(61 61 61 / 0.15);
+  --zt-border-width-default: 1px;
+  --zt-border-width-strong: 2px;
+  --zt-layer-base: 0;
+  --zt-layer-raised: 1;
+  --zt-layer-sticky: 10;
+  --zt-layer-nav: 100;
+  --zt-layer-sheet: 200;
+  --zt-layer-modal: 300;
+  --zt-layer-dialog: 400;
+  --zt-layer-toast: 500;
+  --zt-duration-fast: 150ms;
+  --zt-duration-normal: 200ms;
+  --zt-duration-slow: 300ms;
+  --zt-duration-toast: 3000ms;
+  --zt-duration-skeleton: 1200ms;
+  --zt-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --zt-admin-header: 56px;
+  --zt-kakao-safe-area: 15px;
+}
+
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg-default);color:var(--text-primary);font-family:"Pretendard Variable",Pretendard,-apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%;word-break:keep-all}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px 112px}
+header{height:56px;display:flex;align-items:center;justify-content:center;font-size:var(--text-body-1-size);line-height:var(--text-body-1-line);font-weight:700}
+h1{padding-top:16px;font-size:var(--text-title-2-size);line-height:var(--text-title-2-line);font-weight:700}
+fieldset{border:0;padding:0;margin-top:28px;min-width:0}
+legend{padding:0;font-size:var(--text-body-1-size);line-height:var(--text-body-1-line);font-weight:700}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.f{width:100%;min-width:0;height:52px;padding:0 14px;border:1px solid var(--border-default);border-radius:var(--rounded-xl);background:var(--bg-default);font-size:var(--text-body-1-size);-webkit-appearance:none;appearance:none;text-align:left}
+input.f::-webkit-date-and-time-value{text-align:left}
+.dt{position:relative;min-width:0}.dt span{display:none;position:absolute;left:15px;top:0;line-height:52px;pointer-events:none}.dt.empty span{display:block}.dt.empty input{color:transparent}
+select.f{padding-right:36px;background:var(--bg-default) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23747579' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center}
+select.f:disabled{background-color:var(--bg-subtle);color:var(--text-disabled)}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.c{height:48px;border:1px solid var(--border-default);border-radius:var(--rounded-xl);background:var(--bg-default);font-size:var(--text-body-2-size);font-weight:500;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.row .c{height:52px;font-size:var(--text-body-1-size)}
+.c[aria-pressed=true]{border-color:var(--border-brand);background:var(--bg-brand-subtle);color:var(--text-brand);font-weight:700}
+:is(button,input,select):focus-visible{outline:2px solid var(--border-focus);outline-offset:2px}
+.cta{position:fixed;left:0;right:0;bottom:0;background:var(--bg-default);z-index:var(--zt-layer-sticky)}.cta div{max-width:640px;margin:0 auto;padding:12px 16px calc(16px + env(safe-area-inset-bottom))}
+.btn{display:block;width:100%;height:56px;border:0;border-radius:var(--rounded-xl);background:var(--bg-brand);color:var(--text-inverse);font-size:var(--text-body-1-size);font-weight:700;cursor:pointer}
+.btn:active{background:var(--bg-brand-pressed)}.btn:disabled{background:var(--bg-disabled);color:var(--text-disabled);cursor:default}
+</style></head><body><main class="wrap">
+<header>이사 정보 입력</header>
+<h1>이사 정보만 알려주세요</h1>
+<fieldset><legend>언제 이사하세요?</legend><div class="row"><div class="dt empty" id="dt"><input class="f" type="date" id="date" aria-label="이사 날짜"><span aria-hidden="true">날짜 선택</span></div><button type="button" class="c" id="undecided" aria-pressed="false">아직 미정</button></div></fieldset>
+<fieldset><legend>어디에서 출발하세요?</legend><div class="row"><select class="f" id="sido" aria-label="시·도"><option value="">시·도</option></select><select class="f" id="sigungu" aria-label="시·군·구" disabled><option value="">시·군·구</option></select></div></fieldset>
+<fieldset><legend>지금 사는 집은 몇 평인가요?</legend><div class="chips" id="py"></div></fieldset>
+</main><div class="cta"><div><button class="btn" id="go" disabled>견적 확인하기</button></div></div>
+<script>
+const R=[["서울",["강남구","강동구","강북구","강서구","관악구","광진구","구로구","금천구","노원구","도봉구","동대문구","동작구","마포구","서대문구","서초구","성동구","성북구","송파구","양천구","영등포구","용산구","은평구","종로구","중구","중랑구"]],["경기",["가평군","고양시","과천시","광명시","광주시","구리시","군포시","김포시","남양주시","동두천시","부천시","성남시","수원시","시흥시","안산시","안성시","안양시","양주시","양평군","여주시","연천군","오산시","용인시","의왕시","의정부시","이천시","파주시","평택시","포천시","하남시","화성시"]],["인천",["강화군","검단구","계양구","남동구","미추홀구","부평구","서해구","연수구","영종구","옹진군","제물포구"]],["부산",["강서구","금정구","기장군","남구","동구","동래구","부산진구","북구","사상구","사하구","서구","수영구","연제구","영도구","중구","해운대구"]],["대구",["군위군","남구","달서구","달성군","동구","북구","서구","수성구","중구"]],["광주",["광산구","남구","동구","북구","서구"]],["대전",["대덕구","동구","서구","유성구","중구"]],["울산",["남구","동구","북구","울주군","중구"]],["세종",[]],["강원",["강릉시","고성군","동해시","삼척시","속초시","양구군","양양군","영월군","원주시","인제군","정선군","철원군","춘천시","태백시","평창군","홍천군","화천군","횡성군"]],["충북",["괴산군","단양군","보은군","영동군","옥천군","음성군","제천시","증평군","진천군","청주시","충주시"]],["충남",["계룡시","공주시","금산군","논산시","당진시","보령시","부여군","서산시","서천군","아산시","예산군","천안시","청양군","태안군","홍성군"]],["전북",["고창군","군산시","김제시","남원시","무주군","부안군","순창군","완주군","익산시","임실군","장수군","전주시","정읍시","진안군"]],["전남",["강진군","고흥군","곡성군","광양시","구례군","나주시","담양군","목포시","무안군","보성군","순천시","신안군","여수시","영광군","영암군","완도군","장성군","장흥군","진도군","함평군","해남군","화순군"]],["경북",["경산시","경주시","고령군","구미시","김천시","문경시","봉화군","상주시","성주군","안동시","영덕군","영양군","영주시","영천시","예천군","울릉군","울진군","의성군","청도군","청송군","칠곡군","포항시"]],["경남",["거제시","거창군","고성군","김해시","남해군","밀양시","사천시","산청군","양산시","의령군","진주시","창녕군","창원시","통영시","하동군","함안군","함양군","합천군"]],["제주",["제주시","서귀포시"]]];
+const PY=['14평 이하','15~19평','20~29평','30~39평','40평 이상'];
+const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const now=new Date(),max=new Date(now);max.setDate(max.getDate()+365);
+const MIN=iso(now),MAX=iso(max);$('date').min=MIN;$('date').max=MAX;
+let undecided=false,py='';
+const okDate=()=>undecided||($('date').value>=MIN&&$('date').value<=MAX);
+const names=()=>{const g=R.find(g=>g[0]===$('sido').value);return g?g[1]:null};
+const okRegion=()=>{const n=names();return !!n&&(n.length===0||n.includes($('sigungu').value))};
+const check=()=>{$('dt').classList.toggle('empty',!$('date').value);$('go').disabled=!(okDate()&&okRegion()&&py)};
+const setUndecided=v=>{undecided=v;$('undecided').setAttribute('aria-pressed',String(v));if(v)$('date').value=''};
+R.forEach(g=>$('sido').add(new Option(g[0],g[0])));
+$('date').onchange=$('date').oninput=()=>{if($('date').value)setUndecided(false);check()};
+$('date').onclick=()=>{try{$('date').showPicker()}catch(e){}};
+$('undecided').onclick=()=>{setUndecided(!undecided);check()};
+$('sido').onchange=()=>{const s=$('sigungu'),n=names();s.length=1;(n||[]).forEach(x=>s.add(new Option(x,x)));s.disabled=!n||!n.length;s.options[0].text=n&&!n.length?'전체':'시·군·구';check()};
+$('sigungu').onchange=check;
+PY.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='c';b.textContent=p;b.setAttribute('aria-pressed','false');b.onclick=()=>{py=p;[...$('py').children].forEach(c=>c.setAttribute('aria-pressed',String(c===b)));check()};$('py').append(b)});
+$('go').onclick=()=>{
+  const u=new URL('https://estimate.zaritalk.com/');
+  u.searchParams.set('service',py===PY[0]?'ONEROOM_MOVING':'HOME_MOVING');
+  u.searchParams.set('region',[$('sido').value,$('sigungu').value].filter(Boolean).join(' '));
+  u.searchParams.set('pyeong',py);
+  if(!undecided)u.searchParams.set('date',$('date').value);
+  new URLSearchParams(location.search).forEach((v,k)=>{if(/^utm_|^fbclid$/.test(k))u.searchParams.set(k,v)});
+  location.href=u.href;
+};
+</script></body></html>
