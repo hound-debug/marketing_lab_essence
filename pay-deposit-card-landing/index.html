@@ -1,8 +1,8 @@
 <!doctype html><html lang="ko"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=720">
 <meta name="robots" content="noindex">
-<script>/* 720 캔버스를 화면 폭에 맞춤 */function zfit(){var w=Math.min(2/3,document.documentElement.clientWidth/720);document.body&&(document.body.style.zoom=w)}addEventListener("DOMContentLoaded",zfit);addEventListener("resize",zfit)</script>
-<style>@media (max-width:719px){html{background:#fff}}</style>
+<script>/* 720 캔버스를 화면 폭에 맞춤 */function zfit(){var w=screen.width>=1000?2/3:1;document.body&&(document.body.style.zoom=w)}addEventListener("DOMContentLoaded",zfit);addEventListener("resize",zfit)</script>
+<style>@media (pointer:coarse){html{background:#fff}}</style>
 <title>보증금도 카드로 결제 | 자리페이</title>
 <style>
 /* 자리톡 서비스 상세페이지 프리셋 — 토큰 출처: ~/work/02_zaritalk/brand-design-system/tokens.css (웹 실측 2026-11-12)
@@ -73,7 +73,7 @@ a.cta{text-decoration:none}
 /* v3 디자인 시스템 검토 반영: 최소 글자 24(=12×2), 굵기 700, 01 배경 bg-brand-subtle */
 .note,.badge-ok{font-size:24px}.eyebrow{font-size:24px}
 .h2{font-weight:700}.blk.faint{background:#eaf2ff}
-/* v3: 짧게(9→6블록) + 하단 플로팅 카카오 버튼 1개. 720 캔버스 = 디자인 시스템 360 × 2 */
+/* v4(고객·콘텐츠 마케터·PO 피드백): 5→3블록, 버튼=가입 먼저. v3: 짧게(9→6블록) + 하단 플로팅 카카오 버튼 1개. 720 캔버스 = 디자인 시스템 360 × 2 */
 .flow{display:flex;align-items:stretch;gap:12px;margin-top:var(--s5)}
 .flow .card{flex:1;margin:0;padding:24px 12px;text-align:center}
 .flow .card + .card{margin-top:0}
@@ -108,7 +108,7 @@ details.card .body{padding:0 32px 28px}
 <!-- 01 첫 화면: 장면 + 결과(나 카드 → 자리톡 확인 → 집주인 계좌) -->
 <section class="blk faint center" id="01_hook" data-q="Q1·Q2">
   <div class="logo" style="justify-content:center"><img src="assets/product-logos/img_pay-logo_v1.png" alt="자리페이"></div>
-  <div style="margin-top:48px"><span class="eyebrow">이사 날짜가 꼬였다면</span></div>
+  <div style="margin-top:48px"><span class="eyebrow">잔금은 내일, 현금이 모자라다면</span></div>
   <h1 class="h1">새 집 잔금은 내일인데<br><span class="em">전 집 보증금은 다음 달?</span></h1>
   <p class="lead">보증금, 카드로 내세요.<br>집주인은 평소처럼 계좌로 받아요.</p>
   <div class="flow">
@@ -120,51 +120,34 @@ details.card .body{padding:0 32px 28px}
   </div>
 </section>
 
-<!-- 02 대상 -->
-<section class="blk pale" id="02_who" data-q="Q1">
-  <span class="eyebrow">이럴 때 필요해요</span>
-  <h2 class="h2">이런 세입자라면<br><span class="em">자리페이</span>를 써 보세요</h2>
-  <div style="margin-top:48px">
-    <div class="card check"><span class="badge-ok">✓</span><p class="body" style="color:var(--z-text)">새 집 잔금일이 전 집 보증금 받는 날보다 빨라요</p></div>
-    <div class="card check"><span class="badge-ok">✓</span><p class="body" style="color:var(--z-text)">전 집 보증금이 아직 안 들어왔어요</p></div>
-    <div class="card check"><span class="badge-ok">✓</span><p class="body" style="color:var(--z-text)">적금을 깨지 않고 잔금 날짜를 맞추고 싶어요</p></div>
-  </div>
-</section>
-
 <!-- 03 진짜 되나요 + 3단계 -->
-<section class="blk" id="03_how" data-q="Q3·Q5">
+<section class="blk" id="02_how" data-q="Q3·Q5">
   <span class="eyebrow">이게 진짜 되나요?</span>
   <h2 class="h2">집주인이 카드 가맹점이<br><span class="em">아니어도</span> 돼요</h2>
   <p class="lead">자리페이가 카드 결제 대금을<br>집주인 계좌로 보내 드려요.</p>
   <ol class="steps">
-    <li><span class="n">1</span><p class="body"><b>내 카드로 결제</b>자리페이 「공과금·보증금」 항목</p></li>
+    <li><span class="n">1</span><p class="body"><b>카카오로 가입하고 카드 결제</b>자리페이 「공과금·보증금」 항목에서 결제해요</p></li>
     <li><span class="n">2</span><p class="body"><b>계약서 사진 올리기</b>받는 집주인 계좌도 함께 적어요</p></li>
     <li><span class="n">3</span><p class="body"><b>집주인 계좌로 입금</b>입금이 끝나면 카톡으로 알려 드려요</p></li>
   </ol>
 </section>
 
 <!-- 04 안심 + FAQ(접이식) -->
-<section class="blk muted" id="04_faq" data-q="Q7">
+<section class="blk muted" id="03_faq" data-q="Q7">
   <span class="eyebrow">안심하고 쓰도록</span>
   <h2 class="h2">확인된 집주인 계좌로만<br><span class="em">보내요</span></h2>
   <div style="margin-top:48px">
     <details class="card" open><summary>Q. 확인이 끝나기 전에 송금되나요?</summary><p class="body">아니요. 계약서와 받는 계좌를 자리톡이 먼저 확인해요. 직거래 계약은 등기부등본 소유자·계약서 임대인·계좌 예금주가 같은 사람인지도 확인해요.</p></details>
-    <details class="card"><summary>Q. 집주인은 무엇을 해야 하나요?</summary><p class="body">평소처럼 본인 계좌로 받기만 하면 돼요. 카드 가맹점 등록은 필요 없어요.</p></details>
     <details class="card"><summary>Q. 대출 상품인가요?</summary><p class="body">아니요. 내 카드로 결제하는 서비스예요.</p></details>
-    <details class="card"><summary>Q. 보증금은 나중에 어떻게 돌려받나요?</summary><p class="body">계약이 끝나면 지금처럼 집주인에게서 계좌로 돌려받아요. 송금이 끝나면 카드 결제도 끝나요.</p></details>
+    <details class="card"><summary>Q. 집주인은 무엇을 해야 하나요?</summary><p class="body">평소처럼 본인 계좌로 받기만 하면 돼요. 카드 가맹점 등록은 필요 없어요.</p></details>
+    <details class="card"><summary>Q. 보증금은 나중에 어떻게 돌려받나요?</summary><p class="body">계약이 끝나면 지금처럼 집주인에게서 계좌로 돌려받아요. 카드 결제는 집주인 계좌로 송금하면 끝나요.</p></details>
   </div>
 </section>
 
-<!-- 05 마무리 -->
-<section class="blk deep center" id="05_end" data-q="Q8">
-  <span class="eyebrow">잔금일이 다가온다면</span>
-  <h2 class="h2">보증금 날짜,<br>카드로 맞추세요</h2>
-  <p class="note">자리톡 앱 → 자리페이 → 「공과금·보증금」</p>
-</section>
-<div class="spacer"></div>
+<div class="spacer" style="background:var(--z-surfaceMuted)"></div>
 
 <!-- 하단 플로팅 카카오 버튼(카카오싱크 가입·로그인) -->
 <div class="fab-bar" id="fab">
-  <p class="sub">카카오 계정으로 <b>바로 가입·로그인</b>돼요</p>
-  <a class="kakao" href="https://tenant.zaritalk.com/pay/landing?utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=pay_deposit_card&amp;utm_content=landing_v3"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#222" d="M12 3C6.48 3 2 6.54 2 10.9c0 2.82 1.87 5.29 4.69 6.69l-.96 3.52c-.08.3.26.54.52.37l4.2-2.78c.51.07 1.03.1 1.55.1 5.52 0 10-3.54 10-7.9S17.52 3 12 3z"/></svg>카카오로 보증금 결제 시작하기</a>
+  <p class="sub">카카오 계정으로 <b>바로 가입·로그인</b> · 가입만으로 결제되지 않아요</p>
+  <a class="kakao" href="https://tenant.zaritalk.com/pay/landing?utm_source=meta&amp;utm_medium=paid&amp;utm_campaign=pay_deposit_card&amp;utm_content=landing_v4" data-event="pay_deposit_fab_click" onclick="(window.dataLayer=window.dataLayer||[]).push({event:'pay_deposit_fab_click',landing:'v4'})"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#222" d="M12 3C6.48 3 2 6.54 2 10.9c0 2.82 1.87 5.29 4.69 6.69l-.96 3.52c-.08.3.26.54.52.37l4.2-2.78c.51.07 1.03.1 1.55.1 5.52 0 10-3.54 10-7.9S17.52 3 12 3z"/></svg>카카오로 가입하고 보증금 카드로 내기</a>
 </div>
