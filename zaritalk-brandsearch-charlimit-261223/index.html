@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>브랜드검색 글자 수 체험기 · 자리톡</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Pretendard,-apple-system,sans-serif;background:#f3f4f6;color:#191f28;letter-spacing:-0.01em}
+header{background:#fff;border-bottom:1px solid #e5e8eb;padding:16px 24px;position:sticky;top:0;z-index:5}
+header h1{margin:0 0 4px;font-size:20px}
+header p{margin:0;color:#4e5968;font-size:14px;line-height:1.5}
+.tabs{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;align-items:center}
+.tab{border:1px solid #d1d6db;background:#fff;border-radius:20px;padding:7px 16px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.tab.on{background:#2c7fff;border-color:#2c7fff;color:#fff}
+.btn{border:1px solid #d1d6db;background:#fff;border-radius:8px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
+.status{margin-left:auto;font-size:14px;font-weight:700}
+.status.ok{color:#0b8f78}.status.bad{color:#e42939}
+main{display:grid;grid-template-columns:minmax(340px,440px) 1fr;gap:24px;padding:24px;max-width:1400px;margin:0 auto}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:12px;padding:20px;border:1px solid #e5e8eb}
+.panel h2{font-size:15px;margin:0 0 4px}
+.panel .hint{font-size:12px;color:#6b7684;margin:0 0 14px;line-height:1.5}
+.grp{font-size:12px;font-weight:700;color:#8b95a1;margin:18px 0 8px;text-transform:uppercase}
+.f{margin-bottom:12px}
+.f label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:4px}
+.f .cnt{font-variant-numeric:tabular-nums;color:#4e5968}
+.f input{width:100%;border:1.5px solid #d1d6db;border-radius:8px;padding:9px 10px;font:inherit;font-size:15px}
+.f input:focus{outline:none;border-color:#2c7fff}
+.f.over input{border-color:#e42939;background:#fff5f5}
+.f.over .cnt{color:#e42939;font-weight:800}
+.f.full .cnt{color:#f59f00;font-weight:800}
+.f .msg{font-size:12px;color:#e42939;margin-top:4px;display:none}
+.f.over .msg,.f.warn .msg{display:block}
+.f.warn .msg{color:#d97706}
+.bar{height:4px;background:#eef0f3;border-radius:2px;margin-top:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:#2c7fff;width:0;transition:width .1s}
+.f.full .bar i{background:#f59f00}.f.over .bar i{background:#e42939}
+.stage{display:flex;flex-direction:column;align-items:center;gap:12px}
+.stage .cap{font-size:13px;color:#6b7684}
+x{background:#ffd8dc;color:#e42939;text-decoration:line-through}
+/* MO 목업 */
+.phone{width:390px;background:#fff;border-radius:28px;border:10px solid #191f28;padding:14px 0 18px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.sbox{margin:0 12px;padding:10px 12px;border:1px solid #e5e8eb;border-radius:10px;font-size:13px;color:#8b95a1;margin-bottom:12px}
+.bs{padding:0 16px}
+.bh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.logo{width:32px;height:32px;border-radius:8px;background:#2c7fff;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex:none}
+.bname{font-weight:700;font-size:17px;white-space:nowrap}
+.burl{font-size:12px;color:#0b8f78}
+.ad{font-size:11px;color:#8b95a1;border:1px solid #d1d6db;border-radius:3px;padding:0 3px;margin-left:auto}
+.news{font-size:13px;color:#191f28;margin-bottom:10px;white-space:nowrap;overflow:hidden}
+.news b{color:#0b8f78;margin-right:6px}
+.momain{display:flex;gap:12px;align-items:center}
+.momain img{width:104px;height:104px;border-radius:8px;flex:none;object-fit:cover}
+.mot{min-width:0}
+.mosub{color:#e42939;font-size:13px;font-weight:600;white-space:nowrap}
+.motitle{font-size:18px;font-weight:800;margin:2px 0 4px;white-space:nowrap}
+.mod{font-size:14px;color:#4e5968;line-height:1.45;white-space:nowrap}
+.thumbs3{display:grid;grid-template-columns:repeat(3,111px);gap:8px;margin-top:12px;justify-content:space-between}
+.thumbs3 img{width:111px;height:111px;border-radius:8px;display:block}
+.tl{font-size:13px;text-align:center;margin-top:5px;font-weight:600;white-space:nowrap}
+/* PC 목업 */
+.desk{width:760px;max-width:100%;background:#fff;border:1px solid #e5e8eb;border-radius:12px;padding:20px 24px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.pcmain{display:flex;gap:20px}
+.pcmain>img{width:236px;height:236px;border-radius:8px;flex:none}
+.pct{min-width:0;flex:1}
+.pctitle{font-size:20px;font-weight:700;color:#1a0dab;white-space:nowrap;margin-bottom:8px}
+.pcd{font-size:14px;color:#4e5968;line-height:1.6;white-space:nowrap}
+.subl{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.subl span{border:1px solid #d1d6db;border-radius:16px;padding:5px 12px;font-size:13px;white-space:nowrap}
+.thumbsp{display:flex;gap:10px}
+.thumbsp img{width:116px;height:76px;border-radius:6px;display:block}
+.thumbsp .tl{font-size:12px}
+.wrapnews{margin-top:14px;padding-top:12px;border-top:1px solid #f2f4f6}
+.guide{font-size:12px;color:#6b7684;line-height:1.7;max-width:760px}
+.guide table{border-collapse:collapse;width:100%;background:#fff;margin-top:8px}
+.guide td,.guide th{border:1px solid #e5e8eb;padding:5px 8px;text-align:left}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>네이버 브랜드검색 글자 수 체험기</h1>
+  <p>왼쪽 칸에 문구를 입력하면 오른쪽 화면에 바로 들어가요. 한도를 넘긴 글자는 <x>빨간 줄</x>로 표시돼요(네이버 등록 불가). 띄어쓰기·기호도 1자로 셉니다.</p>
+  <div class="tabs">
+    <button class="tab on" data-d="mo">모바일(MO)</button>
+    <button class="tab" data-d="pc">PC</button>
+    <button class="btn" id="reset">현재 시안 문구로 되돌리기</button>
+    <button class="btn" id="copy">입력 문구 복사</button>
+    <span class="status" id="status"></span>
+  </div>
+</header>
+<main>
+  <section class="panel">
+    <div data-pane="mo">
+      <h2>모바일 라이트형 + 3구 썸네일</h2>
+      <p class="hint">MO는 칸이 좁아요. 같은 말도 PC보다 4~9자 짧아야 들어가요.</p>
+      <div class="grp">공통</div>
+      <div id="f-mo-common"></div>
+      <div class="grp">메인</div>
+      <div id="f-mo-main"></div>
+      <div class="grp">3구 썸네일 아래 글자</div>
+      <div id="f-mo-thumb"></div>
+    </div>
+    <div data-pane="pc" hidden>
+      <h2>PC 라이트형 + 베이직 썸네일</h2>
+      <p class="hint">PC 서브링크는 2~4개를 넣어요. 썸네일 3개는 필수예요.</p>
+      <div class="grp">공통</div>
+      <div id="f-pc-common"></div>
+      <div class="grp">메인 텍스트</div>
+      <div id="f-pc-main"></div>
+      <div class="grp">서브링크</div>
+      <div id="f-pc-sub"></div>
+      <div class="grp">썸네일 아래 글자</div>
+      <div id="f-pc-thumb"></div>
+    </div>
+  </section>
+
+  <section class="stage">
+    <div data-pane="mo" class="stage">
+      <div class="phone">
+        <div class="sbox">자리톡</div>
+        <div class="bs">
+          <div class="bh"><div class="logo">Z</div><div><div class="bname" data-v="brand"></div><div class="burl">zaritalk.com</div></div><span class="ad">광고</span></div>
+          <div class="news"><b>새소식</b><span data-v="mo_news"></span></div>
+          <div class="momain">
+            <img src="img/mo-main.png" alt="MO 메인">
+            <div class="mot">
+              <div class="mosub" data-v="mo_sub"></div>
+              <div class="motitle" data-v="mo_title"></div>
+              <div class="mod" data-v="mo_d1"></div>
+              <div class="mod" data-v="mo_d2"></div>
+            </div>
+          </div>
+          <div class="thumbs3">
+            <div><img src="img/mo-pay.png" alt=""><div class="tl" data-v="mo_t1"></div></div>
+            <div><img src="img/mo-refund.png" alt=""><div class="tl" data-v="mo_t2"></div></div>
+            <div><img src="img/mo-stay.png" alt=""><div class="tl" data-v="mo_t3"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="cap">390px 폭 휴대폰 기준 · 이미지는 12/23 v4 시안</div>
+    </div>
+    <div data-pane="pc" class="stage" hidden>
+      <div class="desk">
+        <div class="bh"><div class="logo">Z</div><div><div class="bname" data-v="brand"></div><div class="burl">zaritalk.com</div></div><span class="ad">광고</span></div>
+        <div class="pcmain">
+          <img src="img/pc-main.png" alt="PC 메인">
+          <div class="pct">
+            <div class="pctitle" data-v="pc_title"></div>
+            <div class="pcd" data-v="pc_d1"></div>
+            <div class="pcd" data-v="pc_d2"></div>
+            <div class="subl"><span data-v="pc_s1"></span><span data-v="pc_s2"></span><span data-v="pc_s3"></span><span data-v="pc_s4"></span></div>
+            <div class="thumbsp">
+              <div><img src="img/pc-pay.png" alt=""><div class="tl" data-v="pc_t1"></div></div>
+              <div><img src="img/pc-refund.png" alt=""><div class="tl" data-v="pc_t2"></div></div>
+              <div><img src="img/pc-stay.png" alt=""><div class="tl" data-v="pc_t3"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="news wrapnews"><b>새소식</b><span data-v="pc_news"></span></div>
+      </div>
+      <div class="cap">PC 검색 결과 기준 · 이미지는 12/23 v4 시안</div>
+    </div>
+
+    <div class="guide">
+      <b>한도 근거</b>: 네이버 브랜드검색 라이트형 공식 제작 가이드(26.05~09 갱신). 실제 화면 모양은 비슷하게 그린 것이라 글꼴·간격은 조금 달라요. 등록 가능 여부는 글자 수로만 판단해요.
+      <table>
+        <tr><th>칸</th><th>MO</th><th>PC</th></tr>
+        <tr><td>브랜드명</td><td colspan="2">1~7자</td></tr>
+        <tr><td>새소식</td><td>18자</td><td>36자</td></tr>
+        <tr><td>서브타이틀(빨간 글자)</td><td>15자</td><td>없음</td></tr>
+        <tr><td>메인타이틀</td><td>14자(14자를 채우면 띄어쓰기 1번)</td><td>18자</td></tr>
+        <tr><td>설명 2줄</td><td>각 17자</td><td>각 23자</td></tr>
+        <tr><td>서브링크</td><td>없음</td><td>2~4개, 각 21자</td></tr>
+        <tr><td>썸네일 아래 글자</td><td>각 7자</td><td>각 8자</td></tr>
+      </table>
+    </div>
+  </section>
+</main>
+<script>
+const F = {
+  brand:   {d:'both', box:'common', label:'브랜드명', max:7},
+  mo_news: {d:'mo', box:'common', label:'새소식', max:18},
+  mo_sub:  {d:'mo', box:'main', label:'서브타이틀(빨간 글자)', max:15},
+  mo_title:{d:'mo', box:'main', label:'메인타이틀', max:14, rule:'mo14'},
+  mo_d1:   {d:'mo', box:'main', label:'설명 1줄', max:17},
+  mo_d2:   {d:'mo', box:'main', label:'설명 2줄', max:17},
+  mo_t1:   {d:'mo', box:'thumb', label:'썸네일 1 (페이)', max:7},
+  mo_t2:   {d:'mo', box:'thumb', label:'썸네일 2 (환급)', max:7},
+  mo_t3:   {d:'mo', box:'thumb', label:'썸네일 3 (스테이)', max:7},
+  pc_news: {d:'pc', box:'common', label:'새소식', max:36},
+  pc_title:{d:'pc', box:'main', label:'타이틀', max:18},
+  pc_d1:   {d:'pc', box:'main', label:'설명 1줄', max:23},
+  pc_d2:   {d:'pc', box:'main', label:'설명 2줄', max:23},
+  pc_s1:   {d:'pc', box:'sub', label:'서브링크 1', max:21, req:true},
+  pc_s2:   {d:'pc', box:'sub', label:'서브링크 2', max:21, req:true},
+  pc_s3:   {d:'pc', box:'sub', label:'서브링크 3 (선택)', max:21, opt:true},
+  pc_s4:   {d:'pc', box:'sub', label:'서브링크 4 (선택)', max:21, opt:true},
+  pc_t1:   {d:'pc', box:'thumb', label:'썸네일 1 (페이)', max:8},
+  pc_t2:   {d:'pc', box:'thumb', label:'썸네일 2 (환급)', max:8},
+  pc_t3:   {d:'pc', box:'thumb', label:'썸네일 3 (스테이)', max:8},
+};
+// 12/23 v4 시안 문구(한도 통과본)
+const DEF = {
+  brand:'자리톡', mo_news:'자리페이 가입자 700만명 돌파', mo_sub:'700만명이 선택한', mo_title:'안심 부동산플랫폼 자리톡',
+  mo_d1:'카드결제하고 최대 17% 환급', mo_d2:'월세환급·단기임대 1주부터',
+  mo_t1:'월세 카드결제', mo_t2:'월세환급 신청', mo_t3:'단기임대 찾기',
+  pc_news:'자리페이 가입자 700만명 돌파', pc_title:'자리톡 카드결제·월세환급·단기임대',
+  pc_d1:'월세 카드결제하고 최대 17% 환급받으세요', pc_d2:'최대 685만원 월세환급·단기임대 1주부터',
+  pc_s1:'월세 카드결제', pc_s2:'월세환급 신청', pc_s3:'단기임대 찾기', pc_s4:'',
+  pc_t1:'월세 카드결제', pc_t2:'월세환급 신청', pc_t3:'단기임대 찾기',
+};
+const KEY='bs-charlimit-261223';
+let V = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY)||'{}'));
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const chars = s => Array.from(s);
+
+function build(){
+  for (const [k,f] of Object.entries(F)){
+    const ds = f.d==='both' ? ['mo','pc'] : [f.d];
+    for (const d of ds){
+      const box = document.getElementById(`f-${d}-${f.box}`);
+      const el = document.createElement('div');
+      el.className='f'; el.dataset.k=k;
+      el.innerHTML = `<label><span>${f.label}</span><span class="cnt"></span></label>
+        <input type="text" value="${esc(V[k])}" placeholder="${f.opt?'비워 두면 안 나와요':''}">
+        <div class="bar"><i></i></div><div class="msg"></div>`;
+      el.querySelector('input').addEventListener('input', e => { V[k]=e.target.value; document.querySelectorAll(`.f[data-k="${k}"] input`).forEach(i=>{if(i!==e.target)i.value=V[k];}); save(); render(); });
+      box.appendChild(el);
+    }
+  }
+}
+function check(k){
+  const f=F[k], s=V[k]||'', n=chars(s).length;
+  if (n>f.max) return {st:'over', msg:`${n-f.max}자 넘었어요. 네이버에 등록이 안 돼요.`};
+  if (!n && !f.opt) return {st:'over', msg:'비워 둘 수 없는 칸이에요.'};
+  if (f.rule==='mo14' && n===14 && (s.match(/ /g)||[]).length!==1) return {st:'warn', msg:'14자를 채우면 띄어쓰기는 딱 1번만 들어가야 해요(가이드).'};
+  return {st: n===f.max ? 'full':'ok', msg:''};
+}
+function mark(k){
+  const f=F[k], a=chars(V[k]||'');
+  return esc(a.slice(0,f.max).join('')) + (a.length>f.max ? `<x>${esc(a.slice(f.max).join(''))}</x>` : '');
+}
+function render(){
+  let bad={mo:0,pc:0};
+  document.querySelectorAll('.f').forEach(el=>{
+    const k=el.dataset.k, f=F[k], n=chars(V[k]||'').length, c=check(k);
+    el.className='f '+c.st;
+    el.querySelector('.cnt').textContent=`${n} / ${f.max}`;
+    el.querySelector('.bar i').style.width=Math.min(100,n/f.max*100)+'%';
+    el.querySelector('.msg').textContent=c.msg;
+  });
+  for (const k in F){
+    const c=check(k);
+    if (c.st==='over'||c.st==='warn'){ if(F[k].d==='both'){bad.mo++;bad.pc++;} else bad[F[k].d]++; }
+    document.querySelectorAll(`[data-v="${k}"]`).forEach(n=>{ n.innerHTML=mark(k); n.hidden = F[k].opt && !V[k]; });
+  }
+  const d=document.querySelector('.tab.on').dataset.d, st=document.getElementById('status');
+  st.className='status '+(bad[d]?'bad':'ok');
+  st.textContent = bad[d] ? `${d.toUpperCase()} 등록 불가 칸 ${bad[d]}개` : `${d.toUpperCase()} 전부 한도 안이에요`;
+}
+function save(){ localStorage.setItem(KEY, JSON.stringify(V)); }
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t));
+  document.querySelectorAll('[data-pane]').forEach(p=>p.hidden = p.dataset.pane!==t.dataset.d);
+  render();
+});
+document.getElementById('reset').onclick=()=>{
+  if(!confirm('입력한 문구를 지우고 현재 시안 문구로 되돌릴까요?'))return;
+  V=Object.assign({},DEF); localStorage.removeItem(KEY);
+  document.querySelectorAll('.f').forEach(el=>el.querySelector('input').value=V[el.dataset.k]); render();
+};
+document.getElementById('copy').onclick=()=>{
+  const d=document.querySelector('.tab.on').dataset.d;
+  const txt=Object.entries(F).filter(([k,f])=>f.d===d||f.d==='both').filter(([k,f])=>V[k])
+    .map(([k,f])=>`${f.label}: ${V[k]} (${chars(V[k]).length}/${f.max})`).join('\n');
+  navigator.clipboard.writeText(`[${d.toUpperCase()}]\n`+txt).then(()=>alert('복사했어요. 슬랙·지라에 붙여 넣으세요.'));
+};
+build(); render();
+</script>
+</body>
+</html>
